@@ -153,3 +153,133 @@ def test_cli_train_scratch_smoke_in_temp_workspace(
     assert payload["promoted"] is True
     assert payload["offline_mode"] is True
     assert (tmp_path / "weights" / "active" / "cond_vocab.pt").is_file()
+
+
+def test_post_training_char_encoder_consistency_and_non_collapse(tmp_path: Path) -> None:
+    import torch
+    import torch.nn.functional as F
+
+    from studio.models.character_id import CharacterIDBundle
+    from studio.train.train_from_scratch import _augment_pair, _load_image_splits
+
+    real_root = find_repo_root()
+    real_data = real_root / "data" / "processed" / "v1"
+    cfg = _make_temp_workspace_cfg(tmp_path, real_root)
+
+    res = run_scratch_training(
+        data_dir=real_data,
+        modules="character_id",
+        seed=42,
+        epochs=2,
+        out_version="v_char",
+        init_mode="scratch",
+        promote=False,
+        config=cfg,
+    )
+    assert res["ok"] is True
+    assert res["after_metrics"]["char_cosine_margin"] >= 0.50
+
+    pt_path = tmp_path / "weights" / "versions" / "v_char" / "character_id.pt"
+    model = CharacterIDBundle()
+    model.load_state_dict(torch.load(pt_path, map_location="cpu", weights_only=True))
+    model.eval()
+
+    splits = _load_image_splits(real_data)
+    c0 = splits["char_train"][0][1].unsqueeze(0)
+    c1 = splits["char_train"][1][1].unsqueeze(0)
+    pos = _augment_pair(c0[0], 991).unsqueeze(0)
+    with torch.no_grad():
+        cos_pos = model.cosine_similarity(c0, pos).item()
+        cos_neg = model.cosine_similarity(c0, c1).item()
+        z42, _ = model.identity_from_seed(42)
+        z99, _ = model.identity_from_seed(99)
+        cos_seeds = F.cosine_similarity(z42, z99).item()
+
+    assert cos_pos >= 0.70, f"Positive pair consistency too low: {cos_pos}"
+    assert cos_neg < 0.50, f"Negative pair collapsed: {cos_neg}"
+    assert cos_seeds < 0.50, f"Seed identities collapsed: {cos_seeds}"
+
+
+def test_out_version_sanitization_and_duplicate_pre_clobber_guard(tmp_path: Path) -> None:
+    from studio.core.manifest import ManifestError
+
+    real_root = find_repo_root()
+    real_data = real_root / "data" / "processed" / "v1"
+    cfg = _make_temp_workspace_cfg(tmp_path, real_root)
+
+    for bad_ver in ("", "..", ".", "../escape", "sub/dir", "sub\\dir", "bad version"):
+        with pytest.raises(ValueError, match="Invalid out_version"):
+            run_scratch_training(
+                data_dir=real_data,
+                modules="cond_vocab",
+                out_version=bad_ver,
+                config=cfg,
+            )
+
+    run_scratch_training(
+        data_dir=real_data,
+        modules="cond_vocab",
+        seed=42,
+        epochs=1,
+        out_version="v1",
+        init_mode="scratch",
+        promote=False,
+        config=cfg,
+    )
+    pt_file = tmp_path / "weights" / "versions" / "v1" / "cond_vocab.pt"
+    original_bytes = pt_file.read_bytes()
+
+    with pytest.raises(ManifestError, match="Duplicate version"):
+        run_scratch_training(
+            data_dir=real_data,
+            modules="cond_vocab",
+            seed=99,
+            epochs=1,
+            out_version="v1",
+            init_mode="scratch",
+            promote=False,
+            config=cfg,
+        )
+    assert pt_file.read_bytes() == original_bytes
+
+
+def test_short_audio_mel_crop_padding(tmp_path: Path) -> None:
+    import torch
+
+    from studio.models.registry import build_module
+    from studio.train.train_from_scratch import _train_music_audio_stage
+
+    cond = build_module("cond_vocab")
+    cond.eval()
+    with torch.no_grad():
+        t_v, p_v = cond.encode_prompts("calm acoustic guitar", modality="music", scenery="none")
+
+    short_frames = 20
+    short_samples = short_frames * 256
+    audio_splits = {
+        "train": [
+            {
+                "id": "short_sfx",
+                "mel": torch.zeros((64, short_frames), dtype=torch.float32),
+                "wave": torch.zeros((1, short_samples), dtype=torch.float32),
+            }
+        ],
+        "val": [
+            {
+                "id": "short_sfx_val",
+                "mel": torch.zeros((64, short_frames), dtype=torch.float32),
+                "wave": torch.zeros((1, short_samples), dtype=torch.float32),
+            }
+        ],
+    }
+    b_m, a_m = _train_music_audio_stage(
+        out_path=tmp_path / "music_audio.pt",
+        audio_splits=audio_splits,
+        cached_prompts={"music": (t_v, p_v)},
+        seed=42,
+        epochs=1,
+        lr=3e-4,
+    )
+    assert "audio_mel_l1" in b_m and "audio_mel_l1" in a_m
+    assert (tmp_path / "music_audio.pt").is_file()
+

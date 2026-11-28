@@ -105,17 +105,41 @@ class StudioConfig:
         return resolved
 
 
-def find_repo_root(start: Path | None = None) -> Path:
-    """Locate the repository root containing configs/studio_config.json or studio/."""
-    origin = Path(start).resolve() if start is not None else Path(__file__).resolve()
-    if origin.is_file():
-        origin = origin.parent
-    for candidate in [origin, *origin.parents]:
+def _walk_up_for_root(origin: Path) -> Path | None:
+    cur = origin.resolve()
+    if cur.is_file():
+        cur = cur.parent
+    for candidate in [cur, *cur.parents]:
         if (candidate / "configs" / "studio_config.json").is_file():
             return candidate
         if (candidate / "studio" / "__init__.py").is_file() and (candidate / "sources").is_dir():
             return candidate
-    # Fallback to two levels above studio/core/config.py
+    return None
+
+
+def find_repo_root(start: Path | None = None) -> Path:
+    """Locate the repository root via explicit start, STUDIO_ROOT, cwd, or package path."""
+    if start is not None:
+        found = _walk_up_for_root(Path(start))
+        if found is not None:
+            return found
+        return Path(__file__).resolve().parents[2]
+
+    env_root = os.environ.get("STUDIO_ROOT", "").strip()
+    if env_root:
+        env_path = Path(env_root).expanduser().resolve()
+        if not env_path.is_dir():
+            raise ConfigValidationError(f"STUDIO_ROOT does not point to an existing directory: {env_path}")
+        return env_path
+
+    cwd_found = _walk_up_for_root(Path.cwd())
+    if cwd_found is not None:
+        return cwd_found
+
+    file_found = _walk_up_for_root(Path(__file__))
+    if file_found is not None:
+        return file_found
+
     return Path(__file__).resolve().parents[2]
 
 

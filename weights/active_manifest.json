@@ -1,16 +1,16 @@
 {
   "active_version": "v2",
   "weights_dir": "weights/active",
-  "total_bytes": 99110318,
-  "total_mb": 94.519,
+  "total_bytes": 99123444,
+  "total_mb": 94.5315,
   "sha256_map": {
-    "character_id.pt": "fcdab8e76f54e78ef4497dc037efb26a5b9fc0c719d82ff01c90cee33879618c",
-    "cond_vocab.pt": "c2167d3c390ff9accf4ce79b5bcdf3bc90529115ba978ddf7462319b8e3e43c6",
-    "image_gen.pt": "715a009869b098286664aaa0ab308c85e0c8fd671271ab046420b27c446cc567",
-    "music_audio.pt": "bc27c905f6279d049ec0ecba45818a6d2af81d8ff982b6bcec90183c1ddca115",
-    "scenery_depth.pt": "49d74119baf6c76f0fb1af7b75f1449ce921ba80ba94119b1ee13de166940052",
-    "video_motion.pt": "6f5497e85bbf2761322a84505ec04e280c97b35d2ecaacf23035b5e703f67f3c"
+    "character_id.pt": "7f8c48d914410a1ff63f9cc14d130923cfee2fc73bda9d1698ce6272e49ffc9c",
+    "cond_vocab.pt": "a99394ce497b94026ab6d9864eb5af756951de4fd754b13093b5eccbaf23e95e",
+    "image_gen.pt": "17c13f02bebed03e291620c119b65ba2a7e27d7ed78b48bcc0d1c9d7980bab25",
+    "music_audio.pt": "f44793a13188845750d5e5c6c70bc4a0024ca3e15d75c29dec12803df9ec4b48",
+    "scenery_depth.pt": "2acb84b05855566a9ca4608446ddbc35828fbc2b6ff05b7f750dbb7836a9ea43",
+    "video_motion.pt": "81a4e3a89780197910ffd64f58c7b2972bfcbd060ae2b72d3c8591f9f9fc2849"
   },
-  "created_at_utc": "2026-11-27T12:14:23Z",
-  "total_params": 24733666
+  "created_at_utc": "2026-11-28T11:07:15Z",
+  "total_params": 24736418
 }

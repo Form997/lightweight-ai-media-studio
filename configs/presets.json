@@ -1,0 +1,93 @@
+{
+  "schema_version": "1.0.0",
+  "video_presets": {
+    "vertical_9_16": {
+      "label": "TikTok / Reels / Shorts (9:16)",
+      "aspect_ratio": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "draft_width": 288,
+      "draft_height": 512,
+      "fps": 30,
+      "video_codec": "libx264",
+      "pix_fmt": "yuv420p",
+      "crf": 23,
+      "preset": "veryfast",
+      "audio_codec": "aac",
+      "audio_bitrate": "192k",
+      "sample_rate": 44100,
+      "loudness_lufs": -14.0,
+      "true_peak_dbtp": -1.0,
+      "lra": 11.0
+    },
+    "ig_square_1_1": {
+      "label": "Instagram Square (1:1)",
+      "aspect_ratio": "1:1",
+      "width": 1080,
+      "height": 1080,
+      "draft_width": 256,
+      "draft_height": 256,
+      "fps": 30,
+      "video_codec": "libx264",
+      "pix_fmt": "yuv420p",
+      "crf": 23,
+      "preset": "veryfast",
+      "audio_codec": "aac",
+      "audio_bitrate": "192k",
+      "sample_rate": 44100,
+      "loudness_lufs": -14.0,
+      "true_peak_dbtp": -1.0,
+      "lra": 11.0
+    },
+    "ig_portrait_4_5": {
+      "label": "Instagram Portrait (4:5)",
+      "aspect_ratio": "4:5",
+      "width": 1080,
+      "height": 1350,
+      "draft_width": 256,
+      "draft_height": 320,
+      "fps": 30,
+      "video_codec": "libx264",
+      "pix_fmt": "yuv420p",
+      "crf": 23,
+      "preset": "veryfast",
+      "audio_codec": "aac",
+      "audio_bitrate": "192k",
+      "sample_rate": 44100,
+      "loudness_lufs": -14.0,
+      "true_peak_dbtp": -1.0,
+      "lra": 11.0
+    },
+    "youtube_16_9": {
+      "label": "YouTube Landscape (16:9)",
+      "aspect_ratio": "16:9",
+      "width": 1920,
+      "height": 1080,
+      "draft_width": 512,
+      "draft_height": 288,
+      "fps": 30,
+      "video_codec": "libx264",
+      "pix_fmt": "yuv420p",
+      "crf": 23,
+      "preset": "veryfast",
+      "audio_codec": "aac",
+      "audio_bitrate": "192k",
+      "sample_rate": 44100,
+      "loudness_lufs": -14.0,
+      "true_peak_dbtp": -1.0,
+      "lra": 11.0
+    }
+  },
+  "audio_presets": {
+    "audio_master": {
+      "label": "Social Audio Master (-14 LUFS / -1.0 dBTP)",
+      "sample_rate": 44100,
+      "channels": 2,
+      "audio_codec": "aac",
+      "audio_bitrate": "192k",
+      "loudness_lufs": -14.0,
+      "true_peak_dbtp": -1.0,
+      "lra": 11.0
+    }
+  }
+}

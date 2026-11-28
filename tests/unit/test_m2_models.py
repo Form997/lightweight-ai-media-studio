@@ -232,3 +232,62 @@ def test_model_manager_lazy_lru_and_sha256_verification(tmp_path: Path) -> None:
     shutil.copyfile(wdir / "character_id.pt", corrupt_path)
     with pytest.raises(ValueError, match="SHA-256 mismatch"):
         mgr.load("cond_vocab")
+
+
+def test_model_manager_non_active_dir_skips_default_active_manifest(tmp_path: Path) -> None:
+    """Pointing ModelManager at an archived version dir with manifest_path=None must not verify against active_manifest."""
+    from studio.core.config import save_config
+
+    real_cfg = load_config()
+    shutil.copytree(real_cfg.repo_root / "configs", tmp_path / "configs")
+    cfg = load_config(path=tmp_path / "configs" / "studio_config.json", repo_root=tmp_path)
+    save_config(cfg, tmp_path / "configs" / "studio_config.json")
+
+    active_dir = tmp_path / "weights" / "active"
+    v1_dir = tmp_path / "weights" / "versions" / "v1"
+    active_dir.mkdir(parents=True)
+    v1_dir.mkdir(parents=True)
+
+    # Save two distinct cond_vocab weights in active vs versions/v1
+    torch.manual_seed(1)
+    m_v1 = build_module("cond_vocab")
+    v1_path = v1_dir / "cond_vocab.pt"
+    torch.save({k: v.detach().cpu() for k, v in m_v1.state_dict().items()}, v1_path)
+
+    torch.manual_seed(2)
+    m_act = build_module("cond_vocab")
+    act_path = active_dir / "cond_vocab.pt"
+    torch.save({k: v.detach().cpu() for k, v in m_act.state_dict().items()}, act_path)
+
+    write_active_manifest(
+        ActiveWeightManifest(
+            active_version="v2",
+            weights_dir="weights/active",
+            total_bytes=act_path.stat().st_size,
+            total_mb=round(act_path.stat().st_size / MIB, 4),
+            sha256_map={"cond_vocab.pt": sha256_file(act_path)},
+        ),
+        tmp_path / "weights" / "active_manifest.json",
+    )
+
+    mgr_v1 = ModelManager(weights_dir=v1_dir, verify_manifest=True, config=cfg)
+    assert mgr_v1.manifest_path is None
+    loaded_v1 = mgr_v1.load("cond_vocab")
+    assert isinstance(loaded_v1, SharedConditioner)
+
+    mgr_act = ModelManager(weights_dir=active_dir, verify_manifest=True, config=cfg)
+    assert mgr_act.manifest_path == (tmp_path / "weights" / "active_manifest.json").resolve()
+    assert isinstance(mgr_act.load("cond_vocab"), SharedConditioner)
+
+
+def test_image_gen_sample_small_strength_executes_step() -> None:
+    cond = SharedConditioner()
+    tok, pool = cond.encode_prompts(["studio portrait"], modality="image", scenery="none")
+    img = ImageGenBundle()
+    init_lat = torch.randn(1, 8, 16, 16)
+    gen = torch.Generator(device="cpu").manual_seed(5)
+    out = img.sample(tok, pool, num_steps=4, guidance_scale=1.5, init_latent=init_lat, strength=0.05, generator=gen)
+    assert out.shape == (1, 3, 64, 64)
+    assert torch.isfinite(out).all()
+    assert float(out.min().item()) >= 0.0 and float(out.max().item()) <= 1.0
+

@@ -28,10 +28,15 @@ class CharEncoder(nn.Module):
         self.b3 = ResidualConvBlock2D(c3)
         self.down3 = nn.Conv2d(c3, c4, kernel_size=4, stride=2, padding=1)
         self.pool = nn.AdaptiveAvgPool2d((2, 4))
+        self.token_norm = nn.LayerNorm(c4)
         self.token_proj = nn.Linear(c4, emb_dim)
+        self.slot_mix = nn.Parameter(torch.empty(1, 8, emb_dim))
+        nn.init.normal_(self.slot_mix, mean=0.0, std=0.5)
+        self.id_norm = nn.LayerNorm(emb_dim)
         self.id_mlp = nn.Sequential(
             nn.Linear(emb_dim, emb_dim),
             nn.SiLU(),
+            nn.LayerNorm(emb_dim),
             nn.Linear(emb_dim, emb_dim),
         )
 
@@ -40,10 +45,11 @@ class CharEncoder(nn.Module):
         h = self.b2(self.down1(h))
         h = self.b3(self.down2(h))
         h = self.pool(self.down3(h))
-        tokens = h.flatten(2).transpose(1, 2)
+        tokens = self.token_norm(h.flatten(2).transpose(1, 2))
         char_tokens = self.token_proj(tokens)
-        pooled = char_tokens.mean(dim=1)
-        z_id = F.normalize(self.id_mlp(pooled), p=2, dim=-1)
+        pooled = self.id_norm((char_tokens * self.slot_mix).mean(dim=1))
+        raw_id = pooled + self.id_mlp(pooled)
+        z_id = F.normalize(raw_id, p=2, dim=-1)
         return z_id, char_tokens
 
 

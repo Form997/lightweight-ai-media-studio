@@ -99,9 +99,11 @@ class ModelManager:
         self.verify_manifest = bool(verify_manifest)
         if manifest_path is not None:
             self.manifest_path: Path | None = Path(manifest_path).resolve()
-        else:
+        elif self.weights_dir == self.cfg.resolve_path("active_weights_dir"):
             default_manifest = self.cfg.resolve_path("active_manifest")
             self.manifest_path = default_manifest if default_manifest.is_file() else None
+        else:
+            self.manifest_path = None
 
         self._cache: OrderedDict[str, nn.Module] = OrderedDict()
         self._runtime_configured = False

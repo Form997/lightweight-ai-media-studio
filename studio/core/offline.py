@@ -265,12 +265,64 @@ def scan_for_external_urls(
     return findings
 
 
+def _validate_presets_payload(raw: Any) -> list[str]:
+    errors: list[str] = []
+    if not isinstance(raw, dict):
+        return ["presets.json root must be a JSON object."]
+    if not isinstance(raw.get("schema_version"), str) or not str(raw["schema_version"]).strip():
+        errors.append("presets.json missing non-empty 'schema_version'.")
+
+    video_presets = raw.get("video_presets")
+    req_video = ("vertical_9_16", "ig_square_1_1", "ig_portrait_4_5", "youtube_16_9")
+    if not isinstance(video_presets, dict):
+        errors.append("presets.json missing 'video_presets' object.")
+    else:
+        for pname in req_video:
+            p = video_presets.get(pname)
+            if not isinstance(p, dict):
+                errors.append(f"video_presets missing required preset '{pname}'.")
+                continue
+            for dim_key in ("width", "height", "draft_width", "draft_height"):
+                val = p.get(dim_key)
+                if not isinstance(val, int) or isinstance(val, bool) or val <= 0 or (val % 2 != 0):
+                    errors.append(f"video_presets.{pname}.{dim_key} must be a positive even integer.")
+            fps = p.get("fps")
+            if not isinstance(fps, int) or isinstance(fps, bool) or fps <= 0:
+                errors.append(f"video_presets.{pname}.fps must be a positive integer.")
+            for num_key in ("loudness_lufs", "true_peak_dbtp"):
+                nval = p.get(num_key)
+                if isinstance(nval, bool) or not isinstance(nval, (int, float)):
+                    errors.append(f"video_presets.{pname}.{num_key} must be numeric.")
+
+    audio_presets = raw.get("audio_presets")
+    if not isinstance(audio_presets, dict):
+        errors.append("presets.json missing 'audio_presets' object.")
+    else:
+        am = audio_presets.get("audio_master")
+        if not isinstance(am, dict):
+            errors.append("audio_presets missing required preset 'audio_master'.")
+        else:
+            sr = am.get("sample_rate")
+            ch = am.get("channels")
+            if not isinstance(sr, int) or isinstance(sr, bool) or sr <= 0:
+                errors.append("audio_presets.audio_master.sample_rate must be a positive integer.")
+            if not isinstance(ch, int) or isinstance(ch, bool) or ch not in (1, 2):
+                errors.append("audio_presets.audio_master.channels must be 1 or 2.")
+            for num_key in ("loudness_lufs", "true_peak_dbtp"):
+                nval = am.get(num_key)
+                if isinstance(nval, bool) or not isinstance(nval, (int, float)):
+                    errors.append(f"audio_presets.audio_master.{num_key} must be numeric.")
+    return errors
+
+
 def run_self_check(repo_root: Path | None = None) -> tuple[bool, dict[str, Any]]:
-    """Run comprehensive offline integrity, thread cap, URL scan, and FFmpeg checks."""
-    from studio.core.config import load_config
+    """Run comprehensive offline integrity, thread cap, URL scan, presets, manifest, and FFmpeg checks."""
+    from studio.core.budget import WeightBudgetAuditor
+    from studio.core.config import find_repo_root, load_config
+    from studio.core.manifest import ManifestError, load_active_manifest, validate_active_manifest
     from studio.core.hardware import configure_runtime
 
-    root = Path(repo_root).resolve() if repo_root else Path(__file__).resolve().parents[2]
+    root = Path(repo_root).resolve() if repo_root is not None else find_repo_root()
     cfg = load_config(repo_root=root)
 
     checks: dict[str, Any] = {
@@ -326,10 +378,32 @@ def run_self_check(repo_root: Path | None = None) -> tuple[bool, dict[str, Any]]
     if rt["num_threads"] != cfg.runtime.num_threads:
         checks["ok"] = False
 
-    # 3. Scan studio/ and studio/ui/ for external runtime URLs
+    # 3. Scan studio/, studio/ui/, and runtime configs for external runtime URLs
     ui_hits = scan_for_external_urls(root / "studio" / "ui", extensions=(".html", ".css", ".js"))
     studio_hits = scan_for_external_urls(root / "studio", extensions=(".html", ".css", ".js"))
-    all_hits = ui_hits + [h for h in studio_hits if h not in ui_hits]
+    cfg_hits: list[dict[str, Any]] = []
+    for cfg_name in ("studio_config.json", "presets.json"):
+        cfg_file = root / "configs" / cfg_name
+        if cfg_file.is_file():
+            # Check individual config file directly
+            text = cfg_file.read_text(encoding="utf-8", errors="ignore")
+            for lineno, line in enumerate(text.splitlines(), start=1):
+                for match in _URL_REGEX.finditer(line):
+                    url = match.group(0).rstrip(".,;:")
+                    if any(url.startswith(prefix) for prefix in _BENIGN_EXACT_PREFIXES):
+                        continue
+                    parsed = urllib.parse.urlparse(url)
+                    if is_loopback_host(parsed.hostname):
+                        continue
+                    cfg_hits.append(
+                        {
+                            "file": str(cfg_file),
+                            "line": lineno,
+                            "url": url,
+                            "hostname": parsed.hostname or "",
+                        }
+                    )
+    all_hits = ui_hits + [h for h in studio_hits if h not in ui_hits] + cfg_hits
     checks["checks"]["external_url_scan"] = {
         "violations": all_hits,
         "clean": len(all_hits) == 0,
@@ -356,6 +430,60 @@ def run_self_check(repo_root: Path | None = None) -> tuple[bool, dict[str, Any]]
     }
     if not (has_bin_ffmpeg or has_imageio_ffmpeg or cfg.ffmpeg.allow_pure_python_fallback):
         checks["ok"] = False
+
+    # 5. Export presets schema validation
+    presets_path = root / "configs" / "presets.json"
+    preset_errors: list[str] = []
+    if not presets_path.is_file():
+        preset_errors.append(f"Missing presets file: {presets_path}")
+    else:
+        try:
+            raw_presets = json.loads(presets_path.read_text(encoding="utf-8"))
+            preset_errors.extend(_validate_presets_payload(raw_presets))
+        except json.JSONDecodeError as exc:
+            preset_errors.append(f"Corrupt presets JSON at {presets_path}: {exc}")
+    checks["checks"]["presets"] = {
+        "path": str(presets_path),
+        "valid": len(preset_errors) == 0,
+        "errors": preset_errors,
+    }
+    if preset_errors:
+        checks["ok"] = False
+
+    # 6. Active weight manifest checksum & budget validation (when present)
+    manifest_path = cfg.resolve_path("active_manifest")
+    if manifest_path.is_file():
+        manifest_errors: list[str] = []
+        active_ver: str | None = None
+        try:
+            manifest = load_active_manifest(manifest_path)
+            active_ver = manifest.active_version
+            auditor = WeightBudgetAuditor(
+                target_mb=cfg.weight_budget.target_mb,
+                hard_ceiling_mb=cfg.weight_budget.hard_ceiling_mb,
+                max_total_params=cfg.weight_budget.max_total_params,
+                allowed_extensions=tuple(cfg.weight_budget.allowed_extensions),
+                require_non_empty=True,
+            )
+            m_ok, m_errs = validate_active_manifest(manifest, base_dir=root, auditor=auditor)
+            if not m_ok:
+                manifest_errors.extend(m_errs)
+        except (ManifestError, OSError, ValueError) as exc:
+            manifest_errors.append(str(exc))
+        checks["checks"]["active_manifest"] = {
+            "present": True,
+            "active_version": active_ver,
+            "valid": len(manifest_errors) == 0,
+            "errors": manifest_errors,
+        }
+        if manifest_errors:
+            checks["ok"] = False
+    else:
+        checks["checks"]["active_manifest"] = {
+            "present": False,
+            "valid": True,
+            "errors": [],
+        }
 
     return bool(checks["ok"]), checks
 

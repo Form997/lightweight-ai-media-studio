@@ -7,6 +7,7 @@ import json
 import math
 import os
 import random
+import re
 import time
 import wave
 from dataclasses import dataclass
@@ -26,7 +27,7 @@ from studio.core.hardware import (
     get_memory_snapshot,
     release_memory,
 )
-from studio.core.manifest import sha256_file
+from studio.core.manifest import ManifestError, load_registry, sha256_file
 from studio.core.offline import is_offline_mode, offline_context
 from studio.models.registry import MODULE_SPECS, build_module
 from studio.train.evaluate_and_register import evaluate_and_register
@@ -413,7 +414,7 @@ def _train_image_gen_stage(
     val_imgs = torch.stack(val_list, dim=0)
 
     c_tok, c_pool = cached_prompts["image"]
-    b_recon, b_flow = _eval_image_gen(model, val_imgs, c_tok, c_pool, seed)
+    b_recon, _ = _eval_image_gen(model, val_imgs, c_tok, c_pool, seed)
 
     bs = max(1, min(batch_size, 4))
     rng = torch.Generator(device="cpu").manual_seed(seed + 203)
@@ -437,6 +438,7 @@ def _train_image_gen_stage(
     model.vae.eval()
     with torch.no_grad():
         train_latents = model.encode_latents(train_imgs).detach()
+    _, b_flow = _eval_image_gen(model, val_imgs, c_tok, c_pool, seed)
 
     model.unet.train()
     unet_steps = 18
@@ -549,14 +551,33 @@ def _train_character_id_stage(
 ) -> tuple[dict[str, float], dict[str, float]]:
     torch.manual_seed(seed + 303)
     model = build_module("character_id")
-    opt = torch.optim.AdamW(model.parameters(), lr=lr, weight_decay=1e-4)
+    opt = torch.optim.AdamW(model.parameters(), lr=lr, weight_decay=1e-2)
 
     char_tensors = [ct for _, ct in img_splits["char_train"]]
     if len(char_tensors) < 2:
         char_tensors.append(img_splits["fashion_train_imgs"][0])
     char_imgs = torch.stack(char_tensors, dim=0)
-    exemplar_imgs = torch.cat([char_imgs, img_splits["fashion_train_imgs"][:6]], dim=0)
     val_imgs = img_splits["fashion_val_imgs"][:2]
+
+    # Build diverse exemplar pool (character PNGs + scenery + color-varied fashion + smooth RGB patterns)
+    pool_gen = torch.Generator(device="cpu").manual_seed(seed + 305)
+    other_exemplars: list[torch.Tensor] = []
+    for nt in img_splits["near_train"]:
+        other_exemplars.append(nt)
+    for ft in img_splits["far_train"]:
+        other_exemplars.append(ft)
+    fashion_pool = img_splits["fashion_train_imgs"][:64]
+    for f_idx in range(fashion_pool.shape[0]):
+        if f_idx < 32:
+            other_exemplars.append(fashion_pool[f_idx])
+        else:
+            tint = 0.40 + 0.80 * torch.rand((3, 1, 1), generator=pool_gen)
+            other_exemplars.append((fashion_pool[f_idx] * tint).clamp(0.0, 1.0))
+    for _ in range(32):
+        low = torch.rand((1, 3, 16, 16), generator=pool_gen, dtype=torch.float32)
+        canvas = F.interpolate(low, size=(64, 64), mode="bilinear", align_corners=False).squeeze(0)
+        other_exemplars.append(canvas)
+    other_stack = torch.stack(other_exemplars, dim=0)
 
     c_tok, c_pool = cached_prompts["char"]
     char_latents = cached_latents.get("char_latents", torch.empty(0))
@@ -567,23 +588,51 @@ def _train_character_id_stage(
 
     model.train()
     rng = random.Random(seed + 303)
-    steps_per_epoch = 12
+    aug_gen = torch.Generator(device="cpu").manual_seed(seed + 307)
+    steps_per_epoch = 20
+    other_count = 6
+
     for ep in range(max(1, epochs)):
         for step in range(steps_per_epoch):
-            idx_a = rng.randrange(exemplar_imgs.shape[0])
-            idx_b = (idx_a + 1 + rng.randrange(exemplar_imgs.shape[0] - 1)) % exemplar_imgs.shape[0]
-            img_a = exemplar_imgs[idx_a]
-            img_pos = _augment_pair(img_a, seed * 100 + ep * 31 + step)
-            img_neg = exemplar_imgs[idx_b]
+            picked = rng.sample(range(other_stack.shape[0]), k=min(other_count, other_stack.shape[0]))
+            fresh_low = torch.rand((4, 3, 16, 16), generator=aug_gen, dtype=torch.float32)
+            fresh_canvases = F.interpolate(fresh_low, size=(64, 64), mode="bilinear", align_corners=False)
+            if step % 2 == 0:
+                batch_a = torch.cat([char_imgs, other_stack[picked], fresh_canvases], dim=0)
+            else:
+                batch_a = torch.cat([other_stack[picked], fresh_canvases], dim=0)
+            b = batch_a.shape[0]
 
-            z_a, _ = model.encode_identity(img_a.unsqueeze(0))
-            z_p, _ = model.encode_identity(img_pos.unsqueeze(0))
-            z_n, _ = model.encode_identity(img_neg.unsqueeze(0))
+            pos_list: list[torch.Tensor] = []
+            for bi in range(b):
+                aug = _augment_pair(batch_a[bi], seed * 100 + ep * 97 + step * 13 + bi)
+                if (step + bi) % 2 == 0:
+                    dx = (torch.rand((1,), generator=aug_gen).item() - 0.5) * 0.06
+                    dy = (torch.rand((1,), generator=aug_gen).item() - 0.5) * 0.06
+                    theta = torch.tensor([[[1.0, 0.0, dx], [0.0, 1.0, dy]]], dtype=aug.dtype)
+                    grid = F.affine_grid(theta, size=[1, 3, 64, 64], align_corners=False)
+                    aug = F.grid_sample(
+                        aug.unsqueeze(0), grid, mode="bilinear", padding_mode="border", align_corners=False
+                    ).squeeze(0)
+                pos_list.append(aug)
+            batch_p = torch.stack(pos_list, dim=0)
 
-            loss_pos = 1.0 - F.cosine_similarity(z_a, z_p, dim=-1).mean()
-            loss_neg = F.relu(F.cosine_similarity(z_a, z_n, dim=-1).mean() + 0.1)
+            z_a, _ = model.encode_identity(batch_a)
+            z_p, _ = model.encode_identity(batch_p)
 
-            _, ctok = model.encode_identity(char_imgs)
+            sim_ap = torch.matmul(z_a, z_p.T) / 0.25
+            labels = torch.arange(b, device=z_a.device)
+            loss_nce = 0.5 * (F.cross_entropy(sim_ap, labels) + F.cross_entropy(sim_ap.T, labels))
+            loss_pos = (1.0 - (z_a * z_p).sum(dim=-1)).mean()
+
+            z_all = torch.cat([z_a, z_p], dim=0)
+            loss_center = z_all.mean(dim=0).pow(2).sum()
+            sim_aa = torch.matmul(z_a, z_a.T)
+            off_mask = 1.0 - torch.eye(b, device=z_a.device)
+            loss_decorr = (sim_aa * off_mask).pow(2).sum() / max(1.0, float(off_mask.sum().item()))
+
+            with torch.no_grad():
+                _, ctok = model.encode_identity(char_imgs)
             _, delta_z = model.adapt(
                 ctok,
                 c_tok.expand(char_imgs.shape[0], -1, -1),
@@ -591,7 +640,7 @@ def _train_character_id_stage(
             )
             loss_adapt = F.l1_loss(delta_z, char_latents) + 0.5 * F.mse_loss(delta_z, char_latents)
 
-            loss = loss_pos + loss_neg + loss_adapt
+            loss = loss_nce + 1.5 * loss_pos + 1.0 * loss_center + 5.0 * loss_decorr + loss_adapt
             opt.zero_grad(set_to_none=True)
             loss.backward()
             opt.step()
@@ -832,6 +881,8 @@ def _train_music_audio_stage(
                 max_f = max(0, usable_frames - crop_frames)
                 f0 = rng.randint(0, max_f) if max_f > 0 else 0
                 mel_crop = item["mel"][:, f0 : f0 + crop_frames]
+                if mel_crop.shape[-1] < crop_frames:
+                    mel_crop = F.pad(mel_crop, (0, crop_frames - mel_crop.shape[-1]))
                 s0 = f0 * 256
                 wav_crop = item["wave"][:, s0 : s0 + crop_samples]
                 if wav_crop.shape[-1] < crop_samples:
@@ -908,9 +959,26 @@ def run_scratch_training(
         )
     if pretrained_checkpoint is not None:
         raise ValueError("Pretrained checkpoint loading is strictly forbidden in scratch training.")
+    if (
+        not isinstance(out_version, str)
+        or not re.fullmatch(r"[A-Za-z0-9._-]+", out_version)
+        or ".." in out_version
+        or out_version in (".", "..")
+    ):
+        raise ValueError(
+            f"Invalid out_version {out_version!r}: must match ^[A-Za-z0-9._-]+$ without '..' or path separators."
+        )
 
     cfg = config or load_config()
     root = cfg.repo_root or find_repo_root()
+    registry_path = cfg.resolve_path("registry")
+    existing_registry = load_registry(registry_path)
+    existing_versions = {str(v.get("version")) for v in existing_registry.get("versions", [])}
+    if out_version in existing_versions:
+        raise ManifestError(
+            f"Duplicate version '{out_version}' already exists in registry ({registry_path}); refusing to overwrite."
+        )
+
     resolved_data = Path(data_dir)
     if not resolved_data.is_absolute():
         resolved_data = (root / resolved_data).resolve()
@@ -931,7 +999,9 @@ def run_scratch_training(
         fingerprint = verify_processed_dataset(resolved_data)
         dataset_sha256 = str(fingerprint["dataset_sha256"])
 
-        version_dir = cfg.resolve_path("versions_dir") / out_version
+        versions_root = cfg.resolve_path("versions_dir").resolve()
+        version_dir = (versions_root / out_version).resolve()
+        version_dir.relative_to(versions_root)
         version_dir.mkdir(parents=True, exist_ok=True)
 
         img_splits = _load_image_splits(resolved_data)

@@ -183,7 +183,7 @@ class ImageGenBundle(nn.Module):
             s = float(max(0.05, min(1.0, strength)))
             t_start = 1.0 - s
             z = (1.0 - t_start) * noise + t_start * init_latent
-            start_idx = int(round(t_start * steps))
+            start_idx = min(steps - 1, int(round(t_start * steps))) if s > 0.0 else steps
         else:
             z = noise
             start_idx = 0

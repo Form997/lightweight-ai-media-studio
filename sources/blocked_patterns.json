@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0",
+  "blocked_url_substrings": [
+    "example.com",
+    "example.org",
+    "placeholder",
+    "fake",
+    "localhost",
+    "127.0.0.1",
+    "0.0.0.0",
+    "mock://",
+    "local://",
+    "synthetic_url",
+    "file://",
+    "todo",
+    "tbd",
+    "dummy",
+    "test.invalid"
+  ],
+  "blocked_schemes": [
+    "http",
+    "ftp",
+    "mock",
+    "local",
+    "file",
+    "data"
+  ],
+  "blocked_license_tokens": [
+    "NC",
+    "ND",
+    "CC-BY-NC",
+    "CC-BY-ND",
+    "CC-BY-NC-SA",
+    "CC-BY-NC-ND",
+    "GPL",
+    "AGPL",
+    "PROPRIETARY",
+    "NOASSERTION",
+    "UNKNOWN",
+    "UNLICENSED",
+    "ALL RIGHTS RESERVED"
+  ],
+  "blocked_datasets": [
+    {
+      "id_or_keyword": "maestro",
+      "reason": "CC-BY-NC-SA-4.0 (Non-Commercial restriction)"
+    },
+    {
+      "id_or_keyword": "mtg-jamendo",
+      "reason": "CC-BY-NC-SA-4.0 / non-commercial research only"
+    },
+    {
+      "id_or_keyword": "mtg_jamendo",
+      "reason": "CC-BY-NC-SA-4.0 / non-commercial research only"
+    },
+    {
+      "id_or_keyword": "dsprites",
+      "reason": "CC-BY-NC-ND-4.0 (Non-Commercial + NoDerivs)"
+    },
+    {
+      "id_or_keyword": "gtzan",
+      "reason": "Uncleared copyrighted commercial audio / missing license"
+    }
+  ]
+}

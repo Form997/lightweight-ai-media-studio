@@ -1,0 +1,16 @@
+{
+  "active_version": "v2",
+  "weights_dir": "weights/active",
+  "total_bytes": 99110318,
+  "total_mb": 94.519,
+  "sha256_map": {
+    "character_id.pt": "fcdab8e76f54e78ef4497dc037efb26a5b9fc0c719d82ff01c90cee33879618c",
+    "cond_vocab.pt": "c2167d3c390ff9accf4ce79b5bcdf3bc90529115ba978ddf7462319b8e3e43c6",
+    "image_gen.pt": "715a009869b098286664aaa0ab308c85e0c8fd671271ab046420b27c446cc567",
+    "music_audio.pt": "bc27c905f6279d049ec0ecba45818a6d2af81d8ff982b6bcec90183c1ddca115",
+    "scenery_depth.pt": "49d74119baf6c76f0fb1af7b75f1449ce921ba80ba94119b1ee13de166940052",
+    "video_motion.pt": "6f5497e85bbf2761322a84505ec04e280c97b35d2ecaacf23035b5e703f67f3c"
+  },
+  "created_at_utc": "2026-11-27T12:14:23Z",
+  "total_params": 24733666
+}

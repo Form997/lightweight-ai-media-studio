@@ -1,0 +1,9 @@
+# Python environment & caches
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Large binary dependencies (exceed GitHub 100 MB file limit; reinstalled via scripts/bootstrap.ps1)
+vendor/wheels/
+bin/*.exe

@@ -1,0 +1,121 @@
+{
+  "version": "v1",
+  "seed": 42,
+  "file_count": 16,
+  "total_bytes": 10578203,
+  "files": [
+    {
+      "rel_path": "audio/seed_aud_ambient_mp3.wav",
+      "sha256": "8336ca064c27308d5af4c9672e92f2f46daa0010896e179c752e4bf9b6fc200f",
+      "bytes": 128044,
+      "modality": "audio",
+      "split": "train"
+    },
+    {
+      "rel_path": "audio/seed_aud_ambient_mp3_mel.npy",
+      "sha256": "b2a02652b1458b02962cbb8b6de974c534050d7631a5f732abff9bd37ee1fcb5",
+      "bytes": 63872,
+      "modality": "audio",
+      "split": "train"
+    },
+    {
+      "rel_path": "audio/seed_aud_fx_wav.wav",
+      "sha256": "2533b1dc5a81a1f4854e7634a30c12b5dc8fc6544bc9b851946c655aa6066bea",
+      "bytes": 83378,
+      "modality": "audio",
+      "split": "val"
+    },
+    {
+      "rel_path": "audio/seed_aud_fx_wav_mel.npy",
+      "sha256": "ec598db46ae9bda86cc89f757009d45f5ca63ce73174052e2073cb94a15ee0a1",
+      "bytes": 41344,
+      "modality": "audio",
+      "split": "val"
+    },
+    {
+      "rel_path": "audio/seed_aud_guitar_wav.wav",
+      "sha256": "95462d878b6dae5b9220ff2e01995420f590d23a1fda7c4e3e1897507edc8684",
+      "bytes": 128044,
+      "modality": "audio",
+      "split": "train"
+    },
+    {
+      "rel_path": "audio/seed_aud_guitar_wav_mel.npy",
+      "sha256": "2271cb9b65765d10ec9bef6f74ae9ab6a3746fd23b91e8631141e1382ad03c2a",
+      "bytes": 63872,
+      "modality": "audio",
+      "split": "train"
+    },
+    {
+      "rel_path": "audio/seed_aud_synth_mp3.wav",
+      "sha256": "c48bc22317e5f163c53005cb1b3fad93eccb3d0c47c0930f32e5556b86b71f3b",
+      "bytes": 128044,
+      "modality": "audio",
+      "split": "train"
+    },
+    {
+      "rel_path": "audio/seed_aud_synth_mp3_mel.npy",
+      "sha256": "03349eff29dc4707b8d5f220638e0ab52e3b7a78cff490a4a81080a5bd192d41",
+      "bytes": 63872,
+      "modality": "audio",
+      "split": "train"
+    },
+    {
+      "rel_path": "images/fashion_labels.npy",
+      "sha256": "26c7e080d865cf52a059f690887bcddbb5e02a48375b3f3d781d6bb1529a6fe5",
+      "bytes": 1728,
+      "modality": "image",
+      "split": "shared"
+    },
+    {
+      "rel_path": "images/fashion_subset_64x64.npy",
+      "sha256": "9e6ef331a6c06fad77ff028e722efc78e212c965da42e7d98d42635ebfaf6170",
+      "bytes": 9830528,
+      "modality": "image",
+      "split": "train"
+    },
+    {
+      "rel_path": "images/seed_img_char_1.png",
+      "sha256": "806f4c1e8075fb8d2971c78299514f8153e9394f3d9e377cb34696286211c323",
+      "bytes": 11052,
+      "modality": "image",
+      "split": "train"
+    },
+    {
+      "rel_path": "images/seed_img_char_2.png",
+      "sha256": "f7a0e874dcc6d8c7833802006724828524755d331a3754ae5c3d0114634b5b2b",
+      "bytes": 8236,
+      "modality": "image",
+      "split": "train"
+    },
+    {
+      "rel_path": "images/seed_img_scenery_far_1.png",
+      "sha256": "f83d7f8f7cbb70fd5a72920460b61c1f05c2b2f42d4f0c4396475420264796cc",
+      "bytes": 7804,
+      "modality": "image",
+      "split": "train"
+    },
+    {
+      "rel_path": "images/seed_img_scenery_far_2.png",
+      "sha256": "a81eac5ed01eaefc9e76b6d1f127eb886ed61790bd400a4995748808078b9d6f",
+      "bytes": 6938,
+      "modality": "image",
+      "split": "val"
+    },
+    {
+      "rel_path": "images/seed_img_scenery_near_1.png",
+      "sha256": "fbbdb255b282f414be719073a3ac19673ddbc556ad82457368075473b7a3706f",
+      "bytes": 8366,
+      "modality": "image",
+      "split": "train"
+    },
+    {
+      "rel_path": "metadata.json",
+      "sha256": "57e6e69dca2a1bad10ecc242b3876bb751022d859676f27248081498dc8e6b45",
+      "bytes": 3081,
+      "modality": "metadata",
+      "split": "shared"
+    }
+  ],
+  "dataset_sha256": "dfce0a559323ee0725d4e7461b1756f028662c608d60e0bba18a84f3fd2e447b"
+}

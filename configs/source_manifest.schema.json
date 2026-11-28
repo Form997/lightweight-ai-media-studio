@@ -1,0 +1,122 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "configs/source_manifest.schema.json",
+  "title": "Lightweight Multimodal Studio Source Manifest",
+  "type": "object",
+  "required": ["schema_version", "entries"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0"
+    },
+    "entries": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "kind",
+          "modality",
+          "canonical_url",
+          "license_spdx",
+          "per_item_license_rule",
+          "attribution_text",
+          "retrieved_at_utc",
+          "local_cache_path",
+          "usage_scope"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9_]{3,64}$"
+          },
+          "kind": {
+            "type": "string",
+            "enum": ["dataset_image", "dataset_audio", "dataset_video", "reference_repo"]
+          },
+          "modality": {
+            "type": "string",
+            "enum": ["image", "audio", "video", "architecture"]
+          },
+          "canonical_url": {
+            "type": "string",
+            "pattern": "^https://"
+          },
+          "license_spdx": {
+            "type": "string",
+            "enum": [
+              "CC0-1.0",
+              "PDM-1.0",
+              "CC-BY-3.0",
+              "CC-BY-4.0",
+              "CC-BY-SA-3.0",
+              "CC-BY-SA-4.0",
+              "MIT",
+              "Apache-2.0",
+              "BSD-3-Clause"
+            ]
+          },
+          "per_item_license_rule": {
+            "type": "string",
+            "enum": [
+              "uniform_pack",
+              "api_filter_param",
+              "extmetadata_check",
+              "filter_csv_column",
+              "repo_license_file"
+            ]
+          },
+          "attribution_text": {
+            "type": "string"
+          },
+          "retrieved_at_utc": {
+            "type": "string",
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "commit_sha": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{40}$"
+          },
+          "local_cache_path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "usage_scope": {
+            "type": "string",
+            "enum": ["train_data", "eval_data", "architecture_study_only"]
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "notes": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "x_domain_allowlist": [
+    "api.openverse.org",
+    "cdn.freesound.org",
+    "commons.wikimedia.org",
+    "upload.wikimedia.org",
+    "kenney.nl",
+    "storage.googleapis.com",
+    "github.com",
+    "raw.githubusercontent.com",
+    "www.openslr.org",
+    "magenta.tensorflow.org",
+    "www.cs.toronto.edu",
+    "musopen.org",
+    "archive.org"
+  ]
+}

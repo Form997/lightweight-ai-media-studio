@@ -1,0 +1,96 @@
+"""Core configuration, hardware guardrails, offline guard, budget, and manifests.
+
+Intentionally avoids importing heavy ML libraries (e.g., torch) at import time.
+"""
+
+from studio.core.budget import (
+    MIB,
+    WeightBudgetAuditor,
+    WeightBudgetExceededError,
+    WeightBudgetReport,
+    WeightFileRecord,
+)
+from studio.core.config import (
+    ConfigValidationError,
+    FFmpegConfig,
+    PathsConfig,
+    RuntimeConfig,
+    ServerConfig,
+    StudioConfig,
+    WeightBudgetConfig,
+    find_repo_root,
+    load_config,
+    save_config,
+    validate_config,
+)
+from studio.core.hardware import (
+    MemorySnapshot,
+    check_memory_headroom,
+    configure_runtime,
+    get_cpu_info,
+    get_memory_snapshot,
+    release_memory,
+)
+from studio.core.manifest import (
+    ActiveWeightManifest,
+    ManifestError,
+    VersionRegistryEntry,
+    append_registry_entry,
+    load_active_manifest,
+    load_registry,
+    sha256_file,
+    validate_active_manifest,
+    write_active_manifest,
+)
+from studio.core.offline import (
+    OfflineGuardStatus,
+    OfflineViolationError,
+    install_offline_guard,
+    is_loopback_host,
+    is_offline_mode,
+    offline_context,
+    scan_for_external_urls,
+    uninstall_offline_guard,
+)
+
+__all__ = [
+    "ActiveWeightManifest",
+    "ConfigValidationError",
+    "FFmpegConfig",
+    "MIB",
+    "ManifestError",
+    "MemorySnapshot",
+    "OfflineGuardStatus",
+    "OfflineViolationError",
+    "PathsConfig",
+    "RuntimeConfig",
+    "ServerConfig",
+    "StudioConfig",
+    "VersionRegistryEntry",
+    "WeightBudgetAuditor",
+    "WeightBudgetConfig",
+    "WeightBudgetExceededError",
+    "WeightBudgetReport",
+    "WeightFileRecord",
+    "append_registry_entry",
+    "check_memory_headroom",
+    "configure_runtime",
+    "find_repo_root",
+    "get_cpu_info",
+    "get_memory_snapshot",
+    "install_offline_guard",
+    "is_loopback_host",
+    "is_offline_mode",
+    "load_active_manifest",
+    "load_config",
+    "load_registry",
+    "offline_context",
+    "release_memory",
+    "save_config",
+    "scan_for_external_urls",
+    "sha256_file",
+    "uninstall_offline_guard",
+    "validate_active_manifest",
+    "validate_config",
+    "write_active_manifest",
+]

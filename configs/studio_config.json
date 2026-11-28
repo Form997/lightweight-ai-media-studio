@@ -1,0 +1,44 @@
+{
+  "schema_version": "1.0.0",
+  "project_name": "Lightweight Multimodal Studio",
+  "runtime": {
+    "offline_mode": true,
+    "allow_loopback": true,
+    "num_threads": 2,
+    "interop_threads": 1,
+    "deterministic_seed": 42,
+    "lazy_unload_models": true,
+    "max_process_ram_mb": 1536.0,
+    "min_free_ram_warn_mb": 128.0
+  },
+  "weight_budget": {
+    "target_mb": 100.0,
+    "hard_ceiling_mb": 110.0,
+    "max_total_params": 27500000,
+    "allowed_extensions": [".safetensors", ".pt", ".pth"],
+    "fp16_cache_ceiling_mb": 55.0
+  },
+  "paths": {
+    "weights_dir": "weights",
+    "active_weights_dir": "weights/active",
+    "versions_dir": "weights/versions",
+    "active_manifest": "weights/active_manifest.json",
+    "registry": "weights/registry.json",
+    "comparison_log": "weights/comparison_log.json",
+    "sources_manifest": "sources/manifest.json",
+    "data_raw": "data/verified_raw",
+    "data_processed": "data/processed",
+    "projects_dir": "workspace/projects",
+    "backups_dir": "backups",
+    "bin_dir": "bin"
+  },
+  "server": {
+    "host": "127.0.0.1",
+    "port": 8765
+  },
+  "ffmpeg": {
+    "preferred_bin": "bin/ffmpeg.exe",
+    "allow_imageio_ffmpeg": true,
+    "allow_pure_python_fallback": true
+  }
+}

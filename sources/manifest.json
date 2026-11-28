@@ -1,0 +1,289 @@
+{
+  "schema_version": "1.0",
+  "entries": [
+    {
+      "id": "seed_img_scenery_far_1",
+      "kind": "dataset_image",
+      "modality": "image",
+      "canonical_url": "https://upload.wikimedia.org/wikipedia/commons/b/bc/Mountain_Landscape_2025.jpg",
+      "license_spdx": "CC0-1.0",
+      "per_item_license_rule": "extmetadata_check",
+      "attribution_text": "Wikimedia Commons CC0-1.0 Mountain_Landscape_2025.jpg",
+      "local_cache_path": "data/verified_raw/images/far_scenery/Mountain_Landscape_2025.jpg",
+      "usage_scope": "train_data",
+      "tags": [
+        "far_scenery"
+      ],
+      "retrieved_at_utc": "2026-11-27T11:19:42Z",
+      "sha256": "680f49ac336f0fa728380a3a48a6c2d0a0cd741afb3c4f1f10f8070d06fbbb56"
+    },
+    {
+      "id": "seed_img_scenery_far_2",
+      "kind": "dataset_image",
+      "modality": "image",
+      "canonical_url": "https://upload.wikimedia.org/wikipedia/commons/f/fb/Mountain_landscape_in_kerala.jpg",
+      "license_spdx": "CC0-1.0",
+      "per_item_license_rule": "extmetadata_check",
+      "attribution_text": "Wikimedia Commons CC0-1.0 Mountain_landscape_in_kerala.jpg",
+      "local_cache_path": "data/verified_raw/images/far_scenery/Mountain_landscape_in_kerala.jpg",
+      "usage_scope": "train_data",
+      "tags": [
+        "far_scenery"
+      ],
+      "retrieved_at_utc": "2026-11-27T11:19:43Z",
+      "sha256": "119219e49dfb3242a605767bf0d8d71c40abb0bff0004c03d500ab11fa9b5894"
+    },
+    {
+      "id": "seed_img_scenery_near_1",
+      "kind": "dataset_image",
+      "modality": "image",
+      "canonical_url": "https://upload.wikimedia.org/wikipedia/commons/f/f4/Snowy_Forest_Path_in_Winter.jpg",
+      "license_spdx": "CC0-1.0",
+      "per_item_license_rule": "extmetadata_check",
+      "attribution_text": "Wikimedia Commons CC0-1.0 Snowy_Forest_Path_in_Winter.jpg",
+      "local_cache_path": "data/verified_raw/images/near_scenery/Snowy_Forest_Path_in_Winter.jpg",
+      "usage_scope": "train_data",
+      "tags": [
+        "near_scenery"
+      ],
+      "retrieved_at_utc": "2026-11-27T11:19:43Z",
+      "sha256": "e90ec40d38093090f4b343901e99bb36a97462feaa553b125f01b89c63f7ace6"
+    },
+    {
+      "id": "seed_img_char_1",
+      "kind": "dataset_image",
+      "modality": "image",
+      "canonical_url": "https://upload.wikimedia.org/wikipedia/commons/4/4a/A_portrait_of_Manuel_Acu%C3%B1a%2C_illustration_for_%27Manuel_Acu%C3%B1a%2C%27_published_by_Antonio_Vanegas_Arroyo_MET_DP869493.jpg",
+      "license_spdx": "CC0-1.0",
+      "per_item_license_rule": "extmetadata_check",
+      "attribution_text": "Wikimedia Commons / The Met CC0-1.0 Manuel Acuna portrait",
+      "local_cache_path": "data/verified_raw/images/character/manuel_acuna_portrait.jpg",
+      "usage_scope": "train_data",
+      "tags": [
+        "character"
+      ],
+      "retrieved_at_utc": "2026-11-27T11:19:44Z",
+      "sha256": "6d6afecc5477eabcddca26b4313c9e42604c3d6a2b6405a196e7f10b8413c1dd"
+    },
+    {
+      "id": "seed_img_char_2",
+      "kind": "dataset_image",
+      "modality": "image",
+      "canonical_url": "https://upload.wikimedia.org/wikipedia/commons/f/f2/Alex_cross_character_illustration.jpg",
+      "license_spdx": "CC0-1.0",
+      "per_item_license_rule": "extmetadata_check",
+      "attribution_text": "Wikimedia Commons CC0-1.0 Alex_cross_character_illustration.jpg",
+      "local_cache_path": "data/verified_raw/images/character/alex_cross_character.jpg",
+      "usage_scope": "train_data",
+      "tags": [
+        "character"
+      ],
+      "retrieved_at_utc": "2026-11-27T11:19:44Z",
+      "sha256": "344259bf6e47747b8d27cce005b4b78a404b87bda33f8c4d03c98b27777bc05d"
+    },
+    {
+      "id": "seed_img_fashion_mnist_images",
+      "kind": "dataset_image",
+      "modality": "image",
+      "canonical_url": "https://github.com/zalandoresearch/fashion-mnist/raw/master/data/fashion/t10k-images-idx3-ubyte.gz",
+      "license_spdx": "MIT",
+      "per_item_license_rule": "uniform_pack",
+      "attribution_text": "Zalando Research Fashion-MNIST (MIT License)",
+      "local_cache_path": "data/verified_raw/images/fashion_mnist/t10k-images-idx3-ubyte.gz",
+      "usage_scope": "train_data",
+      "tags": [
+        "benchmark_28x28"
+      ],
+      "retrieved_at_utc": "2026-11-27T11:19:46Z",
+      "sha256": "346e55b948d973a97e58d2351dde16a484bd415d4595297633bb08f03db6a073"
+    },
+    {
+      "id": "seed_img_fashion_mnist_labels",
+      "kind": "dataset_image",
+      "modality": "image",
+      "canonical_url": "https://github.com/zalandoresearch/fashion-mnist/raw/master/data/fashion/t10k-labels-idx1-ubyte.gz",
+      "license_spdx": "MIT",
+      "per_item_license_rule": "uniform_pack",
+      "attribution_text": "Zalando Research Fashion-MNIST Labels (MIT License)",
+      "local_cache_path": "data/verified_raw/images/fashion_mnist/t10k-labels-idx1-ubyte.gz",
+      "usage_scope": "train_data",
+      "tags": [
+        "labels"
+      ],
+      "retrieved_at_utc": "2026-11-27T11:19:46Z",
+      "sha256": "67da17c76eaffca5446c3361aaab5c3cd6d1c2608764d35dfb1850b086bf8dd5"
+    },
+    {
+      "id": "seed_aud_guitar_wav",
+      "kind": "dataset_audio",
+      "modality": "audio",
+      "canonical_url": "https://upload.wikimedia.org/wikipedia/commons/9/91/Electric_guitar_lick_in_the_style_of_Chuck_Berry.wav",
+      "license_spdx": "CC-BY-SA-4.0",
+      "per_item_license_rule": "extmetadata_check",
+      "attribution_text": "Wikimedia Commons contributor (CC-BY-SA-4.0) Electric guitar lick WAV",
+      "local_cache_path": "data/verified_raw/audio/chuck_berry_guitar_lick.wav",
+      "usage_scope": "train_data",
+      "tags": [
+        "music",
+        "music_wav"
+      ],
+      "retrieved_at_utc": "2026-11-27T11:19:53Z",
+      "sha256": "8ca55bbc22215ca3cf8be581b1ab55161f6b845fd7126751ae84fd41f808fa2b"
+    },
+    {
+      "id": "seed_aud_fx_wav",
+      "kind": "dataset_audio",
+      "modality": "audio",
+      "canonical_url": "https://upload.wikimedia.org/wikipedia/commons/b/b6/Alaa1.wav",
+      "license_spdx": "CC0-1.0",
+      "per_item_license_rule": "extmetadata_check",
+      "attribution_text": "Wikimedia Commons CC0-1.0 Alaa1.wav",
+      "local_cache_path": "data/verified_raw/audio/alaa1.wav",
+      "usage_scope": "train_data",
+      "tags": [
+        "music",
+        "sample_wav"
+      ],
+      "retrieved_at_utc": "2026-11-27T11:19:53Z",
+      "sha256": "322728e6d71288c219919579376112d80cf0d8f5df82212af8c6bf285a4c3988"
+    },
+    {
+      "id": "seed_aud_synth_mp3",
+      "kind": "dataset_audio",
+      "modality": "audio",
+      "canonical_url": "https://cdn.freesound.org/previews/51/51230_179538-hq.mp3",
+      "license_spdx": "CC0-1.0",
+      "per_item_license_rule": "api_filter_param",
+      "attribution_text": "Freesound CC0-1.0 synth preview 51230 via Openverse",
+      "local_cache_path": "data/verified_raw/audio/freesound_synth_51230.mp3",
+      "usage_scope": "train_data",
+      "tags": [
+        "music",
+        "music_mp3"
+      ],
+      "retrieved_at_utc": "2026-11-27T11:20:41Z",
+      "sha256": "c14ff88b7894d9ff73150da03d1a2db60fb444d152e3edd5438aeb777251e9d5"
+    },
+    {
+      "id": "seed_aud_ambient_mp3",
+      "kind": "dataset_audio",
+      "modality": "audio",
+      "canonical_url": "https://cdn.freesound.org/previews/223/223442_2098884-hq.mp3",
+      "license_spdx": "CC0-1.0",
+      "per_item_license_rule": "api_filter_param",
+      "attribution_text": "Freesound CC0-1.0 ambient preview 223442 via Openverse",
+      "local_cache_path": "data/verified_raw/audio/freesound_ambient_223442.mp3",
+      "usage_scope": "train_data",
+      "tags": [
+        "music",
+        "music_mp3"
+      ],
+      "retrieved_at_utc": "2026-11-27T11:21:27Z",
+      "sha256": "c45d109dc073d0051f089da116c991ae0b4f894fd67ac258c68a991989a3b545"
+    },
+    {
+      "id": "ref_unnir_cvae",
+      "kind": "reference_repo",
+      "modality": "architecture",
+      "canonical_url": "https://github.com/unnir/cVAE",
+      "license_spdx": "MIT",
+      "per_item_license_rule": "repo_license_file",
+      "attribution_text": "unnir/cVAE (MIT declared in README.md) - architecture study only",
+      "retrieved_at_utc": "2026-11-27T11:19:27Z",
+      "commit_sha": "8451c61770b3fd47bd9b166b1061f00606c25d39",
+      "local_cache_path": "sources/reference_signatures/ref_unnir_cvae.json",
+      "usage_scope": "architecture_study_only"
+    },
+    {
+      "id": "ref_julian_conv_vae",
+      "kind": "reference_repo",
+      "modality": "architecture",
+      "canonical_url": "https://github.com/julian-8897/conv-vae-pytorch",
+      "license_spdx": "MIT",
+      "per_item_license_rule": "repo_license_file",
+      "attribution_text": "julian-8897/conv-vae-pytorch (MIT LICENSE) - architecture study only",
+      "retrieved_at_utc": "2026-11-27T11:19:30Z",
+      "commit_sha": "78ed3421402c517bc145c6b1b623c2f840f76479",
+      "local_cache_path": "sources/reference_signatures/ref_julian_conv_vae.json",
+      "usage_scope": "architecture_study_only"
+    },
+    {
+      "id": "ref_pytorch_examples_vae",
+      "kind": "reference_repo",
+      "modality": "architecture",
+      "canonical_url": "https://github.com/pytorch/examples",
+      "license_spdx": "BSD-3-Clause",
+      "per_item_license_rule": "repo_license_file",
+      "attribution_text": "pytorch/examples vae subpath (BSD-3-Clause LICENSE) - architecture study only",
+      "retrieved_at_utc": "2026-11-27T11:19:31Z",
+      "commit_sha": "acc295dc7b90714f1bf47f06004fc19a7fe235c4",
+      "local_cache_path": "sources/reference_signatures/ref_pytorch_examples_vae.json",
+      "usage_scope": "architecture_study_only"
+    },
+    {
+      "id": "ref_teapearce_cond_diffusion",
+      "kind": "reference_repo",
+      "modality": "architecture",
+      "canonical_url": "https://github.com/TeaPearce/Conditional_Diffusion_MNIST",
+      "license_spdx": "MIT",
+      "per_item_license_rule": "repo_license_file",
+      "attribution_text": "TeaPearce/Conditional_Diffusion_MNIST (MIT LICENSE) - architecture study only",
+      "retrieved_at_utc": "2026-11-27T11:19:32Z",
+      "commit_sha": "657b49854bbf844caa5580177243ae607c79339f",
+      "local_cache_path": "sources/reference_signatures/ref_teapearce_cond_diffusion.json",
+      "usage_scope": "architecture_study_only"
+    },
+    {
+      "id": "ref_lucidrains_ddpm",
+      "kind": "reference_repo",
+      "modality": "architecture",
+      "canonical_url": "https://github.com/lucidrains/denoising-diffusion-pytorch",
+      "license_spdx": "MIT",
+      "per_item_license_rule": "repo_license_file",
+      "attribution_text": "lucidrains/denoising-diffusion-pytorch (MIT LICENSE) - architecture study only",
+      "retrieved_at_utc": "2026-11-27T11:19:35Z",
+      "commit_sha": "c8155b1dc622e3f1ef0d53dc6e5a570ca105bcec",
+      "local_cache_path": "sources/reference_signatures/ref_lucidrains_ddpm.json",
+      "usage_scope": "architecture_study_only"
+    },
+    {
+      "id": "ref_bharqav_tiny_diffusion",
+      "kind": "reference_repo",
+      "modality": "architecture",
+      "canonical_url": "https://github.com/bharqav/tiny-diffusion",
+      "license_spdx": "MIT",
+      "per_item_license_rule": "repo_license_file",
+      "attribution_text": "bharqav/tiny-diffusion (MIT LICENSE) - architecture study only",
+      "retrieved_at_utc": "2026-11-27T11:19:37Z",
+      "commit_sha": "91af42d0ec9f31cd2c5715a9ca2f5db1c75d2a6b",
+      "local_cache_path": "sources/reference_signatures/ref_bharqav_tiny_diffusion.json",
+      "usage_scope": "architecture_study_only"
+    },
+    {
+      "id": "ref_karpathy_nanogpt",
+      "kind": "reference_repo",
+      "modality": "architecture",
+      "canonical_url": "https://github.com/karpathy/nanoGPT",
+      "license_spdx": "MIT",
+      "per_item_license_rule": "repo_license_file",
+      "attribution_text": "karpathy/nanoGPT (MIT LICENSE) - architecture study only",
+      "retrieved_at_utc": "2026-11-27T11:19:39Z",
+      "commit_sha": "3adf61e154c3fe3fca428ad6bc3818b27a3b8291",
+      "local_cache_path": "sources/reference_signatures/ref_karpathy_nanogpt.json",
+      "usage_scope": "architecture_study_only"
+    },
+    {
+      "id": "ref_magenta_ddsp",
+      "kind": "reference_repo",
+      "modality": "architecture",
+      "canonical_url": "https://github.com/magenta/ddsp",
+      "license_spdx": "Apache-2.0",
+      "per_item_license_rule": "repo_license_file",
+      "attribution_text": "magenta/ddsp (Apache-2.0 LICENSE) - architecture study only",
+      "retrieved_at_utc": "2026-11-27T11:19:42Z",
+      "commit_sha": "676aa9d8016e9b0e962d02cb9133081439e4a435",
+      "local_cache_path": "sources/reference_signatures/ref_magenta_ddsp.json",
+      "usage_scope": "architecture_study_only"
+    }
+  ]
+}

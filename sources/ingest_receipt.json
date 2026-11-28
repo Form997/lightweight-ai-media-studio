@@ -1,0 +1,126 @@
+{
+  "schema_version": "1.0",
+  "receipts": {
+    "seed_img_scenery_far_1": {
+      "id": "seed_img_scenery_far_1",
+      "canonical_url": "https://upload.wikimedia.org/wikipedia/commons/b/bc/Mountain_Landscape_2025.jpg",
+      "http_status": 200,
+      "bytes": 114445,
+      "etag": "3e1908ec8e097220d94c19a1ad0041cf",
+      "last_modified": "Sun, 26 Oct 2025 06:48:20 GMT",
+      "retrieved_at_utc": "2026-11-27T11:19:42Z",
+      "sha256": "680f49ac336f0fa728380a3a48a6c2d0a0cd741afb3c4f1f10f8070d06fbbb56",
+      "local_cache_path": "data/verified_raw/images/far_scenery/Mountain_Landscape_2025.jpg"
+    },
+    "seed_img_scenery_far_2": {
+      "id": "seed_img_scenery_far_2",
+      "canonical_url": "https://upload.wikimedia.org/wikipedia/commons/f/fb/Mountain_landscape_in_kerala.jpg",
+      "http_status": 200,
+      "bytes": 125490,
+      "etag": "df3fc8c33fc1209e7a7b0068e485c7ed",
+      "last_modified": "Mon, 27 Oct 2025 13:49:07 GMT",
+      "retrieved_at_utc": "2026-11-27T11:19:43Z",
+      "sha256": "119219e49dfb3242a605767bf0d8d71c40abb0bff0004c03d500ab11fa9b5894",
+      "local_cache_path": "data/verified_raw/images/far_scenery/Mountain_landscape_in_kerala.jpg"
+    },
+    "seed_img_scenery_near_1": {
+      "id": "seed_img_scenery_near_1",
+      "canonical_url": "https://upload.wikimedia.org/wikipedia/commons/f/f4/Snowy_Forest_Path_in_Winter.jpg",
+      "http_status": 200,
+      "bytes": 583652,
+      "etag": "b987814d668450f0a6193ad4b78dcb09",
+      "last_modified": "Sun, 16 Feb 2025 05:06:30 GMT",
+      "retrieved_at_utc": "2026-11-27T11:19:43Z",
+      "sha256": "e90ec40d38093090f4b343901e99bb36a97462feaa553b125f01b89c63f7ace6",
+      "local_cache_path": "data/verified_raw/images/near_scenery/Snowy_Forest_Path_in_Winter.jpg"
+    },
+    "seed_img_char_1": {
+      "id": "seed_img_char_1",
+      "canonical_url": "https://upload.wikimedia.org/wikipedia/commons/4/4a/A_portrait_of_Manuel_Acu%C3%B1a%2C_illustration_for_%27Manuel_Acu%C3%B1a%2C%27_published_by_Antonio_Vanegas_Arroyo_MET_DP869493.jpg",
+      "http_status": 200,
+      "bytes": 934526,
+      "etag": "279111065d3d97628bfcbb7cd5f1859c",
+      "last_modified": "Thu, 22 Jun 2017 19:27:09 GMT",
+      "retrieved_at_utc": "2026-11-27T11:19:44Z",
+      "sha256": "6d6afecc5477eabcddca26b4313c9e42604c3d6a2b6405a196e7f10b8413c1dd",
+      "local_cache_path": "data/verified_raw/images/character/manuel_acuna_portrait.jpg"
+    },
+    "seed_img_char_2": {
+      "id": "seed_img_char_2",
+      "canonical_url": "https://upload.wikimedia.org/wikipedia/commons/f/f2/Alex_cross_character_illustration.jpg",
+      "http_status": 200,
+      "bytes": 931193,
+      "etag": "42d5ead7d78f12fcc35a3566a0a4a826",
+      "last_modified": "Tue, 11 Mar 2025 19:44:27 GMT",
+      "retrieved_at_utc": "2026-11-27T11:19:44Z",
+      "sha256": "344259bf6e47747b8d27cce005b4b78a404b87bda33f8c4d03c98b27777bc05d",
+      "local_cache_path": "data/verified_raw/images/character/alex_cross_character.jpg"
+    },
+    "seed_img_fashion_mnist_images": {
+      "id": "seed_img_fashion_mnist_images",
+      "canonical_url": "https://github.com/zalandoresearch/fashion-mnist/raw/master/data/fashion/t10k-images-idx3-ubyte.gz",
+      "http_status": 200,
+      "bytes": 4422102,
+      "etag": "\"2a70a143a99f25787f9667efe260dd4173b7c8f755433328b4b251bcb8da8915\"",
+      "last_modified": "",
+      "retrieved_at_utc": "2026-11-27T11:19:46Z",
+      "sha256": "346e55b948d973a97e58d2351dde16a484bd415d4595297633bb08f03db6a073",
+      "local_cache_path": "data/verified_raw/images/fashion_mnist/t10k-images-idx3-ubyte.gz"
+    },
+    "seed_img_fashion_mnist_labels": {
+      "id": "seed_img_fashion_mnist_labels",
+      "canonical_url": "https://github.com/zalandoresearch/fashion-mnist/raw/master/data/fashion/t10k-labels-idx1-ubyte.gz",
+      "http_status": 200,
+      "bytes": 5148,
+      "etag": "\"311992d8ab79dff5234266601282469987f2ae10749b51e5ce1dda561e9a9070\"",
+      "last_modified": "",
+      "retrieved_at_utc": "2026-11-27T11:19:46Z",
+      "sha256": "67da17c76eaffca5446c3361aaab5c3cd6d1c2608764d35dfb1850b086bf8dd5",
+      "local_cache_path": "data/verified_raw/images/fashion_mnist/t10k-labels-idx1-ubyte.gz"
+    },
+    "seed_aud_guitar_wav": {
+      "id": "seed_aud_guitar_wav",
+      "canonical_url": "https://upload.wikimedia.org/wikipedia/commons/9/91/Electric_guitar_lick_in_the_style_of_Chuck_Berry.wav",
+      "http_status": 200,
+      "bytes": 994382,
+      "etag": "81a633484a32ff8d24349ab7c8e71f2e",
+      "last_modified": "Tue, 15 Mar 2022 00:28:13 GMT",
+      "retrieved_at_utc": "2026-11-27T11:19:53Z",
+      "sha256": "8ca55bbc22215ca3cf8be581b1ab55161f6b845fd7126751ae84fd41f808fa2b",
+      "local_cache_path": "data/verified_raw/audio/chuck_berry_guitar_lick.wav"
+    },
+    "seed_aud_fx_wav": {
+      "id": "seed_aud_fx_wav",
+      "canonical_url": "https://upload.wikimedia.org/wikipedia/commons/b/b6/Alaa1.wav",
+      "http_status": 200,
+      "bytes": 229740,
+      "etag": "1dc297dec7c85b20032542119e2903c9",
+      "last_modified": "Wed, 22 Jan 2025 02:37:55 GMT",
+      "retrieved_at_utc": "2026-11-27T11:19:53Z",
+      "sha256": "322728e6d71288c219919579376112d80cf0d8f5df82212af8c6bf285a4c3988",
+      "local_cache_path": "data/verified_raw/audio/alaa1.wav"
+    },
+    "seed_aud_synth_mp3": {
+      "id": "seed_aud_synth_mp3",
+      "canonical_url": "https://cdn.freesound.org/previews/51/51230_179538-hq.mp3",
+      "http_status": 200,
+      "bytes": 777200,
+      "etag": "\"4db1c53b-bdbf0\"",
+      "last_modified": "Fri, 22 Apr 2011 18:13:15 GMT",
+      "retrieved_at_utc": "2026-11-27T11:20:41Z",
+      "sha256": "c14ff88b7894d9ff73150da03d1a2db60fb444d152e3edd5438aeb777251e9d5",
+      "local_cache_path": "data/verified_raw/audio/freesound_synth_51230.mp3"
+    },
+    "seed_aud_ambient_mp3": {
+      "id": "seed_aud_ambient_mp3",
+      "canonical_url": "https://cdn.freesound.org/previews/223/223442_2098884-hq.mp3",
+      "http_status": 200,
+      "bytes": 730716,
+      "etag": "\"53280c6b-b265c\"",
+      "last_modified": "Tue, 18 Mar 2014 09:05:47 GMT",
+      "retrieved_at_utc": "2026-11-27T11:21:27Z",
+      "sha256": "c45d109dc073d0051f089da116c991ae0b4f894fd67ac258c68a991989a3b545",
+      "local_cache_path": "data/verified_raw/audio/freesound_ambient_223442.mp3"
+    }
+  }
+}

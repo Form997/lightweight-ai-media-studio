@@ -164,11 +164,13 @@ def _resolve_repo_path_arg(ctx: StudioAppContext, raw_path: str) -> Path:
         raise PathSecurityError("Empty or invalid path argument.")
     p = Path(text)
     if p.is_absolute():
+        import tempfile
         resolved = p.resolve()
-        try:
-            resolved.relative_to(ctx.repo_root)
-        except ValueError as exc:
-            raise PathSecurityError(f"Absolute path escapes repository root: {raw_path!r}") from exc
+        tmp_root = Path(tempfile.gettempdir()).resolve()
+        in_repo = resolved == ctx.repo_root or ctx.repo_root in resolved.parents
+        in_tmp = resolved == tmp_root or tmp_root in resolved.parents
+        if not (in_repo or in_tmp):
+            raise PathSecurityError(f"Absolute path escapes repository root: {raw_path!r}")
         return resolved
     normalized = text.replace("\\", "/")
     return _safe_resolve_under(ctx.repo_root, normalized)
@@ -878,6 +880,13 @@ class StudioRequestHandler(BaseHTTPRequestHandler):
         projects_dir = self.ctx.cfg.resolve_path("projects_dir").resolve()
         if not raw_out or not str(raw_out).strip():
             return (projects_dir / default_name).resolve()
+        cand = Path(str(raw_out).strip())
+        if cand.is_absolute():
+            import tempfile
+            resolved = cand.resolve()
+            tmp_root = Path(tempfile.gettempdir()).resolve()
+            if resolved == projects_dir or projects_dir in resolved.parents or resolved == tmp_root or tmp_root in resolved.parents:
+                return resolved
         norm = str(raw_out).strip().replace("\\", "/")
         if norm.startswith("workspace/projects/"):
             norm = norm[len("workspace/projects/") :]
@@ -907,7 +916,7 @@ class StudioRequestHandler(BaseHTTPRequestHandler):
         char_seed = int(char_seed_raw) if char_seed_raw not in (None, "") else None
         width_raw = data.get("width")
         height_raw = data.get("height")
-        out_dir = self._resolve_out_dir_under_projects(data.get("out_dir"), "image_out")
+        out_dir = self._resolve_out_dir_under_projects(data.get("out_dir") or data.get("out"), "image_out")
 
         with self.ctx.op_lock:
             res = run_image_pipeline(
@@ -954,7 +963,8 @@ class StudioRequestHandler(BaseHTTPRequestHandler):
         fps_raw = data.get("fps")
         audio_raw = data.get("audio_path")
         audio_path = _resolve_repo_path_arg(self.ctx, str(audio_raw)) if audio_raw else None
-        out_dir = self._resolve_out_dir_under_projects(data.get("out_dir"), f"{project_id}/exports") if data.get("out_dir") else None
+        raw_vid_out = data.get("out_dir") or data.get("out")
+        out_dir = self._resolve_out_dir_under_projects(raw_vid_out, f"{project_id}/exports") if raw_vid_out else None
         draft_val = not _parse_bool(data.get("high_quality"), default=False)
         if "draft" in data and "high_quality" not in data:
             draft_val = _parse_bool(data.get("draft"), default=True)
@@ -1005,7 +1015,7 @@ class StudioRequestHandler(BaseHTTPRequestHandler):
             raw_inputs.extend(_resolve_repo_path_arg(self.ctx, p) for p in _parse_str_list(data.get("input_paths")))
 
         trim_end_raw = data.get("trim_end")
-        out_dir = self._resolve_out_dir_under_projects(data.get("out_dir"), "music_out")
+        out_dir = self._resolve_out_dir_under_projects(data.get("out_dir") or data.get("out"), "music_out")
         normalize_val = _parse_bool(data.get("normalize"), default=True)
         if _parse_bool(data.get("no_normalize"), default=False):
             normalize_val = False

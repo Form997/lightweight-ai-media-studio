@@ -1,0 +1,21 @@
+{
+  "lang": "en",
+  "lang_name": "English",
+  "app_title": "Lightweight Multimodal Studio",
+  "subtitle": "Offline ~100 MB AI Studio — Legal, Editable & Safe",
+  "tabs": {
+    "studio": "Create & Import",
+    "frames": "Frame Editor",
+    "sources": "Legal Sources",
+    "train": "Weights & Training",
+    "ops": "Backup, UI & Update",
+    "docs": "User Guide"
+  },
+  "update": {
+    "title": "App Updates (Opt-in)",
+    "check_btn": "Check for Updates (Online)",
+    "apply_btn": "Update Now (User Approved)",
+    "idle_label": "Auto-update when idle after work finishes",
+    "offline_note": "Offline by default — connects to GitHub only when you click Check."
+  }
+}

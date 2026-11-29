@@ -1,0 +1,21 @@
+{
+  "lang": "ja",
+  "lang_name": "日本語",
+  "app_title": "Lightweight Multimodal Studio",
+  "subtitle": "オフライン約100MB AIスタジオ — 合法・編集可能・安全",
+  "tabs": {
+    "studio": "生成・入力",
+    "frames": "フレーム編集",
+    "sources": "合法ソース",
+    "train": "重み・再学習",
+    "ops": "バックアップ・UI・更新",
+    "docs": "ガイド"
+  },
+  "update": {
+    "title": "アプリ更新（任意）",
+    "check_btn": "更新を確認（ネット接続）",
+    "apply_btn": "今すぐ更新（承認済み）",
+    "idle_label": "作業終了後のアイドル時に自動更新",
+    "offline_note": "既定は完全オフライン。ボタンを押した時のみ更新確認します。"
+  }
+}

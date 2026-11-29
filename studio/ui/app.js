@@ -1219,6 +1219,83 @@
       renderSafeMarkdown(state.activeDocContent, e.target.value.trim());
     });
 
+    // Multi-language offline auto-detect & selector
+    async function applyLocalePack(langChoice) {
+      const supported = ["vi", "en", "ja", "ko", "zh"];
+      let lang = langChoice;
+      if (!lang || lang === "auto") {
+        const nav = (navigator.language || "vi").toLowerCase().slice(0, 2);
+        lang = supported.includes(nav) ? nav : "vi";
+      }
+      if (!supported.includes(lang)) lang = "vi";
+      try {
+        const resp = await fetch(`/locales/${lang}.json`);
+        if (!resp.ok) return;
+        const pack = await resp.json();
+        if (pack.app_title && $("app-title")) $("app-title").textContent = pack.app_title;
+        if (pack.subtitle && $("app-subtitle")) $("app-subtitle").textContent = pack.subtitle;
+        if (pack.tabs) {
+          Object.entries(pack.tabs).forEach(([tabId, label]) => {
+            const btn = document.getElementById(`tab-btn-${tabId}`);
+            if (btn) btn.textContent = label;
+          });
+        }
+        if (pack.update && pack.update.check_btn && $("btn-check-update")) {
+          $("btn-check-update").textContent = pack.update.check_btn;
+        }
+        document.documentElement.lang = lang;
+      } catch (_) {}
+    }
+
+    const langSel = $("lang-selector");
+    if (langSel) {
+      const savedLang = localStorage.getItem("studio_lang") || "auto";
+      langSel.value = savedLang;
+      applyLocalePack(savedLang);
+      langSel.addEventListener("change", (e) => {
+        const chosen = e.target.value;
+        localStorage.setItem("studio_lang", chosen);
+        applyLocalePack(chosen);
+      });
+    }
+
+    const btnUpdate = $("btn-check-update");
+    if (btnUpdate) {
+      btnUpdate.addEventListener("click", async () => {
+        const allow = window.confirm(
+          "Bạn có cho phép App kết nối mạng (GitHub) để kiểm tra bản cập nhật mới không?\n(Mặc định App luôn chạy 100% ngoại tuyến.)"
+        );
+        if (!allow) return;
+        showBanner("Đang kiểm tra bản cập nhật mới...");
+        try {
+          const chk = await apiJson("/api/ops/update/check", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ allow_network: true, auto_update_on_idle: true }),
+          });
+          if (!chk.update_available) {
+            showBanner(`App đang ở phiên bản mới nhất (${chk.local_commit || "main"}).`, "success");
+          } else {
+            const doApply = window.confirm(
+              `Có ${chk.behind_count} bản cập nhật mới (${chk.local_commit} -> ${chk.remote_commit}).\nBạn muốn cập nhật ngay bây giờ không? (Nếu chọn Hủy, App sẽ ghi nhớ để cập nhật sau khi bạn hoàn thành công việc.)`
+            );
+            if (doApply) {
+              const applied = await apiJson("/api/ops/update/apply", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ user_approved: true }),
+              });
+              showBanner(`Đã cập nhật thành công lên ${applied.local_commit || "mới nhất"}! Hãy mở lại App để áp dụng.`, "success");
+            } else {
+              showBanner("Đã ghi nhớ bản cập nhật — sẽ tự động áp dụng khi bạn dừng hẳn công việc.", "success");
+            }
+          }
+        } catch (err) {
+          showBanner(`Lỗi kiểm tra cập nhật: ${err.message}`, "error");
+        }
+      });
+    }
+
     updateStudioVisibility();
   }
 

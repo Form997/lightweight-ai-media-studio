@@ -42,6 +42,7 @@ from studio.ops.ui_config import (
     save_ui_config,
 )
 from studio.ops.overview import build_studio_overview, export_overview_markdown
+from studio.ops.updater import apply_update_safely, check_for_updates, load_update_state
 from studio.ops.versions import VersionSwitchError, activate_version, list_versions
 from studio.pipeline.exporter import ExportError, load_presets, resolve_ffmpeg
 from studio.pipeline.image import ImagePipelineError, run_image_pipeline
@@ -528,6 +529,10 @@ class StudioRequestHandler(BaseHTTPRequestHandler):
             self._send_json(HTTPStatus.OK, build_studio_overview(cfg=self.ctx.cfg))
             return
 
+        if path == "/api/ops/update/status":
+            self._send_json(HTTPStatus.OK, {"ok": True, **load_update_state(repo_root=self.ctx.repo_root)})
+            return
+
         if path in ("/api/docs", "/docs"):
             self._handle_list_docs()
             return
@@ -696,6 +701,29 @@ class StudioRequestHandler(BaseHTTPRequestHandler):
             with self.ctx.op_lock:
                 res = export_overview_markdown(repo_root=self.ctx.repo_root)
             self._send_json(HTTPStatus.OK, res)
+            return
+
+        if path == "/api/ops/update/check":
+            body = self._read_json_dict(allow_empty=True)
+            allow_net = _parse_bool(body.get("allow_network"), default=False)
+            auto_idle = body.get("auto_update_on_idle")
+            auto_idle_val = _parse_bool(auto_idle, default=False) if auto_idle is not None else None
+            with self.ctx.op_lock:
+                res = check_for_updates(
+                    repo_root=self.ctx.repo_root,
+                    allow_network=allow_net,
+                    auto_update_on_idle=auto_idle_val,
+                )
+            self._send_json(HTTPStatus.OK, res)
+            return
+
+        if path == "/api/ops/update/apply":
+            body = self._read_json_dict(allow_empty=True)
+            approved = _parse_bool(body.get("user_approved"), default=False)
+            with self.ctx.op_lock:
+                res = apply_update_safely(repo_root=self.ctx.repo_root, user_approved=approved)
+            status_code = HTTPStatus.OK if res.get("ok") else HTTPStatus.BAD_REQUEST
+            self._send_json(status_code, res)
             return
 
         self._send_error_json(HTTPStatus.NOT_FOUND, f"Unknown endpoint: {path}")

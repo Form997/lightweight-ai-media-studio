@@ -1,0 +1,21 @@
+{
+  "lang": "ko",
+  "lang_name": "한국어",
+  "app_title": "Lightweight Multimodal Studio",
+  "subtitle": "오프라인 ~100MB AI 스튜디오 — 합법·편집 가능·안전",
+  "tabs": {
+    "studio": "생성 및 입력",
+    "frames": "프레임 편집",
+    "sources": "합법 데이터 소스",
+    "train": "가중치 및 재학습",
+    "ops": "백업·UI·업데이트",
+    "docs": "사용 설명서"
+  },
+  "update": {
+    "title": "앱 업데이트 (선택)",
+    "check_btn": "업데이트 확인 (네트워크 필요)",
+    "apply_btn": "지금 업데이트 (사용자 승인)",
+    "idle_label": "작업 완료 후 유휴 시 자동 업데이트",
+    "offline_note": "기본 오프라인 모드 — 확인 버튼을 누를 때만 연결합니다."
+  }
+}

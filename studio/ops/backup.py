@@ -25,6 +25,7 @@ _MANAGED_DIRS: tuple[str, ...] = (
     "studio",
     "workspace/projects",
     "scripts",
+    "docs_vi",
 )
 _MANAGED_ROOT_FILES: tuple[str, ...] = (
     "ATTRIBUTION.md",

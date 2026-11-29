@@ -876,7 +876,7 @@ def export_video(
             f"Pure-Python fallback video export requires '.wav' audio, got '{audio_file.suffix or '<none>'}' ({audio_file})."
         )
     stem = dest.stem or "export"
-    frames_export_dir = dest.parent / "frames_export"
+    frames_export_dir = dest.parent / "frames_export" / stem
     frames_export_dir.mkdir(parents=True, exist_ok=True)
     for old_png in frames_export_dir.glob("frame_*.png"):
         old_png.unlink(missing_ok=True)

@@ -209,6 +209,37 @@ def run_image_pipeline(
         return _run_input(mgr, paths, action_norm, opts)
 
 
+def load_character_embedding_json(ref_path: Path, expected_dim: int = 192, num_tokens: int = 8) -> tuple[torch.Tensor, torch.Tensor]:
+    """Load saved character_embedding.json into normalized z_id (1, D) and char_tokens (1, T, D)."""
+    try:
+        raw = json.loads(ref_path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        raise ImagePipelineError(f"Invalid character embedding JSON '{ref_path}': {exc}") from exc
+    if not isinstance(raw, dict) or not isinstance(raw.get("z_id"), list):
+        raise ImagePipelineError(f"Character embedding JSON missing 'z_id' list: {ref_path}")
+    z_list = raw["z_id"]
+    if len(z_list) != expected_dim or any(
+        isinstance(v, bool) or not isinstance(v, (int, float)) or not np.isfinite(float(v)) for v in z_list
+    ):
+        raise ImagePipelineError(f"Character embedding 'z_id' must contain {expected_dim} finite numbers: {ref_path}")
+    z_id = F.normalize(torch.tensor(z_list, dtype=torch.float32).unsqueeze(0), p=2, dim=-1)
+
+    raw_tokens = raw.get("char_tokens")
+    if isinstance(raw_tokens, list) and len(raw_tokens) == num_tokens:
+        valid_toks = all(
+            isinstance(row, list)
+            and len(row) == expected_dim
+            and all(not isinstance(v, bool) and isinstance(v, (int, float)) and np.isfinite(float(v)) for v in row)
+            for row in raw_tokens
+        )
+        if not valid_toks:
+            raise ImagePipelineError(f"Invalid 'char_tokens' shape or values in {ref_path}")
+        char_tokens = torch.tensor(raw_tokens, dtype=torch.float32).unsqueeze(0)
+    else:
+        char_tokens = z_id.unsqueeze(1).expand(-1, num_tokens, -1).contiguous()
+    return z_id, char_tokens
+
+
 def _encode_character_stage(
     mgr: ModelManager,
     character_ref: Path | str | None,
@@ -225,8 +256,11 @@ def _encode_character_stage(
                 ref_str = str(character_ref)
                 ref_path = Path(ref_str)
                 if ref_path.is_file():
-                    ref_t, _ = _load_image_tensor_64(ref_path)
-                    z_id, char_tokens = char_mod.encode_identity(ref_t)
+                    if ref_path.suffix.lower() == ".json":
+                        z_id, char_tokens = load_character_embedding_json(ref_path)
+                    else:
+                        ref_t, _ = _load_image_tensor_64(ref_path)
+                        z_id, char_tokens = char_mod.encode_identity(ref_t)
                 elif ref_str.lstrip("-").isdigit():
                     z_id, char_tokens = char_mod.identity_from_seed(int(ref_str))
                 else:
@@ -371,13 +405,15 @@ def _run_input(
     out_dir = opts.out_dir
     if action == "extract-char":
         z_list: list[torch.Tensor] = []
+        tok_list: list[torch.Tensor] = []
         per_image: list[dict[str, Any]] = []
         with mgr.acquire("character_id") as (char_mod,):
             with torch.no_grad():
                 for idx, p in enumerate(paths):
                     t_img, orig_sz = _load_image_tensor_64(p)
-                    z_id, _ = char_mod.encode_identity(t_img)
+                    z_id, c_tokens = char_mod.encode_identity(t_img)
                     z_list.append(z_id.cpu())
+                    tok_list.append(c_tokens.cpu())
                     per_image.append(
                         {
                             "index": idx + 1,
@@ -388,6 +424,7 @@ def _run_input(
 
         stacked = torch.cat(z_list, dim=0)
         mean_z = F.normalize(stacked.mean(dim=0, keepdim=True), p=2, dim=-1)
+        mean_tokens = torch.cat(tok_list, dim=0).mean(dim=0, keepdim=True)
         pairwise: list[float] = []
         for i in range(len(z_list)):
             for j in range(i + 1, len(z_list)):
@@ -399,6 +436,7 @@ def _run_input(
             "action": "extract-char",
             "input_count": len(paths),
             "z_id": [round(float(v), 6) for v in mean_z.squeeze(0).tolist()],
+            "char_tokens": [[round(float(x), 6) for x in row] for row in mean_tokens.squeeze(0).tolist()],
             "pairwise_cosine": pairwise,
             "inputs": per_image,
         }

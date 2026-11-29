@@ -187,6 +187,15 @@ _COMMAND_SPECS: tuple[tuple[str, str, tuple[tuple[str, dict[str, object]], ...]]
             ("--dry-run", {"action": "store_true"}),
         ),
     ),
+    (
+        "serve",
+        "Start offline loopback Web UI and JSON API server",
+        (
+            ("--host", {"default": "127.0.0.1"}),
+            ("--port", {"type": int, "default": 8765}),
+            ("--no-open", {"action": "store_true"}),
+        ),
+    ),
 )
 
 
@@ -494,6 +503,23 @@ def main(argv: list[str] | None = None) -> int:
         )
         print(json.dumps(res, indent=2))
         return 0 if res.get("ok") else 2
+
+    if args.command == "serve":
+        from studio.core.offline import OfflineViolationError, is_loopback_host
+        from studio.server.app import run_server
+
+        cfg = load_config(repo_root=root)
+        if cfg.runtime.offline_mode and not is_loopback_host(args.host):
+            raise OfflineViolationError(
+                f"Refusing non-loopback host '{args.host}' while offline_mode=true."
+            )
+        run_server(
+            host=str(args.host),
+            port=int(args.port),
+            repo_root=root,
+            open_browser=not bool(args.no_open),
+        )
+        return 0
 
     return 1
 

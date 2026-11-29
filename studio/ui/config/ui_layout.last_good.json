@@ -1,0 +1,57 @@
+{
+  "schema_version": "1.0",
+  "app_title": "Xưởng Đa Phương Thức Nhẹ (~100 MB)",
+  "language": "vi",
+  "theme": "light",
+  "compact_mode": false,
+  "show_advanced_params": false,
+  "default_tab": "studio",
+  "defaults": {
+    "image_count": 1,
+    "video_preset": "vertical_9_16",
+    "video_frames": 8,
+    "video_fps": 12,
+    "video_draft": true,
+    "music_bpm": 120.0,
+    "music_duration_sec": 4.0,
+    "music_preset": "audio_master"
+  },
+  "tabs": [
+    {
+      "id": "studio",
+      "order": 1,
+      "visible": true,
+      "label_key": "tab.studio"
+    },
+    {
+      "id": "frames",
+      "order": 2,
+      "visible": true,
+      "label_key": "tab.frames"
+    },
+    {
+      "id": "sources",
+      "order": 3,
+      "visible": true,
+      "label_key": "tab.sources"
+    },
+    {
+      "id": "weights",
+      "order": 4,
+      "visible": true,
+      "label_key": "tab.weights"
+    },
+    {
+      "id": "ops",
+      "order": 5,
+      "visible": true,
+      "label_key": "tab.ops"
+    },
+    {
+      "id": "docs",
+      "order": 6,
+      "visible": true,
+      "label_key": "tab.docs"
+    }
+  ]
+}

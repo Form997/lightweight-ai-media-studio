@@ -26,6 +26,7 @@ from studio.pipeline.exporter import (
     read_mjpeg_avi_frames,
     resolve_ffmpeg,
 )
+from studio.pipeline.image import ImagePipelineError, load_character_embedding_json
 
 _VALID_SCENERY = ("none", "near", "mid", "far", "custom")
 
@@ -307,9 +308,15 @@ def _acquire_locked_character(
                 ref_str = str(character_ref)
                 ref_p = Path(ref_str)
                 if ref_p.is_file():
-                    with Image.open(ref_p) as im:
-                        ref_t = _pil_to_tensor_64(im)
-                    z_id, char_tokens = char_mod.encode_identity(ref_t)
+                    if ref_p.suffix.lower() == ".json":
+                        try:
+                            z_id, char_tokens = load_character_embedding_json(ref_p)
+                        except ImagePipelineError as exc:
+                            raise VideoPipelineError(str(exc)) from exc
+                    else:
+                        with Image.open(ref_p) as im:
+                            ref_t = _pil_to_tensor_64(im)
+                        z_id, char_tokens = char_mod.encode_identity(ref_t)
                 elif ref_str.lstrip("-").isdigit():
                     effective_seed = int(ref_str)
                     z_id, char_tokens = char_mod.identity_from_seed(effective_seed)
@@ -589,9 +596,11 @@ def _run_video_input(
         z_id_sha256 = hashlib.sha256(z_id.numpy().tobytes()).hexdigest()
 
         palette_ref_64 = ref_64
-        if character_ref is not None and Path(str(character_ref)).is_file():
-            with Image.open(Path(str(character_ref))) as cim:
-                palette_ref_64 = _pil_to_tensor_64(cim)
+        if character_ref is not None:
+            cref_path = Path(str(character_ref))
+            if cref_path.is_file() and cref_path.suffix.lower() != ".json":
+                with Image.open(cref_path) as cim:
+                    palette_ref_64 = _pil_to_tensor_64(cim)
 
         # Optional scenery parallax swap/enhancement
         scn_frames: torch.Tensor | None = None

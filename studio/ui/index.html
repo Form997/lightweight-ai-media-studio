@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Xưởng Đa Phương Thức Nhẹ (~100 MB)</title>
+  <link id="theme-link" rel="stylesheet" href="/themes/light.css">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-wrap">
+      <h1 id="app-title">Xưởng Đa Phương Thức Nhẹ (~100 MB)</h1>
+      <p id="app-subtitle" class="brand-sub">Chạy 100% Ngoại Tuyến • Giới hạn Trọng số ~100 MB • Hỗ trợ CPU nhẹ</p>
+    </div>
+    <div class="status-bar">
+      <span id="badge-offline" class="badge ok">Ngoại tuyến: BẬT (127.0.0.1)</span>
+      <span id="badge-weights" class="badge">Trọng số: --</span>
+      <span id="badge-ram" class="badge">RAM: -- MB</span>
+      <span id="badge-ffmpeg" class="badge">FFmpeg: --</span>
+      <button id="btn-theme-toggle" class="btn" type="button">Sáng / Tối</button>
+      <button id="btn-quick-reset-ui" class="btn" type="button" title="Khôi phục giao diện mặc định nếu bị ẩn tab">Khôi phục giao diện</button>
+    </div>
+  </header>
+
+  <nav id="main-tablist" class="tablist" role="tablist" aria-label="Điều hướng chính"></nav>
+
+  <main class="container">
+    <div id="status-banner" class="banner hidden" role="status" aria-live="polite"></div>
+
+    <!-- TAB 1: STUDIO -->
+    <section id="panel-studio" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-studio">
+      <div class="card">
+        <h2>Xưởng Sáng Tạo Đa Phương Thức (Hệ Thống Kép)</h2>
+        <p class="muted">Chọn loại nội dung muốn làm, sau đó chọn <strong>Tạo mới</strong> từ mô tả hoặc <strong>Nhập có sẵn</strong> tệp từ máy tính.</p>
+
+        <div class="pill-row" role="group" aria-label="Chọn phương thức">
+          <button type="button" class="pill-btn active" data-modality="image">Ảnh (Image)</button>
+          <button type="button" class="pill-btn" data-modality="video">Video</button>
+          <button type="button" class="pill-btn" data-modality="music">Âm nhạc (Music)</button>
+        </div>
+
+        <div class="mode-cards">
+          <label class="mode-card selected" id="card-mode-generate">
+            <input type="radio" name="dual-mode" value="generate" checked>
+            <div>
+              <strong>Tạo mới (Generate)</strong>
+              <div class="muted">Hệ thống tự vẽ ảnh, dựng video hoặc sáng tác nhạc mới hoàn toàn từ mô tả của bạn.</div>
+            </div>
+          </label>
+          <label class="mode-card" id="card-mode-input">
+            <input type="radio" name="dual-mode" value="input">
+            <div>
+              <strong>Nhập có sẵn (Input)</strong>
+              <div class="muted">Dùng ảnh, video hoặc tệp nhạc có sẵn trên máy để biến tấu, khóa nhân vật, ghép hoặc chuẩn hóa.</div>
+            </div>
+          </label>
+        </div>
+
+        <!-- IMAGE FORM -->
+        <form id="form-image" class="modality-form">
+          <div class="form-grid">
+            <div class="field full">
+              <label for="img-prompt">Mô tả nội dung ảnh (Prompt)</label>
+              <input id="img-prompt" type="text" value="nhân vật hoạt hình đứng giữa núi tuyết" placeholder="Ví dụ: chân dung nhân vật giữa rừng thông buổi sáng">
+            </div>
+            <div class="field img-input-only hidden">
+              <label for="img-input-paths">Đường dẫn ảnh có sẵn (trong kho dữ liệu hoặc workspace, cách nhau dấu phẩy)</label>
+              <input id="img-input-paths" type="text" placeholder="data/verified_raw/images/character/manuel_acuna_portrait.jpg">
+            </div>
+            <div class="field img-input-only hidden">
+              <label for="img-upload">Hoặc tải ảnh từ máy tính (lưu cục bộ vào workspace/_uploads)</label>
+              <input id="img-upload" type="file" accept="image/*" multiple>
+            </div>
+            <div class="field img-input-only hidden">
+              <label for="img-action">Hành động xử lý ảnh nhập</label>
+              <select id="img-action">
+                <option value="restyle">Đổi phong cách (restyle)</option>
+                <option value="blend">Pha trộn nhiều ảnh (blend)</option>
+                <option value="extract-char">Trích xuất đặc trưng nhân vật z_id (extract-char)</option>
+                <option value="upscale">Phóng to sắc nét (upscale)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="img-scenery">Phong cảnh (Scenery)</label>
+              <select id="img-scenery">
+                <option value="none">Không dùng phong cảnh riêng</option>
+                <option value="near">Cận cảnh (near — tiền cảnh gần)</option>
+                <option value="mid">Trung cảnh (mid — cân bằng)</option>
+                <option value="far">Viễn cảnh (far — hậu cảnh xa)</option>
+                <option value="custom">Tùy chỉnh theo mô tả (custom)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="img-scenery-text">Mô tả phong cảnh riêng (tùy chọn)</label>
+              <input id="img-scenery-text" type="text" placeholder="Ví dụ: đỉnh núi tuyết xa và ánh nắng chiều">
+            </div>
+            <div class="field">
+              <label for="img-char-seed">Mã khóa nhân vật (Character Seed)</label>
+              <input id="img-char-seed" type="number" placeholder="Ví dụ: 42">
+            </div>
+            <div class="field">
+              <label for="img-char-ref">Hoặc đường dẫn ảnh/JSON nhân vật (Character Ref)</label>
+              <input id="img-char-ref" type="text" placeholder="workspace/projects/char_out/character_embedding.json">
+            </div>
+            <div class="field img-gen-only">
+              <label for="img-count">Số lượng ảnh (1–8)</label>
+              <input id="img-count" type="number" min="1" max="8" value="1">
+            </div>
+            <div class="field">
+              <label for="img-upscale">Hệ số phóng to (Upscale)</label>
+              <select id="img-upscale">
+                <option value="1">1x (Giữ nguyên)</option>
+                <option value="2">2x</option>
+                <option value="4">4x</option>
+              </select>
+            </div>
+            <div class="field adv-param">
+              <label for="img-steps">Số bước khử nhiễu (Steps)</label>
+              <input id="img-steps" type="number" min="2" max="40" value="12">
+            </div>
+            <div class="field adv-param">
+              <label for="img-seed">Hạt giống ngẫu nhiên (Seed)</label>
+              <input id="img-seed" type="number" value="42">
+            </div>
+            <div class="field adv-param">
+              <label for="img-out-dir">Thư mục xuất (trong workspace/projects/)</label>
+              <input id="img-out-dir" type="text" value="image_out">
+            </div>
+          </div>
+          <div class="btn-row">
+            <button type="submit" class="btn primary">Chạy Xử Lý Ảnh</button>
+          </div>
+        </form>
+
+        <!-- VIDEO FORM -->
+        <form id="form-video" class="modality-form hidden">
+          <div class="form-grid">
+            <div class="field">
+              <label for="vid-project">Tên dự án (Project ID)</label>
+              <input id="vid-project" type="text" value="video_project" required>
+            </div>
+            <div class="field">
+              <label for="vid-preset">Khung hình Mạng xã hội (Social Preset)</label>
+              <select id="vid-preset">
+                <option value="vertical_9_16">TikTok / Reels / Shorts (9:16)</option>
+                <option value="ig_square_1_1">Instagram Vuông (1:1)</option>
+                <option value="ig_portrait_4_5">Instagram Dọc (4:5)</option>
+                <option value="youtube_16_9">YouTube Ngang (16:9)</option>
+              </select>
+            </div>
+            <div class="field full">
+              <label for="vid-prompt">Mô tả nội dung Video (Prompt)</label>
+              <input id="vid-prompt" type="text" value="nhân vật bước đi giữa núi tuyết xa" placeholder="Ví dụ: nhân vật mỉm cười trước cánh đồng hoa">
+            </div>
+            <div class="field vid-input-only hidden">
+              <label for="vid-input-paths">Đường dẫn video/GIF/ảnh đầu vào</label>
+              <input id="vid-input-paths" type="text" placeholder="workspace/projects/sample/frames">
+            </div>
+            <div class="field vid-input-only hidden">
+              <label for="vid-upload">Hoặc tải tệp video/ảnh từ máy</label>
+              <input id="vid-upload" type="file" accept="video/*,image/*" multiple>
+            </div>
+            <div class="field">
+              <label for="vid-scenery">Phong cảnh (Scenery)</label>
+              <select id="vid-scenery">
+                <option value="none">Không dùng phong cảnh riêng</option>
+                <option value="near">Cận cảnh (near)</option>
+                <option value="mid">Trung cảnh (mid)</option>
+                <option value="far" selected>Viễn cảnh (far)</option>
+                <option value="custom">Tùy chỉnh (custom)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="vid-scenery-text">Mô tả phong cảnh (tùy chọn)</label>
+              <input id="vid-scenery-text" type="text" placeholder="Ví dụ: mây trôi trên dãy núi xa">
+            </div>
+            <div class="field">
+              <label for="vid-char-seed">Mã khóa nhân vật (z_id Seed)</label>
+              <input id="vid-char-seed" type="number" value="42">
+            </div>
+            <div class="field">
+              <label for="vid-char-ref">Hoặc đường dẫn ảnh/JSON khóa nhân vật</label>
+              <input id="vid-char-ref" type="text" placeholder="Tùy chọn: ảnh chân dung hoặc character_embedding.json">
+            </div>
+            <div class="field vid-gen-only">
+              <label for="vid-frames">Số khung hình (Frames)</label>
+              <input id="vid-frames" type="number" min="2" max="60" value="8">
+            </div>
+            <div class="field">
+              <label for="vid-fps">Tốc độ khung hình (FPS)</label>
+              <input id="vid-fps" type="number" min="1" max="60" value="12">
+            </div>
+            <div class="field">
+              <label for="vid-fit-mode">Chế độ khớp khung</label>
+              <select id="vid-fit-mode">
+                <option value="pad">Thêm viền đen giữ nguyên nội dung (pad)</option>
+                <option value="crop">Cắt vừa khung hình (crop)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="vid-audio">Nhạc nền ghép vào Video (tùy chọn)</label>
+              <input id="vid-audio" type="text" placeholder="workspace/projects/music_out/music_generated.wav">
+            </div>
+            <div class="field vid-input-only hidden">
+              <label for="vid-interp">Làm mượt chuyển động (Nội suy)</label>
+              <select id="vid-interp">
+                <option value="1">1x (Giữ nguyên)</option>
+                <option value="2">2x</option>
+                <option value="4">4x</option>
+              </select>
+            </div>
+            <div class="checkbox-row vid-input-only hidden">
+              <input id="vid-align-palette" type="checkbox">
+              <label for="vid-align-palette">Đồng bộ bảng màu nhân vật</label>
+            </div>
+            <div class="checkbox-row">
+              <input id="vid-hq" type="checkbox">
+              <label for="vid-hq">Xuất chất lượng cao (Full HD — tốn nhiều RAM hơn bản nháp)</label>
+            </div>
+            <div class="checkbox-row adv-param">
+              <input id="vid-fallback" type="checkbox">
+              <label for="vid-fallback">Ép dùng bộ xuất thuần Python (GIF/AVI)</label>
+            </div>
+            <div class="field adv-param">
+              <label for="vid-seed">Hạt giống (Seed)</label>
+              <input id="vid-seed" type="number" value="42">
+            </div>
+          </div>
+          <div class="btn-row">
+            <button type="submit" class="btn primary">Chạy Xử Lý Video</button>
+          </div>
+        </form>
+
+        <!-- MUSIC FORM -->
+        <form id="form-music" class="modality-form hidden">
+          <div class="form-grid">
+            <div class="field full">
+              <label for="mus-prompt">Mô tả giai điệu / không khí (Prompt)</label>
+              <input id="mus-prompt" type="text" value="giai điệu piano nhẹ nhàng thư giãn" placeholder="Ví dụ: nhạc điện tử sôi động cho video ngắn">
+            </div>
+            <div class="field mus-input-only hidden">
+              <label for="mus-input-paths">Đường dẫn tệp âm thanh có sẵn (.wav/.mp3)</label>
+              <input id="mus-input-paths" type="text" placeholder="data/verified_raw/audio/alaa1.wav">
+            </div>
+            <div class="field mus-input-only hidden">
+              <label for="mus-upload">Hoặc tải tệp nhạc từ máy tính</label>
+              <input id="mus-upload" type="file" accept="audio/*" multiple>
+            </div>
+            <div class="field">
+              <label for="mus-bpm">Nhịp độ (BPM)</label>
+              <input id="mus-bpm" type="number" min="30" max="240" step="1" value="120">
+            </div>
+            <div class="field">
+              <label for="mus-duration">Thời lượng (giây)</label>
+              <input id="mus-duration" type="number" min="0.5" max="60" step="0.5" value="4.0">
+            </div>
+            <div class="field">
+              <label for="mus-format">Định dạng xuất</label>
+              <select id="mus-format">
+                <option value="wav">WAV (Không nén, tương thích cao)</option>
+                <option value="mp3">MP3 (Cần FFmpeg)</option>
+                <option value="m4a">M4A / AAC (Cần FFmpeg)</option>
+              </select>
+            </div>
+            <div class="field mus-input-only hidden">
+              <label for="mus-trim-start">Cắt từ giây (Trim Start)</label>
+              <input id="mus-trim-start" type="number" min="0" step="0.1" value="0">
+            </div>
+            <div class="field mus-input-only hidden">
+              <label for="mus-trim-end">Đến giây (Trim End, để trống nếu lấy hết)</label>
+              <input id="mus-trim-end" type="number" min="0" step="0.1" placeholder="Tùy chọn">
+            </div>
+            <div class="field mus-input-only hidden">
+              <label for="mus-restyle">Độ biến tấu giai điệu (0.0 – 1.0)</label>
+              <input id="mus-restyle" type="number" min="0" max="1" step="0.1" value="0.0">
+            </div>
+            <div class="checkbox-row">
+              <input id="mus-beat-sync" type="checkbox" checked>
+              <label for="mus-beat-sync">Khớp phách nhịp (Beat-sync)</label>
+            </div>
+            <div class="checkbox-row">
+              <input id="mus-normalize" type="checkbox" checked>
+              <label for="mus-normalize">Chuẩn hóa âm lượng -14 LUFS</label>
+            </div>
+            <div class="checkbox-row mus-input-only hidden">
+              <input id="mus-loop" type="checkbox">
+              <label for="mus-loop">Lặp lại cho đủ thời lượng</label>
+            </div>
+            <div class="field adv-param">
+              <label for="mus-out-dir">Thư mục xuất (trong workspace/projects/)</label>
+              <input id="mus-out-dir" type="text" value="music_out">
+            </div>
+            <div class="field adv-param">
+              <label for="mus-seed">Hạt giống (Seed)</label>
+              <input id="mus-seed" type="number" value="42">
+            </div>
+          </div>
+          <div class="btn-row">
+            <button type="submit" class="btn primary">Chạy Xử Lý Âm Nhạc</button>
+          </div>
+        </form>
+      </div>
+
+      <div id="studio-output-card" class="card hidden">
+        <h3>Kết Quả Đầu Ra</h3>
+        <div id="studio-output-meta" class="muted"></div>
+        <div id="studio-output-actions" class="btn-row"></div>
+        <div id="studio-output-media" class="preview-grid"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: FRAMES -->
+    <section id="panel-frames" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-frames">
+      <div class="card">
+        <h2>Trình Sửa Khung Hình Video (Bảo vệ bản gốc Copy-on-Write)</h2>
+        <div class="form-grid">
+          <div class="field">
+            <label for="frames-project-select">Chọn dự án có sẵn</label>
+            <select id="frames-project-select"></select>
+          </div>
+          <div class="field">
+            <label for="frames-project-id">Hoặc nhập mã dự án (Project ID)</label>
+            <input id="frames-project-id" type="text" value="video_project">
+          </div>
+        </div>
+        <div class="btn-row">
+          <button id="btn-load-projects" class="btn" type="button">Làm mới danh sách dự án</button>
+          <button id="btn-load-frames" class="btn primary" type="button">Tải khung hình</button>
+        </div>
+      </div>
+
+      <div id="frames-workspace-card" class="card hidden">
+        <div class="status-bar" style="margin-bottom: 0.75rem;">
+          <span id="frames-meta-badge" class="badge"></span>
+          <span id="frames-integrity-badge" class="badge"></span>
+          <span id="frames-cow-badge" class="badge"></span>
+        </div>
+
+        <div id="frames-filmstrip" class="filmstrip"></div>
+
+        <hr style="border: 0; border-top: 1px solid var(--border); margin: 1.1rem 0;">
+        <h3>Xuất Video Mới Sau Khi Chỉnh Sửa</h3>
+        <div class="form-grid">
+          <div class="field">
+            <label for="render-preset">Khung hình xuất (Preset)</label>
+            <select id="render-preset">
+              <option value="">Giữ nguyên theo dự án</option>
+              <option value="vertical_9_16">TikTok / Reels / Shorts (9:16)</option>
+              <option value="ig_square_1_1">Instagram Vuông (1:1)</option>
+              <option value="ig_portrait_4_5">Instagram Dọc (4:5)</option>
+              <option value="youtube_16_9">YouTube Ngang (16:9)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="render-fps">FPS (để trống nếu giữ nguyên)</label>
+            <input id="render-fps" type="number" min="1" max="60" placeholder="12">
+          </div>
+          <div class="field">
+            <label for="render-audio">Nhạc nền ghép thêm (tùy chọn)</label>
+            <input id="render-audio" type="text" placeholder="workspace/projects/music_out/music_generated.wav">
+          </div>
+          <div class="checkbox-row">
+            <input id="render-hq" type="checkbox">
+            <label for="render-hq">Xuất Full HD</label>
+          </div>
+          <div class="checkbox-row">
+            <input id="render-fallback" type="checkbox">
+            <label for="render-fallback">Ép xuất thuần Python (GIF/AVI)</label>
+          </div>
+        </div>
+        <div class="btn-row">
+          <button id="btn-render-frames" class="btn primary" type="button">Xuất Video Mới</button>
+        </div>
+        <div id="frames-render-preview" class="preview-grid"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: SOURCES -->
+    <section id="panel-sources" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-sources">
+      <div class="card">
+        <h2>Kiểm Chứng Nguồn Dữ Liệu Hợp Pháp &amp; Chống Bẫy Bản Quyền</h2>
+        <p class="muted">Hệ thống chỉ chấp nhận giấy phép mở hợp pháp và tự động chặn các bộ dữ liệu phi thương mại/chưa rõ bản quyền (MAESTRO, MTG-Jamendo, dSprites, GTZAN).</p>
+        <div id="sources-summary-badges" class="status-bar" style="margin-bottom: 0.75rem;"></div>
+        <div class="btn-row">
+          <button id="btn-refresh-sources" class="btn" type="button">Tải lại danh sách</button>
+          <button id="btn-verify-sources" class="btn primary" type="button">Chạy Kiểm Chứng Ngoại Tuyến</button>
+        </div>
+        <div id="sources-verify-result" class="banner hidden" style="margin-top: 0.85rem;"></div>
+      </div>
+
+      <div class="card">
+        <h3>Danh sách Nguồn Đã Xác Minh (sources/manifest.json)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Loại</th>
+                <th>Phương thức</th>
+                <th>Giấy phép SPDX</th>
+                <th>Phạm vi</th>
+                <th>Đường dẫn cục bộ / URL tham khảo</th>
+              </tr>
+            </thead>
+            <tbody id="sources-manifest-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Danh sách Bẫy &amp; Quy Tắc Bị Chặn Tự Động (sources/blocked_patterns.json)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Từ khóa / Bộ dữ liệu bị chặn</th>
+                <th>Lý do pháp lý</th>
+              </tr>
+            </thead>
+            <tbody id="sources-blocked-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: WEIGHTS -->
+    <section id="panel-weights" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-weights">
+      <div class="card">
+        <h2>Quản Lý Trọng Số (~100 MB) &amp; Huấn Luyện Lại Từ Đầu (Scratch)</h2>
+        <div id="weights-budget-summary"></div>
+        <div class="gauge-track"><div id="weights-budget-fill" class="gauge-fill" style="width: 0%;"></div></div>
+        <div class="table-wrap" style="margin-top: 0.75rem;">
+          <table>
+            <thead>
+              <tr>
+                <th>Tệp trọng số</th>
+                <th>Dung lượng</th>
+                <th>SHA-256</th>
+              </tr>
+            </thead>
+            <tbody id="weights-files-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Huấn Luyện Lại Từ Đầu (init_mode = "scratch")</h3>
+        <p class="muted">Khởi tạo lại ngẫu nhiên hoàn toàn và học trên dữ liệu sạch đã xác minh. Không sử dụng trọng số tiền huấn luyện ẩn từ ngoài.</p>
+        <form id="form-train">
+          <div class="form-grid">
+            <div class="field">
+              <label for="train-out-version">Tên phiên bản mới (VD: v3)</label>
+              <input id="train-out-version" type="text" value="v3" required>
+            </div>
+            <div class="field">
+              <label for="train-parent-version">Phiên bản đối chiếu (Parent)</label>
+              <select id="train-parent-version"></select>
+            </div>
+            <div class="field">
+              <label for="train-epochs">Số vòng học (Epochs)</label>
+              <input id="train-epochs" type="number" min="1" max="50" value="2">
+            </div>
+            <div class="field">
+              <label for="train-seed">Hạt giống (Seed)</label>
+              <input id="train-seed" type="number" value="42">
+            </div>
+            <div class="field">
+              <label for="train-modules">Mô-đun huấn luyện</label>
+              <input id="train-modules" type="text" value="all">
+            </div>
+            <div class="field">
+              <label for="train-data-dir">Thư mục dữ liệu sạch</label>
+              <input id="train-data-dir" type="text" value="data/processed/v1">
+            </div>
+            <div class="checkbox-row">
+              <input id="train-promote" type="checkbox">
+              <label for="train-promote">Kích hoạt ngay sau khi đạt chuẩn (~100 MB)</label>
+            </div>
+          </div>
+          <div class="btn-row">
+            <button type="submit" class="btn primary">Bắt đầu Huấn luyện từ đầu</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card">
+        <h3>Chuyển Đổi Phiên Bản &amp; Bảng Đối Chiếu Trước / Sau</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Phiên bản</th>
+                <th>Thời gian tạo</th>
+                <th>Seed / Epochs</th>
+                <th>Dung lượng / Tham số</th>
+                <th>Thời gian chạy / RAM đỉnh</th>
+                <th>Thao tác</th>
+              </tr>
+            </thead>
+            <tbody id="weights-versions-tbody"></tbody>
+          </table>
+        </div>
+
+        <div class="form-grid" style="margin-top: 1rem; max-width: 380px;">
+          <div class="field">
+            <label for="compare-version-select">Xem chỉ số Trước / Sau của phiên bản</label>
+            <select id="compare-version-select"></select>
+          </div>
+        </div>
+        <div class="table-wrap" style="margin-top: 0.5rem;">
+          <table>
+            <thead>
+              <tr>
+                <th>Chỉ số đánh giá</th>
+                <th>Trước huấn luyện (Before)</th>
+                <th>Sau huấn luyện (After)</th>
+                <th>Thay đổi (Delta)</th>
+                <th>So với bản gốc</th>
+              </tr>
+            </thead>
+            <tbody id="weights-compare-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: OPS -->
+    <section id="panel-ops" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-ops">
+      <div class="card">
+        <h2>Sao Lưu &amp; Khôi Phục Ngoại Tuyến An Toàn</h2>
+        <div class="form-grid">
+          <div class="field">
+            <label for="backup-out-path">Tên tệp sao lưu trong backups/ (tùy chọn)</label>
+            <input id="backup-out-path" type="text" placeholder="Để trống để tự đặt backup_<UTC>.zip">
+          </div>
+          <div class="checkbox-row">
+            <input id="backup-include-binaries" type="checkbox">
+            <label for="backup-include-binaries">Bao gồm bin/ffmpeg.exe và vendor/wheels/</label>
+          </div>
+        </div>
+        <div class="btn-row">
+          <button id="btn-create-backup" class="btn primary" type="button">Tạo Bản Sao Lưu (.zip)</button>
+        </div>
+
+        <hr style="border: 0; border-top: 1px solid var(--border); margin: 1.1rem 0;">
+        <div class="form-grid">
+          <div class="field full">
+            <label for="restore-archive-path">Đường dẫn tệp .zip cần khôi phục (trong thư mục dự án)</label>
+            <input id="restore-archive-path" type="text" placeholder="backups/backup_20261128T120000Z.zip">
+          </div>
+        </div>
+        <div class="btn-row">
+          <button id="btn-restore-dry-run" class="btn" type="button">Kiểm tra trước (Dry-Run)</button>
+          <button id="btn-restore-apply" class="btn danger" type="button">Khôi phục Thực tế</button>
+        </div>
+        <pre id="ops-backup-result" class="hidden" style="margin-top: 0.85rem;"></pre>
+      </div>
+
+      <div class="card">
+        <h2>Trình Chỉnh Sửa Giao Diện Khai Báo (ui_layout.json)</h2>
+        <p class="muted">Mọi thay đổi đều được kiểm tra qua <code>ui_layout.schema.json</code>. Nếu nhập sai cấu trúc, hệ thống sẽ từ chối (HTTP 400) và tự động hoàn tác về bản an toàn gần nhất.</p>
+        <div class="form-grid">
+          <div class="field">
+            <label for="ui-app-title">Tiêu đề ứng dụng</label>
+            <input id="ui-app-title" type="text">
+          </div>
+          <div class="field">
+            <label for="ui-theme">Giao diện (Theme)</label>
+            <select id="ui-theme">
+              <option value="light">Sáng (light)</option>
+              <option value="dark">Tối (dark)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="ui-default-tab">Tab mặc định khi mở</label>
+            <select id="ui-default-tab">
+              <option value="studio">Xưởng Sáng Tạo (studio)</option>
+              <option value="frames">Trình Sửa Khung Hình (frames)</option>
+              <option value="sources">Kiểm Chứng Nguồn (sources)</option>
+              <option value="weights">Huấn Luyện &amp; Trọng Số (weights)</option>
+              <option value="ops">Sao Lưu &amp; Giao Diện (ops)</option>
+              <option value="docs">Hướng Dẫn &amp; Từ Điển (docs)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="ui-default-preset">Preset Video mặc định</label>
+            <select id="ui-default-preset">
+              <option value="vertical_9_16">vertical_9_16</option>
+              <option value="ig_square_1_1">ig_square_1_1</option>
+              <option value="ig_portrait_4_5">ig_portrait_4_5</option>
+              <option value="youtube_16_9">youtube_16_9</option>
+            </select>
+          </div>
+          <div class="checkbox-row">
+            <input id="ui-compact" type="checkbox">
+            <label for="ui-compact">Chế độ gọn (Compact mode)</label>
+          </div>
+          <div class="checkbox-row">
+            <input id="ui-adv-params" type="checkbox">
+            <label for="ui-adv-params">Hiện tham số nâng cao mặc định</label>
+          </div>
+        </div>
+
+        <div class="table-wrap" style="margin-top: 0.85rem;">
+          <table>
+            <thead>
+              <tr>
+                <th>Tab ID</th>
+                <th>Thứ tự (Order)</th>
+                <th>Hiển thị</th>
+              </tr>
+            </thead>
+            <tbody id="ui-tabs-editor-tbody"></tbody>
+          </table>
+        </div>
+
+        <div class="btn-row">
+          <button id="btn-ui-save-form" class="btn primary" type="button">Lưu &amp; Áp dụng từ Biểu mẫu</button>
+          <button id="btn-ui-reset" class="btn" type="button">Khôi phục Mặc định</button>
+        </div>
+
+        <div class="field full" style="margin-top: 1rem;">
+          <label for="ui-raw-json">Chỉnh sửa JSON trực tiếp (Nâng cao / Kiểm chứng Rollback)</label>
+          <textarea id="ui-raw-json" class="mono" rows="12"></textarea>
+        </div>
+        <div class="btn-row">
+          <button id="btn-ui-save-json" class="btn primary" type="button">Lưu JSON Trực Tiếp</button>
+          <button id="btn-ui-test-invalid" class="btn" type="button">Thử nghiệm Lỗi Schema (Kiểm chứng Tự Hoàn Tác)</button>
+        </div>
+        <pre id="ui-config-feedback" class="hidden" style="margin-top: 0.75rem;"></pre>
+      </div>
+    </section>
+
+    <!-- TAB 6: DOCS -->
+    <section id="panel-docs" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-docs">
+      <div class="card">
+        <h2>Tài Liệu Hướng Dẫn &amp; Từ Điển Bình Dân (Dành Cho Người Không Biết Code)</h2>
+        <div class="split-layout">
+          <div>
+            <div class="field" style="margin-bottom: 0.65rem;">
+              <label for="docs-search">Lọc nhanh nội dung / từ khóa</label>
+              <input id="docs-search" type="text" placeholder="Ví dụ: SHA-256, z_id, scratch, MAESTRO...">
+            </div>
+            <div id="docs-nav-list" class="doc-nav"></div>
+          </div>
+          <div>
+            <div id="docs-viewer" class="md-body"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Dialog thay thế khung hình -->
+  <dialog id="dlg-replace-frame">
+    <h3>Thay Thế Khung Hình #<span id="dlg-replace-idx"></span></h3>
+    <div class="form-grid">
+      <div class="field full">
+        <label for="dlg-replace-path">Đường dẫn ảnh thay thế trong dự án</label>
+        <input id="dlg-replace-path" type="text" placeholder="data/verified_raw/images/far_scenery/Mountain_Landscape_2025.jpg">
+      </div>
+      <div class="field full">
+        <label for="dlg-replace-file">Hoặc chọn ảnh mới từ máy</label>
+        <input id="dlg-replace-file" type="file" accept="image/*">
+      </div>
+    </div>
+    <div class="btn-row">
+      <button id="btn-dlg-replace-cancel" class="btn" type="button">Hủy</button>
+      <button id="btn-dlg-replace-confirm" class="btn primary" type="button">Xác nhận thay thế</button>
+    </div>
+  </dialog>
+
+  <!-- Dialog xác nhận khôi phục -->
+  <dialog id="dlg-confirm-restore">
+    <h3>Xác Nhận Khôi Phục Bản Sao Lưu</h3>
+    <p>Hệ thống sẽ tự động chụp một bản dự phòng (<code>auto_pre_restore_*</code>) trước khi ghi đè, sau đó kiểm tra lại trạng thái ngoại tuyến. Bạn chắc chắn muốn khôi phục từ:</p>
+    <p><code id="dlg-restore-archive-label"></code></p>
+    <div class="btn-row">
+      <button id="btn-dlg-restore-cancel" class="btn" type="button">Hủy</button>
+      <button id="btn-dlg-restore-confirm" class="btn danger" type="button">Tiến hành Khôi phục</button>
+    </div>
+  </dialog>
+
+  <script src="/app.js" defer></script>
+</body>
+</html>

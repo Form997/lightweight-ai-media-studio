@@ -38,6 +38,11 @@ _GUARD_STATE = OfflineGuardStatus(
 )
 
 _URL_REGEX = re.compile(r"""https?://[^\s"'`<>)\]]+""", re.IGNORECASE)
+_PROTO_REL_REGEXES: tuple[re.Pattern[str], ...] = (
+    re.compile(r"""(?:src|href|action|poster|data)\s*=\s*["']\s*(//[^/\s"'`<>]+[^\s"'`<>]*)""", re.IGNORECASE),
+    re.compile(r"""url\(\s*["']?\s*(//[^/\s"'`<>)]+[^\s"'`<>)]*)""", re.IGNORECASE),
+    re.compile(r"""(?:fetch|import\s*\(|from|new\s+URL)\s*\(?\s*["']\s*(//[^/\s"'`<>]+[^\s"'`<>]*)""", re.IGNORECASE),
+)
 _BENIGN_EXACT_PREFIXES = (
     "http://www.w3.org/2000/svg",
     "https://www.w3.org/2000/svg",
@@ -262,6 +267,20 @@ def scan_for_external_urls(
                         "hostname": parsed.hostname or "",
                     }
                 )
+            for p_regex in _PROTO_REL_REGEXES:
+                for p_match in p_regex.finditer(line):
+                    proto_url = p_match.group(1).rstrip(".,;:")
+                    parsed = urllib.parse.urlparse(f"https:{proto_url}")
+                    if is_loopback_host(parsed.hostname):
+                        continue
+                    findings.append(
+                        {
+                            "file": str(file_path),
+                            "line": lineno,
+                            "url": proto_url,
+                            "hostname": parsed.hostname or "",
+                        }
+                    )
     return findings
 
 
@@ -379,7 +398,7 @@ def run_self_check(repo_root: Path | None = None) -> tuple[bool, dict[str, Any]]
         checks["ok"] = False
 
     # 3. Scan studio/, studio/ui/, and runtime configs for external runtime URLs
-    ui_hits = scan_for_external_urls(root / "studio" / "ui", extensions=(".html", ".css", ".js"))
+    ui_hits = scan_for_external_urls(root / "studio" / "ui", extensions=(".html", ".css", ".js", ".json"))
     studio_hits = scan_for_external_urls(root / "studio", extensions=(".html", ".css", ".js"))
     cfg_hits: list[dict[str, Any]] = []
     for cfg_name in ("studio_config.json", "presets.json"):
@@ -480,6 +499,40 @@ def run_self_check(repo_root: Path | None = None) -> tuple[bool, dict[str, Any]]
             checks["ok"] = False
     else:
         checks["checks"]["active_manifest"] = {
+            "present": False,
+            "valid": True,
+            "errors": [],
+        }
+
+    # 7. Declarative UI config & schema validation (when studio/ui is present)
+    ui_cfg_path = root / "studio" / "ui" / "config" / "ui_layout.json"
+    ui_schema_path = root / "studio" / "ui" / "ui_layout.schema.json"
+    if ui_cfg_path.exists() or ui_schema_path.exists():
+        from studio.ops.ui_config import validate_ui_layout
+
+        ui_errors: list[str] = []
+        if not ui_schema_path.is_file():
+            ui_errors.append(f"Missing UI schema file: {ui_schema_path}")
+        if not ui_cfg_path.is_file():
+            ui_errors.append(f"Missing UI config file: {ui_cfg_path}")
+        if not ui_errors:
+            try:
+                raw_ui_cfg = json.loads(ui_cfg_path.read_text(encoding="utf-8"))
+                raw_ui_schema = json.loads(ui_schema_path.read_text(encoding="utf-8"))
+                ui_errors.extend(validate_ui_layout(raw_ui_cfg, raw_ui_schema))
+            except (OSError, json.JSONDecodeError) as exc:
+                ui_errors.append(f"Invalid UI config/schema JSON: {exc}")
+        checks["checks"]["ui_config"] = {
+            "present": True,
+            "path": str(ui_cfg_path),
+            "schema_path": str(ui_schema_path),
+            "valid": len(ui_errors) == 0,
+            "errors": ui_errors,
+        }
+        if ui_errors:
+            checks["ok"] = False
+    else:
+        checks["checks"]["ui_config"] = {
             "present": False,
             "valid": True,
             "errors": [],

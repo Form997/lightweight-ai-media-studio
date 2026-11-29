@@ -41,6 +41,7 @@ from studio.ops.ui_config import (
     reset_ui_config,
     save_ui_config,
 )
+from studio.ops.overview import build_studio_overview, export_overview_markdown
 from studio.ops.versions import VersionSwitchError, activate_version, list_versions
 from studio.pipeline.exporter import ExportError, load_presets, resolve_ffmpeg
 from studio.pipeline.image import ImagePipelineError, run_image_pipeline
@@ -523,6 +524,10 @@ class StudioRequestHandler(BaseHTTPRequestHandler):
             )
             return
 
+        if path == "/api/summary/overview":
+            self._send_json(HTTPStatus.OK, build_studio_overview(cfg=self.ctx.cfg))
+            return
+
         if path in ("/api/docs", "/docs"):
             self._handle_list_docs()
             return
@@ -684,6 +689,12 @@ class StudioRequestHandler(BaseHTTPRequestHandler):
                 res = restore_backup(archive_path=arch_path, dry_run=dry_run, cfg=self.ctx.cfg)
                 if not dry_run:
                     self.ctx.reload_cfg()
+            self._send_json(HTTPStatus.OK, res)
+            return
+
+        if path == "/api/summary/export-md":
+            with self.ctx.op_lock:
+                res = export_overview_markdown(repo_root=self.ctx.repo_root)
             self._send_json(HTTPStatus.OK, res)
             return
 

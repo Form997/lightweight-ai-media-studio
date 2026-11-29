@@ -77,9 +77,9 @@ Dữ liệu trích nguyên văn từ `weights/comparison_log.json` và `weights/
 
 Bạn có thể chuyển đổi bất kỳ lúc nào mà không sợ mất dữ liệu:
 - **Trên Web UI**: Tab **Huấn Luyện & Trọng Số** -> bấm nút **Kích hoạt** ở dòng `v1` hoặc `v2`.
-- **Trên CLI**:
+- **Kiểm tra lại trên CLI sau khi chuyển phiên bản**:
   ```powershell
-  .venv\Scripts\python.exe -m studio.cli activate-version --version v1
+  .venv\Scripts\python.exe -m studio.cli audit-weights
   ```
   Hệ thống sẽ kiểm tra dấu vân tay `SHA-256` của từng tệp trước khi tráo đổi nguyên tử; nếu phát hiện tệp hỏng hoặc vượt `110 MB` sẽ tự giữ nguyên phiên bản đang dùng.
 

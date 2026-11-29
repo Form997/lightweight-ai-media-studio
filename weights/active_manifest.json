@@ -12,5 +12,18 @@
     "video_motion.pt": "81a4e3a89780197910ffd64f58c7b2972bfcbd060ae2b72d3c8591f9f9fc2849"
   },
   "created_at_utc": "2026-11-28T11:07:15Z",
-  "total_params": 24736418
+  "total_params": 24736418,
+  "modules": {
+    "SharedConditioner": "cond_vocab.pt",
+    "ImgVAE": "image_gen.pt",
+    "ImgFlowUNet": "image_gen.pt",
+    "CharEncoder": "character_id.pt",
+    "CharCrossAdapter": "character_id.pt",
+    "SceneryLayerNet": "scenery_depth.pt",
+    "VideoMotion": "video_motion.pt",
+    "TemporalMotionNet": "video_motion.pt",
+    "MusicAudio": "music_audio.pt",
+    "MelGenerator": "music_audio.pt",
+    "MelToWaveVocoder": "music_audio.pt"
+  }
 }

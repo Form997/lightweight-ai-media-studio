@@ -33,7 +33,7 @@
 
 ## Cấu trúc thư mục chính của dự án
 
-- `studio/` — Mã nguồn lõi, mô hình AI ~100 MB, quy trình ảnh/video/nhạc, trình sửa khung hình, máy chủ web cục bộ (`studio/server/`) và giao diện web (`studio/ui/`).
+- `studio/` — Mã nguồn lõi, mô hình AI ~100 MB, quy trình ảnh/video/nhạc, bộ quản lý khung hình, máy chủ web cục bộ (`studio/server/`) và giao diện web (`studio/ui/`).
 - `weights/` — Trọng số đã huấn luyện từ đầu (`versions/v1/`, `versions/v2/`, `active/`, `registry.json`, `comparison_log.json`, `CHANGELOG_VN.md`).
 - `sources/` — Danh sách nguồn dữ liệu & kho tham khảo hợp pháp (`manifest.json`), biên nhận HTTP (`ingest_receipt.json`) và bộ lọc chặn bẫy bản quyền (`blocked_patterns.json`).
 - `data/` — Dữ liệu gốc đã xác minh (`verified_raw/`, 11 tệp thật) và dữ liệu đã xử lý để huấn luyện (`processed/v1/`).

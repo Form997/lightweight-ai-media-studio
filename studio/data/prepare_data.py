@@ -401,6 +401,7 @@ def prepare_dataset(
 
     fingerprint = {
         "version": version,
+        "source_manifest": "sources/manifest.json",
         "seed": seed,
         "file_count": len(file_records),
         "total_bytes": total_bytes,

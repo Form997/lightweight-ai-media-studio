@@ -1,5 +1,6 @@
 {
   "version": "v1",
+  "source_manifest": "sources/manifest.json",
   "seed": 42,
   "file_count": 16,
   "total_bytes": 10578203,

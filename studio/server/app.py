@@ -501,6 +501,7 @@ class StudioRequestHandler(BaseHTTPRequestHandler):
             for frame in res["timeline"]["frames"]:
                 fpath = proj_dir / "frames" / str(frame["filename"])
                 frame["preview_url"] = _to_preview_url(self.ctx, fpath)
+            res["frames"] = res["timeline"]["frames"]
             self._send_json(HTTPStatus.OK, res)
             return
 
@@ -511,6 +512,7 @@ class StudioRequestHandler(BaseHTTPRequestHandler):
             self._send_json(
                 HTTPStatus.OK,
                 {
+                    **cfg_data,
                     "ok": True,
                     "config": cfg_data,
                     "schema": schema_data,
@@ -633,7 +635,15 @@ class StudioRequestHandler(BaseHTTPRequestHandler):
                 if isinstance(parsed, dict) and _parse_bool(parsed.get("reset_default"), default=False):
                     res = reset_ui_config(repo_root=self.ctx.repo_root)
                 else:
-                    res = save_ui_config(parsed, repo_root=self.ctx.repo_root)
+                    payload_to_save = parsed
+                    if isinstance(parsed, dict):
+                        wrapper_keys = {"ok", "config", "schema", "last_good_available"}
+                        if wrapper_keys.intersection(parsed.keys()):
+                            if "schema_version" in parsed:
+                                payload_to_save = {k: v for k, v in parsed.items() if k not in wrapper_keys}
+                            elif isinstance(parsed.get("config"), dict):
+                                payload_to_save = parsed["config"]
+                    res = save_ui_config(payload_to_save, repo_root=self.ctx.repo_root)
             self._send_json(HTTPStatus.OK, res)
             return
 
@@ -641,11 +651,20 @@ class StudioRequestHandler(BaseHTTPRequestHandler):
             body = self._read_json_dict(allow_empty=True)
             include_binaries = _parse_bool(body.get("include_binaries"), default=False)
             out_path: Path | None = None
-            if body.get("out_path"):
+            raw_out_val = body.get("out_path") or body.get("out")
+            if raw_out_val:
                 backups_dir = self.ctx.cfg.resolve_path("backups_dir").resolve()
-                raw_out = str(body["out_path"]).replace("\\", "/")
-                if raw_out.startswith("backups/"):
-                    raw_out = raw_out[len("backups/") :]
+                cand_abs = Path(str(raw_out_val))
+                if cand_abs.is_absolute():
+                    resolved_cand = cand_abs.resolve()
+                    try:
+                        raw_out = resolved_cand.relative_to(backups_dir).as_posix()
+                    except ValueError:
+                        raw_out = str(raw_out_val).replace("\\", "/")
+                else:
+                    raw_out = str(raw_out_val).replace("\\", "/")
+                    if raw_out.startswith("backups/"):
+                        raw_out = raw_out[len("backups/") :]
                 out_path = _safe_resolve_under(backups_dir, raw_out)
             with self.ctx.op_lock:
                 res = create_backup(out_path=out_path, cfg=self.ctx.cfg, include_binaries=include_binaries)
@@ -654,7 +673,7 @@ class StudioRequestHandler(BaseHTTPRequestHandler):
 
         if path == "/api/ops/restore":
             body = self._read_json_dict(allow_empty=False)
-            raw_arch = str(body.get("archive_path") or "").strip()
+            raw_arch = str(body.get("archive_path") or body.get("in") or body.get("archive") or "").strip()
             if not raw_arch:
                 raise BadRequestError("'archive_path' is required.")
             arch_path = _resolve_repo_path_arg(self.ctx, raw_arch)

@@ -142,7 +142,7 @@ def create_backup(
     total_bytes = 0
 
     try:
-        with zipfile.ZipFile(tmp_zip, mode="w", compression=zipfile.ZIP_DEFLATED, compresslevel=6) as zf:
+        with zipfile.ZipFile(tmp_zip, mode="w", compression=zipfile.ZIP_DEFLATED, compresslevel=1) as zf:
             for rel_posix, full_path in entries:
                 if full_path.resolve() == dest.resolve():
                     continue
@@ -152,7 +152,12 @@ def create_backup(
                 total_bytes += size_b
 
                 zi = zipfile.ZipInfo(filename=rel_posix, date_time=_FIXED_ZIP_DATE)
-                zi.compress_type = zipfile.ZIP_DEFLATED
+                ext = full_path.suffix.lower()
+                zi.compress_type = (
+                    zipfile.ZIP_STORED
+                    if ext in {".pt", ".zip", ".png", ".jpg", ".jpeg", ".mp4", ".mp3", ".gz", ".npy"}
+                    else zipfile.ZIP_DEFLATED
+                )
                 zi.external_attr = 0o100644 << 16
                 with full_path.open("rb") as src_fh:
                     with zf.open(zi, mode="w") as dst_fh:

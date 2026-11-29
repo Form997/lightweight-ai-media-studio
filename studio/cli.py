@@ -153,6 +153,7 @@ _COMMAND_SPECS: tuple[tuple[str, str, tuple[tuple[str, dict[str, object]], ...]]
             ("--action", {"choices": ("list", "replace", "duplicate", "delete", "reorder", "render"), "required": True}),
             ("--index", {"type": int, "default": None}),
             ("--insert-at", {"type": int, "default": None}),
+            ("--src", {"dest": "image", "default": None}),
             ("--image", {"default": None}),
             ("--order", {"nargs": "+", "default": None}),
             ("--out", {"default": None}),

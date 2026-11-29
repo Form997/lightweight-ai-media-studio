@@ -111,7 +111,7 @@
 
 ### 19. JSON & Schema (`ui_layout.json`, `ui_layout.schema.json`)
 - **Giải thích bình dân**: **JSON** là một **bảng biểu điền thông tin có quy củ** (giống tờ khai gồm tên mục và giá trị). Còn **Schema** là **bản nội quy chấm bài**: nếu bạn điền chữ vào ô bắt buộc là số, bản Schema sẽ gạch đỏ từ chối ngay.
-- **Ví dụ trong dự án**: Bạn sửa giao diện trong `studio/ui/config/ui_layout.json`; máy chủ kiểm tra theo `studio/ui/ui_layout.schema.json` trước khi cho phép lưu.
+- **Ví dụ trong dự án**: Bạn tùy chỉnh giao diện ngay trên tab **Sao Lưu & Giao Diện** (hệ thống tự lưu vào `studio/ui/config/ui_layout.json` sau khi kiểm tra theo `studio/ui/ui_layout.schema.json`).
 - **Thấy ở đâu**: Tab **Sao Lưu & Giao Diện** (`ops`).
 
 ### 20. Rollback (Hoàn tác an toàn)

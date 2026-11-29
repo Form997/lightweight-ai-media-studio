@@ -31,6 +31,6 @@ if ($NoBrowser) {
     $cliArgs += "--no-open"
 }
 
-Write-Host "Starting Lightweight Multimodal Studio offline server on http://${BindHost}:${Port}/ ..."
+Write-Host "Starting Lightweight Multimodal Studio offline server on http://127.0.0.1:${Port}/ ..."
 & $venvPy @cliArgs
 exit $LASTEXITCODE

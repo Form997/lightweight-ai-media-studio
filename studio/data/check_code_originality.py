@@ -541,10 +541,17 @@ def check_code_originality(
         attrib_ok, prov_ok, doc_issues = True, True, []
 
     ok = len(violations) == 0 and attrib_ok and prov_ok
+    max_sim = round(
+        max((float(x.get("jaccard", x.get("similarity", 0.0))) for x in (warnings + violations)), default=0.0),
+        4,
+    )
     return {
         "ok": ok,
         "files_scanned": files_scanned,
         "reference_units_loaded": len(ref_units),
+        "max_similarity": max_sim,
+        "warn_threshold": 0.18,
+        "fail_threshold": 0.25,
         "warnings": warnings,
         "violations": violations,
         "attribution_ok": attrib_ok,

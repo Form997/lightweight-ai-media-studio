@@ -193,6 +193,16 @@ class WeightBudgetAuditor:
         if violations:
             within_budget = False
 
+        if counted_params is None:
+            manifest_candidate = root.parent / "active_manifest.json"
+            if manifest_candidate.is_file():
+                try:
+                    m_obj = json.loads(manifest_candidate.read_text(encoding="utf-8"))
+                    if isinstance(m_obj.get("total_params"), int):
+                        counted_params = int(m_obj["total_params"])
+                except Exception:
+                    pass
+
         return WeightBudgetReport(
             weights_dir=str(root),
             total_bytes=total_bytes,

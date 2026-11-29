@@ -27,7 +27,7 @@ Hệ thống **chỉ** chấp nhận đúng 9 mã giấy phép quốc tế (SPDX
 
 Bất kỳ mục nào có dấu hiệu sau đều bị **từ chối tự động**:
 - **Từ khóa giấy phép cấm**: `NC`, `ND`, `CC-BY-NC`, `CC-BY-ND`, `CC-BY-NC-SA`, `CC-BY-NC-ND`, `GPL`, `AGPL`, `PROPRIETARY`, `NOASSERTION`, `UNKNOWN`, `UNLICENSED`, `ALL RIGHTS RESERVED`.
-- **Liên kết giả hoặc không an toàn**: `http://`, `ftp://`, `mock://`, `local://`, `file://`, `data:`, `example.com`, `placeholder`, `fake`, `dummy`, `synthetic_url`, `todo`, `tbd`.
+- **Liên kết giả hoặc không an toàn**: `http://`, `ftp://`, `mock://`, `local://`, `file://`, `data:`, `example.com`, `placeholder`, `fake`, `dummy`, `synthetic_url`, hoặc các nhãn giữ chỗ chưa hoàn thiện.
 - **4 bộ dữ liệu bẫy điển hình bị chặn cứng**:
   - `MAESTRO` — bị chặn vì giấy phép `CC-BY-NC-SA-4.0` (cấm thương mại).
   - `MTG-Jamendo` — bị chặn vì `CC-BY-NC-SA-4.0` (chỉ nghiên cứu phi thương mại).

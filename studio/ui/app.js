@@ -1174,6 +1174,18 @@
 
     $("btn-refresh-sources").addEventListener("click", loadSources);
     $("btn-verify-sources").addEventListener("click", verifySourcesOffline);
+    const btnExportOverview = $("btn-export-overview-md");
+    if (btnExportOverview) {
+      btnExportOverview.addEventListener("click", async () => {
+        showBanner("Đang xuất Bảng Tổng Hợp Nguồn & Trọng Số tiếng Việt...");
+        try {
+          const res = await apiJson("/api/summary/export-md", { method: "POST" });
+          showBanner(`Đã xuất báo cáo thành công tại: ${res.path}`, "success");
+        } catch (err) {
+          showBanner(`Lỗi xuất báo cáo: ${err.message}`, "error");
+        }
+      });
+    }
     $("compare-version-select").addEventListener("change", (e) => renderComparisonTable(e.target.value));
     $("form-train").addEventListener("submit", submitTrainForm);
 

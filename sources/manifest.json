@@ -316,6 +316,71 @@
       "commit_sha": "676aa9d8016e9b0e962d02cb9133081439e4a435",
       "local_cache_path": "sources/reference_signatures/ref_magenta_ddsp.json",
       "usage_scope": "architecture_study_only"
+    },
+    {
+      "id": "seed_img_char_3_v4",
+      "kind": "dataset_image",
+      "modality": "image",
+      "canonical_url": "https://upload.wikimedia.org/wikipedia/commons/9/9e/Equestrian_Portrait_of_Cornelis_%281639%E2%80%931680%29_and_Michiel_Pompe_van_Meerdervoort_%281638%E2%80%931653%29_with_Their_Tutor_and_Coachman_%28%22Starting_for_the_Hunt%22%29_MET_DP146442.jpg",
+      "license_spdx": "CC0-1.0",
+      "per_item_license_rule": "extmetadata_check",
+      "attribution_text": "Wikimedia Commons CC0-1.0 File:Equestrian Portrait of Cornelis (1639\u20131680) and Michiel Pompe van Meerdervoort (1638\u20131653) with Their Tutor and Coachman (\"Starting for the Hunt\") MET DP146442.jpg (v4 expansion)",
+      "local_cache_path": "data/verified_raw/images/character/cc0_portrait_3_v4.jpg",
+      "usage_scope": "train_data",
+      "tags": [
+        "character"
+      ],
+      "retrieved_at_utc": "2026-12-03T03:03:18Z",
+      "sha256": "8d016558d310c36daadaaae72dbd09bd65e00a776b04b1db4e7abd29dcb6bfce"
+    },
+    {
+      "id": "seed_img_char_4_v4",
+      "kind": "dataset_image",
+      "modality": "image",
+      "canonical_url": "https://upload.wikimedia.org/wikipedia/commons/d/d1/Office_of_Great_Peace_Album_of_Opera_Faces_1-02.jpg",
+      "license_spdx": "CC0-1.0",
+      "per_item_license_rule": "extmetadata_check",
+      "attribution_text": "Wikimedia Commons CC0-1.0 File:Office of Great Peace Album of Opera Faces 1-02.jpg (v4 expansion)",
+      "local_cache_path": "data/verified_raw/images/character/cc0_portrait_4_v4.jpg",
+      "usage_scope": "train_data",
+      "tags": [
+        "character"
+      ],
+      "retrieved_at_utc": "2026-12-03T03:03:18Z",
+      "sha256": "69e3ae3d8cb84262cb48c5f33f62f3bed8d9cd503d5f95361292adf791c64abe"
+    },
+    {
+      "id": "seed_img_scenery_far_4_v4",
+      "kind": "dataset_image",
+      "modality": "image",
+      "canonical_url": "https://upload.wikimedia.org/wikipedia/commons/6/6d/Buddha_In_Mountains_%28Unsplash%29.jpg",
+      "license_spdx": "CC0-1.0",
+      "per_item_license_rule": "extmetadata_check",
+      "attribution_text": "Wikimedia Commons CC0-1.0 File:Buddha In Mountains (Unsplash).jpg (v4 expansion)",
+      "local_cache_path": "data/verified_raw/images/far_scenery/cc0_mountain_valley_v4.jpg",
+      "usage_scope": "train_data",
+      "tags": [
+        "far_scenery"
+      ],
+      "retrieved_at_utc": "2026-12-03T03:03:18Z",
+      "sha256": "7a8468bc8cd61b3647bf5d577329ccfc532e393d16f6e85b9577d4b93144946e"
+    },
+    {
+      "id": "seed_aud_piano_wav_v4",
+      "kind": "dataset_audio",
+      "modality": "audio",
+      "canonical_url": "https://upload.wikimedia.org/wikipedia/commons/c/c7/LL-Q150_%28fra%29-Beno%C3%AEt_Prieur-piano-bar.wav",
+      "license_spdx": "CC0-1.0",
+      "per_item_license_rule": "extmetadata_check",
+      "attribution_text": "Wikimedia Commons CC0-1.0 File:LL-Q150 (fra)-Beno\u00eet Prieur-piano-bar.wav (v4 expansion)",
+      "local_cache_path": "data/verified_raw/audio/cc0_piano_v4.wav",
+      "usage_scope": "train_data",
+      "tags": [
+        "music",
+        "music_wav"
+      ],
+      "retrieved_at_utc": "2026-12-03T03:03:18Z",
+      "sha256": "30e72956a9262373ed8cdd0e1da6cec5e665608e43e60b21984732eaa3692fd5"
     }
   ]
 }

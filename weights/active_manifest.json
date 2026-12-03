@@ -1,17 +1,17 @@
 {
-  "active_version": "v3",
+  "active_version": "v4",
   "weights_dir": "weights/active",
-  "total_bytes": 99124111,
-  "total_mb": 94.5321,
+  "total_bytes": 99123444,
+  "total_mb": 94.5315,
   "sha256_map": {
-    "character_id.pt": "2ace1b362046402b3645fed1b626e634f8cf22482899a39aa7a9577e336d01f8",
-    "cond_vocab.pt": "73e92ea615c41ecdf6d71db7976f1da32cc80b2207488b23fb3765c37ba1b06b",
-    "image_gen.pt": "86e80f1b4a1d2880d650836e1ec988d3274ee8f03b2ced36a51f68c9b1bb7f96",
-    "music_audio.pt": "6d054b41ebc7121f3eef98332dab1a9f3722ebc81d50174b1c91be5a2ac8c930",
-    "scenery_depth.pt": "ff6902590ac9bf75f0d3d0d479b616bcf2ba3aabc39c5fe7bec8947cb9aecf5a",
-    "video_motion.pt": "27efea08cfff256487d39c6a306c08ea8e41931d65e9f23313fcf8e39a886c49"
+    "character_id.pt": "f09f9077f8e5f5cf4114b60749933a09fb477ca38a63a622c03c3eab1d7fdfca",
+    "cond_vocab.pt": "73ed34f665e849832df34c909573719d724f97203b1048f613b103aae638a083",
+    "image_gen.pt": "5803221e3d86ef3ec970513add9f602acdca2fc5d649fc963e0dc892642a20cd",
+    "music_audio.pt": "d692ae863d6713cfe03d819df17f216916d511d11b3e88f786999b9c427ff033",
+    "scenery_depth.pt": "027b28da52bcf845b7f1b833c2c9a4d07a0b1231f0338698239216bad04d3051",
+    "video_motion.pt": "365d12d4586adea990ed7e57faa36b9395cd9db16cc4900336266eb3c0da44c6"
   },
-  "created_at_utc": "2026-11-29T10:46:35Z",
+  "created_at_utc": "2026-12-03T03:08:09Z",
   "total_params": 24736418,
   "modules": {
     "SharedConditioner": "cond_vocab.pt",

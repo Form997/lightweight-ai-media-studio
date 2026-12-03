@@ -2,8 +2,8 @@
   "version": "v2",
   "source_manifest": "sources/manifest.json",
   "seed": 42,
-  "file_count": 18,
-  "total_bytes": 10592563,
+  "file_count": 23,
+  "total_bytes": 10680066,
   "files": [
     {
       "rel_path": "audio/seed_aud_ambient_mp3.wav",
@@ -44,6 +44,20 @@
       "rel_path": "audio/seed_aud_guitar_wav_mel.npy",
       "sha256": "2271cb9b65765d10ec9bef6f74ae9ab6a3746fd23b91e8631141e1382ad03c2a",
       "bytes": 63872,
+      "modality": "audio",
+      "split": "train"
+    },
+    {
+      "rel_path": "audio/seed_aud_piano_wav_v4.wav",
+      "sha256": "1e61ecc86f72245e6deaf287be1f82cdb9e11cc441f4b4282418b53328181d69",
+      "bytes": 39136,
+      "modality": "audio",
+      "split": "train"
+    },
+    {
+      "rel_path": "audio/seed_aud_piano_wav_v4_mel.npy",
+      "sha256": "cbb49d9398471914549ea26d4597c859f661054cb3f54a47ac46cbad09e5ca2f",
+      "bytes": 19328,
       "modality": "audio",
       "split": "train"
     },
@@ -90,6 +104,20 @@
       "split": "train"
     },
     {
+      "rel_path": "images/seed_img_char_3_v4.png",
+      "sha256": "919cc4767860e084d3721473600d4dfedd2d40e5ef03d447c61c8250e27a815b",
+      "bytes": 10965,
+      "modality": "image",
+      "split": "train"
+    },
+    {
+      "rel_path": "images/seed_img_char_4_v4.png",
+      "sha256": "c7ba32bfa2fa3e95e8e623710d443a444f5de15568a34af43b7882527f646f96",
+      "bytes": 7165,
+      "modality": "image",
+      "split": "train"
+    },
+    {
       "rel_path": "images/seed_img_scenery_far_1.png",
       "sha256": "f83d7f8f7cbb70fd5a72920460b61c1f05c2b2f42d4f0c4396475420264796cc",
       "bytes": 7804,
@@ -111,6 +139,13 @@
       "split": "train"
     },
     {
+      "rel_path": "images/seed_img_scenery_far_4_v4.png",
+      "sha256": "5bed7744c7da2d26b80b63fcfc3cf0a42825f6369b96ec95d6412ee4b1eab74f",
+      "bytes": 9754,
+      "modality": "image",
+      "split": "train"
+    },
+    {
       "rel_path": "images/seed_img_scenery_near_1.png",
       "sha256": "fbbdb255b282f414be719073a3ac19673ddbc556ad82457368075473b7a3706f",
       "bytes": 8366,
@@ -126,11 +161,11 @@
     },
     {
       "rel_path": "metadata.json",
-      "sha256": "ecb7edfa6e8115b3c0b59a00b6dc64fde12fe123e4f23caf323f6b4a65d196a6",
-      "bytes": 3607,
+      "sha256": "8cf776315b6eaf75f651b8ef5f18b6a09ffd4c6a381cafae44523136aa026526",
+      "bytes": 4762,
       "modality": "metadata",
       "split": "shared"
     }
   ],
-  "dataset_sha256": "006ccaa42959c4f8e3c2be2b1fa6a3c2c5cf705cde5d30f9832b2d56b296abca"
+  "dataset_sha256": "33f1ed18514538f56a1192850ea2e5b9fce0095595563633059bc829f11316a1"
 }

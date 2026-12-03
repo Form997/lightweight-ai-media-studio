@@ -34,6 +34,28 @@
       "sha256": "e90ec40d38093090f4b343901e99bb36a97462feaa553b125f01b89c63f7ace6",
       "local_cache_path": "data/verified_raw/images/near_scenery/Snowy_Forest_Path_in_Winter.jpg"
     },
+    "seed_img_scenery_near_2_v3": {
+      "id": "seed_img_scenery_near_2_v3",
+      "canonical_url": "https://upload.wikimedia.org/wikipedia/commons/7/71/Fruit%2C_dead_Songbirds_and_a_Kestrel_on_a_forest_floor%2C_a_river_Landscape_with_a_Castle_beyond.jpg",
+      "http_status": 200,
+      "bytes": 78079,
+      "etag": "ee29e43326f7c95290aa5385514c0ef0",
+      "last_modified": "Thu, 14 Aug 2025 16:01:15 GMT",
+      "retrieved_at_utc": "2026-11-29T10:42:10Z",
+      "sha256": "a3be77662e538a0fcbf75b57e1debdb963c31e16d7fa27a2d3cbf2d150e33a02",
+      "local_cache_path": "data/verified_raw/images/near_scenery/cc0_forest_river_v3.jpg"
+    },
+    "seed_img_scenery_far_3_v3": {
+      "id": "seed_img_scenery_far_3_v3",
+      "canonical_url": "https://upload.wikimedia.org/wikipedia/commons/b/b7/Ocean_coast_at_sunset_%28Unsplash%29.jpg",
+      "http_status": 200,
+      "bytes": 2312217,
+      "etag": "6e82a54214795f2164d338e98d4b503e",
+      "last_modified": "Mon, 09 Apr 2018 23:15:16 GMT",
+      "retrieved_at_utc": "2026-11-29T10:42:11Z",
+      "sha256": "6e951248c5beb7eb1c25bd03f050813fc8aa5a83a6f15d61a97e2f5cc44b9b19",
+      "local_cache_path": "data/verified_raw/images/far_scenery/cc0_ocean_horizon_v3.jpg"
+    },
     "seed_img_char_1": {
       "id": "seed_img_char_1",
       "canonical_url": "https://upload.wikimedia.org/wikipedia/commons/4/4a/A_portrait_of_Manuel_Acu%C3%B1a%2C_illustration_for_%27Manuel_Acu%C3%B1a%2C%27_published_by_Antonio_Vanegas_Arroyo_MET_DP869493.jpg",

@@ -7,3 +7,6 @@ __pycache__/
 # Large binary dependencies (exceed GitHub 100 MB file limit; reinstalled via scripts/bootstrap.ps1)
 vendor/wheels/
 bin/*.exe
+
+# User-generated outputs (kept local)
+workspace/

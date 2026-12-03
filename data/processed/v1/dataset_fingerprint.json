@@ -1,9 +1,9 @@
 {
-  "version": "v1",
+  "version": "v2",
   "source_manifest": "sources/manifest.json",
   "seed": 42,
-  "file_count": 16,
-  "total_bytes": 10578203,
+  "file_count": 18,
+  "total_bytes": 10592563,
   "files": [
     {
       "rel_path": "audio/seed_aud_ambient_mp3.wav",
@@ -104,6 +104,13 @@
       "split": "val"
     },
     {
+      "rel_path": "images/seed_img_scenery_far_3_v3.png",
+      "sha256": "80677264796019bbbc83ebca64786de4879b2d2d9498dd2d8190f594c7fa0c81",
+      "bytes": 4884,
+      "modality": "image",
+      "split": "train"
+    },
+    {
       "rel_path": "images/seed_img_scenery_near_1.png",
       "sha256": "fbbdb255b282f414be719073a3ac19673ddbc556ad82457368075473b7a3706f",
       "bytes": 8366,
@@ -111,12 +118,19 @@
       "split": "train"
     },
     {
+      "rel_path": "images/seed_img_scenery_near_2_v3.png",
+      "sha256": "8f32d177fd9c2d8c390263cd5ea2f4fe0880452474c0247ed093add5fe684a49",
+      "bytes": 8950,
+      "modality": "image",
+      "split": "val"
+    },
+    {
       "rel_path": "metadata.json",
-      "sha256": "57e6e69dca2a1bad10ecc242b3876bb751022d859676f27248081498dc8e6b45",
-      "bytes": 3081,
+      "sha256": "ecb7edfa6e8115b3c0b59a00b6dc64fde12fe123e4f23caf323f6b4a65d196a6",
+      "bytes": 3607,
       "modality": "metadata",
       "split": "shared"
     }
   ],
-  "dataset_sha256": "dfce0a559323ee0725d4e7461b1756f028662c608d60e0bba18a84f3fd2e447b"
+  "dataset_sha256": "006ccaa42959c4f8e3c2be2b1fa6a3c2c5cf705cde5d30f9832b2d56b296abca"
 }

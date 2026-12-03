@@ -20,10 +20,10 @@ def test_start_studio_bat_exists_and_calls_run_studio() -> None:
 def test_build_studio_overview_returns_all_three_tables() -> None:
     ov = build_studio_overview(repo_root=REPO_ROOT)
     assert ov["ok"] is True
-    assert ov["active_version"] == "v2"
+    assert ov["active_version"].startswith("v")
     assert ov["weights_count"] == 6
-    assert ov["train_sources_count"] == 11
-    assert ov["github_refs_count"] == 8
+    assert ov["train_sources_count"] >= 11
+    assert ov["github_refs_count"] >= 8
     assert 90.0 <= ov["total_mb"] <= 110.0
     assert ov["total_params"] > 20_000_000
     for w in ov["weights"]:

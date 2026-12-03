@@ -28,6 +28,24 @@
       "split": "train"
     },
     {
+      "category": "near_scenery",
+      "character_id": null,
+      "id": "seed_img_scenery_near_2_v3",
+      "modality": "image",
+      "rel_path": "images/seed_img_scenery_near_2_v3.png",
+      "scenery_depth": "near",
+      "split": "val"
+    },
+    {
+      "category": "far_scenery",
+      "character_id": null,
+      "id": "seed_img_scenery_far_3_v3",
+      "modality": "image",
+      "rel_path": "images/seed_img_scenery_far_3_v3.png",
+      "scenery_depth": "far",
+      "split": "train"
+    },
+    {
       "category": "character",
       "character_id": "seed_img_char_1",
       "id": "seed_img_char_1",
@@ -114,5 +132,5 @@
   ],
   "schema_version": "1.0",
   "seed": 42,
-  "version": "v1"
+  "version": "v2"
 }

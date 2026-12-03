@@ -1,0 +1,48 @@
+# Bảng Tổng Hợp Trọng Số & Nguồn Dữ Liệu Hợp Pháp
+
+- **Phiên bản trọng số đang chạy:** `v3`
+- **Tổng dung lượng trọng số:** `94.5321 MiB` (24,736,418 tham số)
+- **Số nguồn dữ liệu huấn luyện thật:** `13`
+- **Số kho GitHub tham khảo nguyên lý (không sao chép):** `8`
+
+## 1. Bảng Trọng Số Có Thể Huấn Luyện Lại Từ Đầu
+
+| Tệp trọng số | Dung lượng (MiB) | Vai trò | Huấn luyện từ đầu | SHA-256 |
+| :--- | :---: | :--- | :---: | :--- |
+| `character_id.pt` | 11.42 | Khóa nhận diện & giữ đồng nhất nhân vật xuyên suốt khung hình | Có | `2ace1b36` |
+| `cond_vocab.pt` | 3.86 | Bộ mã hóa văn bản/mô tả điều kiện (prompt) | Có | `73e92ea6` |
+| `image_gen.pt` | 32.49 | Tạo sinh & biến đổi ảnh 64x64 (VAE + Rectified-Flow U-Net) | Có | `86e80f1b` |
+| `music_audio.pt` | 15.22 | Tạo sinh & xử lý âm nhạc / phổ âm thanh (Mel spectrogram) | Có | `6d054b41` |
+| `scenery_depth.pt` | 12.96 | Tách lớp chiều sâu phong cảnh gần / trung / xa / tùy chỉnh | Có | `ff690259` |
+| `video_motion.pt` | 18.58 | Dự đoán chuyển động & nội suy khung hình video (2x/4x) | Có | `27efea08` |
+
+## 2. Bảng Nguồn Dữ Liệu Huấn Luyện Thật Đã Xác Minh
+
+| Mã nguồn | Loại | Giấy phép | Mô tả nguồn gốc |
+| :--- | :--- | :--- | :--- |
+| `seed_img_scenery_far_1` | image | `CC0-1.0` | Wikimedia Commons CC0-1.0 Mountain_Landscape_2025.jpg |
+| `seed_img_scenery_far_2` | image | `CC0-1.0` | Wikimedia Commons CC0-1.0 Mountain_landscape_in_kerala.jpg |
+| `seed_img_scenery_near_1` | image | `CC0-1.0` | Wikimedia Commons CC0-1.0 Snowy_Forest_Path_in_Winter.jpg |
+| `seed_img_scenery_near_2_v3` | image | `CC0-1.0` | Wikimedia Commons CC0-1.0 Forest River Landscape (v3 expansion) |
+| `seed_img_scenery_far_3_v3` | image | `CC0-1.0` | Wikimedia Commons CC0-1.0 Ocean_coast_at_sunset_(Unsplash).jpg (v3 expansion) |
+| `seed_img_char_1` | image | `CC0-1.0` | Wikimedia Commons / The Met CC0-1.0 Manuel Acuna portrait |
+| `seed_img_char_2` | image | `CC0-1.0` | Wikimedia Commons CC0-1.0 Alex_cross_character_illustration.jpg |
+| `seed_img_fashion_mnist_images` | image | `MIT` | Zalando Research Fashion-MNIST (MIT License) |
+| `seed_img_fashion_mnist_labels` | image | `MIT` | Zalando Research Fashion-MNIST Labels (MIT License) |
+| `seed_aud_guitar_wav` | audio | `CC-BY-SA-4.0` | Wikimedia Commons contributor (CC-BY-SA-4.0) Electric guitar lick WAV |
+| `seed_aud_fx_wav` | audio | `CC0-1.0` | Wikimedia Commons CC0-1.0 Alaa1.wav |
+| `seed_aud_synth_mp3` | audio | `CC0-1.0` | Freesound CC0-1.0 synth preview 51230 via Openverse |
+| `seed_aud_ambient_mp3` | audio | `CC0-1.0` | Freesound CC0-1.0 ambient preview 223442 via Openverse |
+
+## 3. Bảng Kho GitHub Tham Khảo Nguyên Lý (Chỉ Học Hỏi)
+
+| Mã tham khảo | Giấy phép | Mô tả |
+| :--- | :--- | :--- |
+| `ref_unnir_cvae` | `MIT` | unnir/cVAE (MIT declared in README.md) - architecture study only |
+| `ref_julian_conv_vae` | `MIT` | julian-8897/conv-vae-pytorch (MIT LICENSE) - architecture study only |
+| `ref_pytorch_examples_vae` | `BSD-3-Clause` | pytorch/examples vae subpath (BSD-3-Clause LICENSE) - architecture study only |
+| `ref_teapearce_cond_diffusion` | `MIT` | TeaPearce/Conditional_Diffusion_MNIST (MIT LICENSE) - architecture study only |
+| `ref_lucidrains_ddpm` | `MIT` | lucidrains/denoising-diffusion-pytorch (MIT LICENSE) - architecture study only |
+| `ref_bharqav_tiny_diffusion` | `MIT` | bharqav/tiny-diffusion (MIT LICENSE) - architecture study only |
+| `ref_karpathy_nanogpt` | `MIT` | karpathy/nanoGPT (MIT LICENSE) - architecture study only |
+| `ref_magenta_ddsp` | `Apache-2.0` | magenta/ddsp (Apache-2.0 LICENSE) - architecture study only |

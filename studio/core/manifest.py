@@ -99,8 +99,25 @@ def load_active_manifest(path: Path | str) -> ActiveWeightManifest:
     )
 
 
+CANONICAL_MODULE_FILES: dict[str, str] = {
+    "SharedConditioner": "cond_vocab.pt",
+    "ImgVAE": "image_gen.pt",
+    "ImgFlowUNet": "image_gen.pt",
+    "CharEncoder": "character_id.pt",
+    "CharCrossAdapter": "character_id.pt",
+    "SceneryLayerNet": "scenery_depth.pt",
+    "TemporalMotionNet": "video_motion.pt",
+    "MelGenerator": "music_audio.pt",
+    "MelToWaveVocoder": "music_audio.pt",
+}
+
+
 def write_active_manifest(manifest: ActiveWeightManifest, path: Path | str) -> Path:
-    return _atomic_write_json(Path(path), manifest.to_dict())
+    payload = manifest.to_dict()
+    payload["modules"] = {
+        name: fname for name, fname in CANONICAL_MODULE_FILES.items() if fname in manifest.sha256_map
+    }
+    return _atomic_write_json(Path(path), payload)
 
 
 def validate_active_manifest(

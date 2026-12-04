@@ -2,8 +2,8 @@
   "version": "v2",
   "source_manifest": "sources/manifest.json",
   "seed": 42,
-  "file_count": 23,
-  "total_bytes": 10680066,
+  "file_count": 29,
+  "total_bytes": 10717073,
   "files": [
     {
       "rel_path": "audio/seed_aud_ambient_mp3.wav",
@@ -76,6 +76,20 @@
       "split": "train"
     },
     {
+      "rel_path": "audio/seed_aud_voice_wav_v5.wav",
+      "sha256": "dba1b944142e8c152d019ecff6b991b2886b2d15a0c916a304e65cd52b1b17f9",
+      "bytes": 6544,
+      "modality": "audio",
+      "split": "train"
+    },
+    {
+      "rel_path": "audio/seed_aud_voice_wav_v5_mel.npy",
+      "sha256": "87535210e67d54968bae45915f9c6324a670c508d3acaa013b11541a0e97f8dd",
+      "bytes": 2944,
+      "modality": "audio",
+      "split": "train"
+    },
+    {
       "rel_path": "images/fashion_labels.npy",
       "sha256": "26c7e080d865cf52a059f690887bcddbb5e02a48375b3f3d781d6bb1529a6fe5",
       "bytes": 1728,
@@ -118,6 +132,27 @@
       "split": "train"
     },
     {
+      "rel_path": "images/seed_img_char_5_v5.png",
+      "sha256": "80187dcc976e524fa2a5c4cfc9a187c0ff0da2bf3afe179f237935fdc25e329e",
+      "bytes": 6595,
+      "modality": "image",
+      "split": "train"
+    },
+    {
+      "rel_path": "images/seed_img_char_batch_1.png",
+      "sha256": "c1a528da2f2496123f686fe616cee16d1e95e225da1918ee367bacfc1a3f99f3",
+      "bytes": 6155,
+      "modality": "image",
+      "split": "train"
+    },
+    {
+      "rel_path": "images/seed_img_char_batch_2.png",
+      "sha256": "14d9991570f5cb0e9748b7fe3bad5b9f60d20edc3832665524bf724a48d114cb",
+      "bytes": 4608,
+      "modality": "image",
+      "split": "train"
+    },
+    {
       "rel_path": "images/seed_img_scenery_far_1.png",
       "sha256": "f83d7f8f7cbb70fd5a72920460b61c1f05c2b2f42d4f0c4396475420264796cc",
       "bytes": 7804,
@@ -146,6 +181,13 @@
       "split": "train"
     },
     {
+      "rel_path": "images/seed_img_scenery_far_5_v5.png",
+      "sha256": "22f1143fe7cd3576918b39a5b6be2f0df891a2d2026b602b92d999834c363a15",
+      "bytes": 8725,
+      "modality": "image",
+      "split": "train"
+    },
+    {
       "rel_path": "images/seed_img_scenery_near_1.png",
       "sha256": "fbbdb255b282f414be719073a3ac19673ddbc556ad82457368075473b7a3706f",
       "bytes": 8366,
@@ -161,11 +203,11 @@
     },
     {
       "rel_path": "metadata.json",
-      "sha256": "8cf776315b6eaf75f651b8ef5f18b6a09ffd4c6a381cafae44523136aa026526",
-      "bytes": 4762,
+      "sha256": "cad94ec95266037ef92da6d6888428d8e39d7ae395bf59677c39ed26bfac6ec0",
+      "bytes": 6198,
       "modality": "metadata",
       "split": "shared"
     }
   ],
-  "dataset_sha256": "33f1ed18514538f56a1192850ea2e5b9fce0095595563633059bc829f11316a1"
+  "dataset_sha256": "4aa127735305241ef3a07067b8d3471bc1fa9f77df55b73ca6936e4d2ea895b0"
 }

@@ -75,3 +75,22 @@
   - `scenery_val_l1`: `0.233541` -> `0.295959`
   - `video_interp_4x_mse`: `0.07094` -> `0.004866`
   - `video_motion_seq_mse`: `0.12202` -> `0.010451`
+
+## Phiên bản `v5` (2026-12-04T12:31:58Z)
+- **Chế độ khởi tạo**: `scratch` (huấn luyện mới từ đầu ngẫu nhiên, không nạp trọng số tiền huấn luyện)
+- **Seed / Epochs / Phiên bản tham chiếu**: `seed=2027`, `epochs=1`, `parent=v4`
+- **Quy mô trọng số**: `24,736,418` tham số | `99.12 MB` thập phân (`94.53 MiB`, `99,123,444 bytes`) — Đạt ngưỡng <= 100 MiB
+- **Tài nguyên đo thực tế**: Thời gian `124.75s`, RAM đỉnh tiến trình `665.52 MB`
+- **Trạng thái kích hoạt**: `Đã kích hoạt vào weights/active/`
+- **Chỉ số kiểm chứng Trước -> Sau huấn luyện**:
+  - `audio_mel_l1`: `3.057112` -> `1.823836`
+  - `audio_vocoder_stft_loss`: `4.654289` -> `2.522588`
+  - `char_adapter_delta_mse`: `2.00021` -> `1.214658`
+  - `char_cosine_margin`: `0.176987` -> `0.944075`
+  - `cond_modality_margin`: `0.665181` -> `0.866279`
+  - `image_flow_mse`: `3.246304` -> `1.323872`
+  - `image_vae_recon_mse`: `0.182658` -> `0.026151`
+  - `scenery_near_far_depth_gap`: `0.050985` -> `-0.034265`
+  - `scenery_val_l1`: `0.238669` -> `0.247278`
+  - `video_interp_4x_mse`: `0.083194` -> `0.016383`
+  - `video_motion_seq_mse`: `0.138375` -> `0.026424`

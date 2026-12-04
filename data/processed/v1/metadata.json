@@ -91,6 +91,42 @@
       "split": "train"
     },
     {
+      "category": "character",
+      "character_id": "seed_img_char_5_v5",
+      "id": "seed_img_char_5_v5",
+      "modality": "image",
+      "rel_path": "images/seed_img_char_5_v5.png",
+      "scenery_depth": "none",
+      "split": "train"
+    },
+    {
+      "category": "far_scenery",
+      "character_id": null,
+      "id": "seed_img_scenery_far_5_v5",
+      "modality": "image",
+      "rel_path": "images/seed_img_scenery_far_5_v5.png",
+      "scenery_depth": "far",
+      "split": "train"
+    },
+    {
+      "category": "character",
+      "character_id": "seed_img_char_batch_1",
+      "id": "seed_img_char_batch_1",
+      "modality": "image",
+      "rel_path": "images/seed_img_char_batch_1.png",
+      "scenery_depth": "none",
+      "split": "train"
+    },
+    {
+      "category": "character",
+      "character_id": "seed_img_char_batch_2",
+      "id": "seed_img_char_batch_2",
+      "modality": "image",
+      "rel_path": "images/seed_img_char_batch_2.png",
+      "scenery_depth": "none",
+      "split": "train"
+    },
+    {
       "category": "fashion_item",
       "character_id": null,
       "id": "seed_img_fashion_mnist_images",
@@ -167,6 +203,20 @@
       ],
       "modality": "audio",
       "rel_path": "audio/seed_aud_piano_wav_v4.wav",
+      "split": "train",
+      "status": "processed"
+    },
+    {
+      "category": "music",
+      "duration_sec": 0.2031,
+      "id": "seed_aud_voice_wav_v5",
+      "mel_rel_path": "audio/seed_aud_voice_wav_v5_mel.npy",
+      "mel_shape": [
+        64,
+        11
+      ],
+      "modality": "audio",
+      "rel_path": "audio/seed_aud_voice_wav_v5.wav",
       "split": "train",
       "status": "processed"
     }

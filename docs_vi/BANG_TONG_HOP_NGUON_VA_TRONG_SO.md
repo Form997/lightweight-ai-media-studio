@@ -1,20 +1,20 @@
 # Bảng Tổng Hợp Trọng Số & Nguồn Dữ Liệu Hợp Pháp
 
-- **Phiên bản trọng số đang chạy:** `v4`
+- **Phiên bản trọng số đang chạy:** `v5`
 - **Tổng dung lượng trọng số:** `94.5315 MiB` (24,736,418 tham số)
-- **Số nguồn dữ liệu huấn luyện thật:** `17`
+- **Số nguồn dữ liệu huấn luyện thật:** `22`
 - **Số kho GitHub tham khảo nguyên lý (không sao chép):** `8`
 
 ## 1. Bảng Trọng Số Có Thể Huấn Luyện Lại Từ Đầu
 
 | Tệp trọng số | Dung lượng (MiB) | Vai trò | Huấn luyện từ đầu | SHA-256 |
 | :--- | :---: | :--- | :---: | :--- |
-| `character_id.pt` | 11.42 | Khóa nhận diện & giữ đồng nhất nhân vật xuyên suốt khung hình | Có | `f09f9077` |
-| `cond_vocab.pt` | 3.86 | Bộ mã hóa văn bản/mô tả điều kiện (prompt) | Có | `73ed34f6` |
-| `image_gen.pt` | 32.49 | Tạo sinh & biến đổi ảnh 64x64 (VAE + Rectified-Flow U-Net) | Có | `5803221e` |
-| `music_audio.pt` | 15.22 | Tạo sinh & xử lý âm nhạc / phổ âm thanh (Mel spectrogram) | Có | `d692ae86` |
-| `scenery_depth.pt` | 12.96 | Tách lớp chiều sâu phong cảnh gần / trung / xa / tùy chỉnh | Có | `027b28da` |
-| `video_motion.pt` | 18.58 | Dự đoán chuyển động & nội suy khung hình video (2x/4x) | Có | `365d12d4` |
+| `character_id.pt` | 11.42 | Khóa nhận diện & giữ đồng nhất nhân vật xuyên suốt khung hình | Có | `b195bb5c` |
+| `cond_vocab.pt` | 3.86 | Bộ mã hóa văn bản/mô tả điều kiện (prompt) | Có | `5cd0322d` |
+| `image_gen.pt` | 32.49 | Tạo sinh & biến đổi ảnh 64x64 (VAE + Rectified-Flow U-Net) | Có | `8979d823` |
+| `music_audio.pt` | 15.22 | Tạo sinh & xử lý âm nhạc / phổ âm thanh (Mel spectrogram) | Có | `2643162a` |
+| `scenery_depth.pt` | 12.96 | Tách lớp chiều sâu phong cảnh gần / trung / xa / tùy chỉnh | Có | `d345a60c` |
+| `video_motion.pt` | 18.58 | Dự đoán chuyển động & nội suy khung hình video (2x/4x) | Có | `12c84366` |
 
 ## 2. Bảng Nguồn Dữ Liệu Huấn Luyện Thật Đã Xác Minh
 
@@ -37,6 +37,11 @@
 | `seed_img_char_4_v4` | image | `CC0-1.0` | Wikimedia Commons CC0-1.0 File:Office of Great Peace Album of Opera Faces 1-02.jpg (v4 expansion) |
 | `seed_img_scenery_far_4_v4` | image | `CC0-1.0` | Wikimedia Commons CC0-1.0 File:Buddha In Mountains (Unsplash).jpg (v4 expansion) |
 | `seed_aud_piano_wav_v4` | audio | `CC0-1.0` | Wikimedia Commons CC0-1.0 File:LL-Q150 (fra)-Benoît Prieur-piano-bar.wav (v4 expansion) |
+| `seed_img_char_5_v5` | image | `CC0-1.0` | Wikimedia Commons CC0-1.0 File:Faces, Trees, Horses MET 217616.jpg (v5 expansion) |
+| `seed_img_scenery_far_5_v5` | image | `CC0-1.0` | Wikimedia Commons CC0-1.0 File:Golden city skyline (Unsplash).jpg (v5 expansion) |
+| `seed_aud_voice_wav_v5` | audio | `CC0-1.0` | Wikimedia Commons CC0-1.0 File:Donk (D major).wav (v5 expansion) |
+| `seed_img_char_batch_1` | image | `CC0-1.0` | Wikimedia Commons CC0-1.0 File:Portrait of a Child MET 175451.jpg (batch expansion) |
+| `seed_img_char_batch_2` | image | `CC0-1.0` | Wikimedia Commons CC0-1.0 File:Portrait of a Child MET 257493.jpg (batch expansion) |
 
 ## 3. Bảng Kho GitHub Tham Khảo Nguyên Lý (Chỉ Học Hỏi)
 

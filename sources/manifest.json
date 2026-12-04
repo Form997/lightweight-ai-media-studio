@@ -381,6 +381,87 @@
       ],
       "retrieved_at_utc": "2026-12-03T03:03:18Z",
       "sha256": "30e72956a9262373ed8cdd0e1da6cec5e665608e43e60b21984732eaa3692fd5"
+    },
+    {
+      "id": "seed_img_char_5_v5",
+      "kind": "dataset_image",
+      "modality": "image",
+      "canonical_url": "https://upload.wikimedia.org/wikipedia/commons/e/e0/Faces%2C_Trees%2C_Horses_MET_217616.jpg",
+      "license_spdx": "CC0-1.0",
+      "per_item_license_rule": "extmetadata_check",
+      "attribution_text": "Wikimedia Commons CC0-1.0 File:Faces, Trees, Horses MET 217616.jpg (v5 expansion)",
+      "local_cache_path": "data/verified_raw/images/character/cc0_portrait_5_v5.jpg",
+      "usage_scope": "train_data",
+      "tags": [
+        "character"
+      ],
+      "retrieved_at_utc": "2026-12-04T12:29:08Z",
+      "sha256": "3443120cfc78dc5439831e002a22f0b32887fa57e54cae1ed5c8345668031b9b"
+    },
+    {
+      "id": "seed_img_scenery_far_5_v5",
+      "kind": "dataset_image",
+      "modality": "image",
+      "canonical_url": "https://upload.wikimedia.org/wikipedia/commons/0/0c/Golden_city_skyline_%28Unsplash%29.jpg",
+      "license_spdx": "CC0-1.0",
+      "per_item_license_rule": "extmetadata_check",
+      "attribution_text": "Wikimedia Commons CC0-1.0 File:Golden city skyline (Unsplash).jpg (v5 expansion)",
+      "local_cache_path": "data/verified_raw/images/far_scenery/cc0_city_skyline_v5.jpg",
+      "usage_scope": "train_data",
+      "tags": [
+        "far_scenery"
+      ],
+      "retrieved_at_utc": "2026-12-04T12:29:08Z",
+      "sha256": "8b75a6cdb284f13cb07207f52b4923d0a35312043251632e4f72ed06b4b21bf9"
+    },
+    {
+      "id": "seed_aud_voice_wav_v5",
+      "kind": "dataset_audio",
+      "modality": "audio",
+      "canonical_url": "https://upload.wikimedia.org/wikipedia/commons/6/65/Donk_%28D_major%29.wav",
+      "license_spdx": "CC0-1.0",
+      "per_item_license_rule": "extmetadata_check",
+      "attribution_text": "Wikimedia Commons CC0-1.0 File:Donk (D major).wav (v5 expansion)",
+      "local_cache_path": "data/verified_raw/audio/cc0_music_v5.wav",
+      "usage_scope": "train_data",
+      "tags": [
+        "music",
+        "music_wav"
+      ],
+      "retrieved_at_utc": "2026-12-04T12:29:08Z",
+      "sha256": "2ff6aa1172c396a111284fd44c9d37c7731964eba90425e65811f91b2945a0bf"
+    },
+    {
+      "id": "seed_img_char_batch_1",
+      "kind": "dataset_image",
+      "modality": "image",
+      "canonical_url": "https://upload.wikimedia.org/wikipedia/commons/7/73/Portrait_of_a_Child_MET_175451.jpg",
+      "license_spdx": "CC0-1.0",
+      "per_item_license_rule": "extmetadata_check",
+      "attribution_text": "Wikimedia Commons CC0-1.0 File:Portrait of a Child MET 175451.jpg (batch expansion)",
+      "local_cache_path": "data/verified_raw/images/character/seed_img_char_batch_1.jpg",
+      "usage_scope": "train_data",
+      "tags": [
+        "character"
+      ],
+      "retrieved_at_utc": "2026-12-04T12:32:37Z",
+      "sha256": "2ad81ce2bd95aa5c71fa5d7d3619b81f5a67ca51ec467849e3f1985e015ebe6b"
+    },
+    {
+      "id": "seed_img_char_batch_2",
+      "kind": "dataset_image",
+      "modality": "image",
+      "canonical_url": "https://upload.wikimedia.org/wikipedia/commons/d/dd/Portrait_of_a_Child_MET_257493.jpg",
+      "license_spdx": "CC0-1.0",
+      "per_item_license_rule": "extmetadata_check",
+      "attribution_text": "Wikimedia Commons CC0-1.0 File:Portrait of a Child MET 257493.jpg (batch expansion)",
+      "local_cache_path": "data/verified_raw/images/character/seed_img_char_batch_2.jpg",
+      "usage_scope": "train_data",
+      "tags": [
+        "character"
+      ],
+      "retrieved_at_utc": "2026-12-04T12:32:37Z",
+      "sha256": "33d39c7b3019a71ea0d93a89bf7e90ca5ff743028f6879173df99921443828b4"
     }
   ]
 }

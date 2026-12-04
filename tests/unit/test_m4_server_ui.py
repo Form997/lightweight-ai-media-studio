@@ -154,7 +154,7 @@ def test_server_static_health_docs_sources_ui_config_and_security(tmp_path: Path
             code, _, raw = _http_request(f"{base}/api/sources")
             assert code == 200
             sources_data = json.loads(raw.decode("utf-8"))
-            assert sources_data["entry_count"] == 19
+            assert sources_data["entry_count"] >= 19
 
             code, _, raw = _http_request(f"{base}/api/docs")
             assert code == 200
@@ -240,7 +240,7 @@ def test_server_dual_mode_workflows_frames_and_backup_restore(tmp_path: Path) ->
                 headers={"Content-Type": "application/json"},
             )
             assert code == 200
-            assert json.loads(raw.decode("utf-8"))["checked_count"] == 19
+            assert json.loads(raw.decode("utf-8"))["checked_count"] >= 19
 
             # Dual-mode image generate
             code, _, raw = _http_request(

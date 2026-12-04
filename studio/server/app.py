@@ -46,6 +46,7 @@ from studio.ops.updater import apply_update_safely, check_for_updates, load_upda
 from studio.ops.versions import VersionSwitchError, activate_version, list_versions
 from studio.pipeline.exporter import ExportError, load_presets, resolve_ffmpeg
 from studio.pipeline.image import ImagePipelineError, run_image_pipeline
+from studio.pipeline.quick_edit import run_quick_image_edit
 from studio.pipeline.music import MusicPipelineError, run_music_pipeline
 from studio.pipeline.video import VideoPipelineError, run_video_pipeline
 from studio.train.train_from_scratch import run_scratch_training
@@ -700,6 +701,26 @@ class StudioRequestHandler(BaseHTTPRequestHandler):
         if path == "/api/summary/export-md":
             with self.ctx.op_lock:
                 res = export_overview_markdown(repo_root=self.ctx.repo_root)
+            self._send_json(HTTPStatus.OK, res)
+            return
+
+        if path == "/api/image/quick-edit":
+            body = self._read_json_dict(allow_empty=False)
+            raw_src = str(body.get("source_image") or "").strip()
+            if not raw_src:
+                raise BadRequestError("'source_image' is required.")
+            src_path = _resolve_repo_path_arg(self.ctx, raw_src)
+            instruction = str(body.get("instruction") or "")
+            style_preset = str(body.get("style_preset") or "cinematic_warm")
+            with self.ctx.op_lock:
+                res = run_quick_image_edit(
+                    source_image=src_path,
+                    instruction=instruction,
+                    style_preset=style_preset,
+                    cfg=self.ctx.cfg,
+                )
+            res["before_url"] = _to_preview_url(self.ctx, Path(res["source_path"]))
+            res["after_url"] = _to_preview_url(self.ctx, Path(res["output_path"]))
             self._send_json(HTTPStatus.OK, res)
             return
 

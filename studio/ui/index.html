@@ -317,6 +317,40 @@
         <div id="studio-output-actions" class="btn-row"></div>
         <div id="studio-output-media" class="preview-grid"></div>
       </div>
+      <div class="card" id="card-nano-quick-edit">
+        <h3>Chỉnh Sửa Ảnh Nhanh Nhiều Lượt (Kiểu Nano Banana — 100% Ngoại Tuyến)</h3>
+        <p class="muted">Chọn 1 ảnh có sẵn (hoặc ảnh vừa tạo), bấm gợi ý nhanh hoặc gõ câu lệnh chỉnh sửa, xem đối chiếu <strong>Trước / Sau</strong> và bấm <strong>Chỉnh sửa tiếp ảnh này</strong> cho lượt tiếp theo.</p>
+        <div class="form-grid">
+          <div class="field">
+            <label for="qe-source-path">Đường dẫn ảnh gốc (trong dự án)</label>
+            <input id="qe-source-path" type="text" placeholder="data/verified_raw/images/character/seed_img_char_expr_happy_1.jpg">
+          </div>
+          <div class="field">
+            <label for="qe-instruction">Câu lệnh chỉnh sửa (tiếng Việt hoặc tiếng Anh)</label>
+            <input id="qe-instruction" type="text" placeholder="Ví dụ: đổi tông ấm hoàng hôn, tăng độ sắc nét 2x...">
+          </div>
+          <div class="field">
+            <label for="qe-preset">Phong cách nhanh</label>
+            <select id="qe-preset">
+              <option value="cinematic_warm">Điện ảnh tông ấm (Hoàng hôn)</option>
+              <option value="cool_night">Tông lạnh ban đêm</option>
+              <option value="vibrant_pop">Rực rỡ tươi sáng (Vui vẻ)</option>
+              <option value="soft_pastel">Nhẹ nhàng mơ màng (Pastel)</option>
+              <option value="sharp_2x">Tăng độ sắc nét &amp; Phóng to 2x</option>
+              <option value="bw_classic">Đen trắng cổ điển</option>
+            </select>
+          </div>
+        </div>
+        <div class="btn-row" style="margin-top: 0.5rem;">
+          <button type="button" class="btn qe-chip" data-preset="cinematic_warm" data-instr="đổi tông ấm hoàng hôn điện ảnh">Hoàng hôn ấm</button>
+          <button type="button" class="btn qe-chip" data-preset="vibrant_pop" data-instr="tăng màu tươi rực rỡ vui vẻ">Tươi rực rỡ</button>
+          <button type="button" class="btn qe-chip" data-preset="sharp_2x" data-instr="tăng độ sắc nét 2x">Sắc nét 2x</button>
+          <button type="button" class="btn qe-chip" data-preset="cool_night" data-instr="tông lạnh ban đêm">Ban đêm lạnh</button>
+          <button type="button" class="btn primary" id="btn-qe-run">Áp Dụng Chỉnh Sửa</button>
+          <button type="button" class="btn hidden" id="btn-qe-continue">Chỉnh sửa tiếp ảnh này (Lượt tiếp theo)</button>
+        </div>
+        <div id="qe-compare-grid" class="preview-grid" style="margin-top: 0.85rem;"></div>
+      </div>
     </section>
 
     <!-- TAB 2: FRAMES -->

@@ -41,3 +41,20 @@ def test_export_overview_markdown_writes_readable_vietnamese_report(tmp_path: Pa
     assert "image_gen.pt" in content
     assert "seed_img_scenery_far_1" in content
     assert "ref_karpathy_nanogpt" in content
+
+
+def test_quick_image_edit_multiturn_and_upscale(tmp_path: Path) -> None:
+    from PIL import Image
+    from studio.pipeline.quick_edit import run_quick_image_edit
+
+    src = tmp_path / "base.png"
+    Image.new("RGB", (64, 64), (100, 120, 140)).save(src)
+    r1 = run_quick_image_edit(src, instruction="tông ấm hoàng hôn", style_preset="cinematic_warm", out_dir=tmp_path)
+    assert r1["ok"] is True
+    assert Path(r1["output_path"]).is_file()
+    assert r1["width"] == 64
+
+    # Turn 2: iterative edit on Turn 1 output with 2x upscale
+    r2 = run_quick_image_edit(r1["output_path"], instruction="tăng độ sắc nét 2x", style_preset="sharp_2x", out_dir=tmp_path)
+    assert r2["ok"] is True
+    assert r2["width"] == 128 and r2["height"] == 128

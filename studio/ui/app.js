@@ -1113,14 +1113,142 @@
     document.querySelectorAll(".pill-btn[data-modality]").forEach((btn) => {
       btn.addEventListener("click", () => {
         state.modality = btn.getAttribute("data-modality");
-        updateStudioVisibility();
+        // Nano-style iterative Quick Image Edit (Before/After + Multi-turn)
+    let lastQuickEditOutput = "";
+    document.querySelectorAll(".qe-chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        if ($("qe-preset")) $("qe-preset").value = chip.dataset.preset || "cinematic_warm";
+        if ($("qe-instruction")) $("qe-instruction").value = chip.dataset.instr || "";
+      });
+    });
+
+    const btnQeRun = $("btn-qe-run");
+    const btnQeCont = $("btn-qe-continue");
+    if (btnQeRun) {
+      btnQeRun.addEventListener("click", async () => {
+        const src = ($("qe-source-path") && $("qe-source-path").value.trim()) || "";
+        if (!src) {
+          showBanner("Vui lòng nhập đường dẫn ảnh gốc (ví dụ: data/verified_raw/images/character/seed_img_char_expr_happy_1.jpg).", "error");
+          return;
+        }
+        const instr = ($("qe-instruction") && $("qe-instruction").value.trim()) || "";
+        const preset = ($("qe-preset") && $("qe-preset").value) || "cinematic_warm";
+        showBanner("Đang chỉnh sửa ảnh ngoại tuyến...");
+        try {
+          const res = await apiJson("/api/image/quick-edit", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ source_image: src, instruction: instr, style_preset: preset }),
+          });
+          lastQuickEditOutput = res.output_path || "";
+          const grid = $("qe-compare-grid");
+          if (grid) {
+            grid.replaceChildren();
+            [
+              ["TRƯỚC (Ảnh gốc)", res.before_url],
+              [`SAU (${res.width}x${res.height})`, res.after_url],
+            ].forEach(([label, url]) => {
+              const box = document.createElement("div");
+              box.className = "preview-item";
+              const cap = document.createElement("div");
+              cap.className = "muted";
+              cap.textContent = label;
+              const img = document.createElement("img");
+              img.src = url;
+              img.alt = label;
+              img.style.maxWidth = "100%";
+              box.append(cap, img);
+              grid.appendChild(box);
+            });
+          }
+          if (btnQeCont && lastQuickEditOutput) btnQeCont.classList.remove("hidden");
+          showBanner("Chỉnh sửa ảnh thành công! Bạn có thể bấm 'Chỉnh sửa tiếp ảnh này' để sửa lượt tiếp theo.", "success");
+        } catch (err) {
+          showBanner(`Lỗi chỉnh sửa ảnh: ${err.message}`, "error");
+        }
+      });
+    }
+    if (btnQeCont) {
+      btnQeCont.addEventListener("click", () => {
+        if (lastQuickEditOutput && $("qe-source-path")) {
+          $("qe-source-path").value = lastQuickEditOutput;
+          showBanner("Đã chuyển ảnh kết quả làm ảnh đầu vào cho lượt chỉnh sửa tiếp theo!", "success");
+        }
+      });
+    }
+
+    updateStudioVisibility();
       });
     });
 
     document.querySelectorAll('input[name="dual-mode"]').forEach((radio) => {
       radio.addEventListener("change", () => {
         state.dualMode = radio.value;
-        updateStudioVisibility();
+        // Nano-style iterative Quick Image Edit (Before/After + Multi-turn)
+    let lastQuickEditOutput = "";
+    document.querySelectorAll(".qe-chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        if ($("qe-preset")) $("qe-preset").value = chip.dataset.preset || "cinematic_warm";
+        if ($("qe-instruction")) $("qe-instruction").value = chip.dataset.instr || "";
+      });
+    });
+
+    const btnQeRun = $("btn-qe-run");
+    const btnQeCont = $("btn-qe-continue");
+    if (btnQeRun) {
+      btnQeRun.addEventListener("click", async () => {
+        const src = ($("qe-source-path") && $("qe-source-path").value.trim()) || "";
+        if (!src) {
+          showBanner("Vui lòng nhập đường dẫn ảnh gốc (ví dụ: data/verified_raw/images/character/seed_img_char_expr_happy_1.jpg).", "error");
+          return;
+        }
+        const instr = ($("qe-instruction") && $("qe-instruction").value.trim()) || "";
+        const preset = ($("qe-preset") && $("qe-preset").value) || "cinematic_warm";
+        showBanner("Đang chỉnh sửa ảnh ngoại tuyến...");
+        try {
+          const res = await apiJson("/api/image/quick-edit", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ source_image: src, instruction: instr, style_preset: preset }),
+          });
+          lastQuickEditOutput = res.output_path || "";
+          const grid = $("qe-compare-grid");
+          if (grid) {
+            grid.replaceChildren();
+            [
+              ["TRƯỚC (Ảnh gốc)", res.before_url],
+              [`SAU (${res.width}x${res.height})`, res.after_url],
+            ].forEach(([label, url]) => {
+              const box = document.createElement("div");
+              box.className = "preview-item";
+              const cap = document.createElement("div");
+              cap.className = "muted";
+              cap.textContent = label;
+              const img = document.createElement("img");
+              img.src = url;
+              img.alt = label;
+              img.style.maxWidth = "100%";
+              box.append(cap, img);
+              grid.appendChild(box);
+            });
+          }
+          if (btnQeCont && lastQuickEditOutput) btnQeCont.classList.remove("hidden");
+          showBanner("Chỉnh sửa ảnh thành công! Bạn có thể bấm 'Chỉnh sửa tiếp ảnh này' để sửa lượt tiếp theo.", "success");
+        } catch (err) {
+          showBanner(`Lỗi chỉnh sửa ảnh: ${err.message}`, "error");
+        }
+      });
+    }
+    if (btnQeCont) {
+      btnQeCont.addEventListener("click", () => {
+        if (lastQuickEditOutput && $("qe-source-path")) {
+          $("qe-source-path").value = lastQuickEditOutput;
+          showBanner("Đã chuyển ảnh kết quả làm ảnh đầu vào cho lượt chỉnh sửa tiếp theo!", "success");
+        }
+      });
+    }
+
+    updateStudioVisibility();
       });
     });
 
@@ -1292,6 +1420,70 @@
           }
         } catch (err) {
           showBanner(`Lỗi kiểm tra cập nhật: ${err.message}`, "error");
+        }
+      });
+    }
+
+    // Nano-style iterative Quick Image Edit (Before/After + Multi-turn)
+    let lastQuickEditOutput = "";
+    document.querySelectorAll(".qe-chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        if ($("qe-preset")) $("qe-preset").value = chip.dataset.preset || "cinematic_warm";
+        if ($("qe-instruction")) $("qe-instruction").value = chip.dataset.instr || "";
+      });
+    });
+
+    const btnQeRun = $("btn-qe-run");
+    const btnQeCont = $("btn-qe-continue");
+    if (btnQeRun) {
+      btnQeRun.addEventListener("click", async () => {
+        const src = ($("qe-source-path") && $("qe-source-path").value.trim()) || "";
+        if (!src) {
+          showBanner("Vui lòng nhập đường dẫn ảnh gốc (ví dụ: data/verified_raw/images/character/seed_img_char_expr_happy_1.jpg).", "error");
+          return;
+        }
+        const instr = ($("qe-instruction") && $("qe-instruction").value.trim()) || "";
+        const preset = ($("qe-preset") && $("qe-preset").value) || "cinematic_warm";
+        showBanner("Đang chỉnh sửa ảnh ngoại tuyến...");
+        try {
+          const res = await apiJson("/api/image/quick-edit", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ source_image: src, instruction: instr, style_preset: preset }),
+          });
+          lastQuickEditOutput = res.output_path || "";
+          const grid = $("qe-compare-grid");
+          if (grid) {
+            grid.replaceChildren();
+            [
+              ["TRƯỚC (Ảnh gốc)", res.before_url],
+              [`SAU (${res.width}x${res.height})`, res.after_url],
+            ].forEach(([label, url]) => {
+              const box = document.createElement("div");
+              box.className = "preview-item";
+              const cap = document.createElement("div");
+              cap.className = "muted";
+              cap.textContent = label;
+              const img = document.createElement("img");
+              img.src = url;
+              img.alt = label;
+              img.style.maxWidth = "100%";
+              box.append(cap, img);
+              grid.appendChild(box);
+            });
+          }
+          if (btnQeCont && lastQuickEditOutput) btnQeCont.classList.remove("hidden");
+          showBanner("Chỉnh sửa ảnh thành công! Bạn có thể bấm 'Chỉnh sửa tiếp ảnh này' để sửa lượt tiếp theo.", "success");
+        } catch (err) {
+          showBanner(`Lỗi chỉnh sửa ảnh: ${err.message}`, "error");
+        }
+      });
+    }
+    if (btnQeCont) {
+      btnQeCont.addEventListener("click", () => {
+        if (lastQuickEditOutput && $("qe-source-path")) {
+          $("qe-source-path").value = lastQuickEditOutput;
+          showBanner("Đã chuyển ảnh kết quả làm ảnh đầu vào cho lượt chỉnh sửa tiếp theo!", "success");
         }
       });
     }

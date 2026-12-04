@@ -127,6 +127,42 @@
       "split": "train"
     },
     {
+      "category": "character",
+      "character_id": "seed_img_char_expr_happy_1",
+      "id": "seed_img_char_expr_happy_1",
+      "modality": "image",
+      "rel_path": "images/seed_img_char_expr_happy_1.png",
+      "scenery_depth": "none",
+      "split": "val"
+    },
+    {
+      "category": "character",
+      "character_id": "seed_img_char_expr_serious_1",
+      "id": "seed_img_char_expr_serious_1",
+      "modality": "image",
+      "rel_path": "images/seed_img_char_expr_serious_1.png",
+      "scenery_depth": "none",
+      "split": "train"
+    },
+    {
+      "category": "character",
+      "character_id": "seed_img_char_expr_surprised_1",
+      "id": "seed_img_char_expr_surprised_1",
+      "modality": "image",
+      "rel_path": "images/seed_img_char_expr_surprised_1.png",
+      "scenery_depth": "none",
+      "split": "train"
+    },
+    {
+      "category": "character",
+      "character_id": "seed_img_char_expr_angry_1",
+      "id": "seed_img_char_expr_angry_1",
+      "modality": "image",
+      "rel_path": "images/seed_img_char_expr_angry_1.png",
+      "scenery_depth": "none",
+      "split": "train"
+    },
+    {
       "category": "fashion_item",
       "character_id": null,
       "id": "seed_img_fashion_mnist_images",

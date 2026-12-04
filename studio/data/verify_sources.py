@@ -31,6 +31,8 @@ DEFAULT_DOMAIN_ALLOWLIST: frozenset[str] = frozenset(
     {
         "api.openverse.org",
         "cdn.freesound.org",
+        "live.staticflickr.com",
+        "cdn.stocksnap.io",
         "commons.wikimedia.org",
         "upload.wikimedia.org",
         "kenney.nl",

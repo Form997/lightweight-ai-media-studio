@@ -462,6 +462,74 @@
       ],
       "retrieved_at_utc": "2026-12-04T12:32:37Z",
       "sha256": "33d39c7b3019a71ea0d93a89bf7e90ca5ff743028f6879173df99921443828b4"
+    },
+    {
+      "id": "seed_img_char_expr_happy_1",
+      "kind": "dataset_image",
+      "modality": "image",
+      "canonical_url": "https://live.staticflickr.com/524/19281158935_f6ab59f336_b.jpg",
+      "license_spdx": "CC0-1.0",
+      "per_item_license_rule": "api_filter_param",
+      "attribution_text": "Openverse CC0-1.0 (DWilliam's): d-woman [expression:happy]",
+      "local_cache_path": "data/verified_raw/images/character/seed_img_char_expr_happy_1.jpg",
+      "usage_scope": "train_data",
+      "tags": [
+        "character",
+        "expression_happy"
+      ],
+      "retrieved_at_utc": "2026-12-04T12:36:48Z",
+      "sha256": "f4d4a7d4f72fa65b4705d1fcc25e0bb6693f4d3fa492104beaae4195c43541f2"
+    },
+    {
+      "id": "seed_img_char_expr_serious_1",
+      "kind": "dataset_image",
+      "modality": "image",
+      "canonical_url": "https://cdn.stocksnap.io/img-thumbs/960w/SW6EAAU4R5.jpg",
+      "license_spdx": "CC0-1.0",
+      "per_item_license_rule": "api_filter_param",
+      "attribution_text": "Openverse CC0-1.0 (Kristin Hardwick): Thinking Woman [expression:serious]",
+      "local_cache_path": "data/verified_raw/images/character/seed_img_char_expr_serious_1.jpg",
+      "usage_scope": "train_data",
+      "tags": [
+        "character",
+        "expression_serious"
+      ],
+      "retrieved_at_utc": "2026-12-04T12:36:48Z",
+      "sha256": "d77a0fb870ab80a114081b803ea8c5c13b3ffa26b33fe6b2e320dce1f20594f9"
+    },
+    {
+      "id": "seed_img_char_expr_surprised_1",
+      "kind": "dataset_image",
+      "modality": "image",
+      "canonical_url": "https://live.staticflickr.com/65535/48925495472_bc2164916e_b.jpg",
+      "license_spdx": "CC0-1.0",
+      "per_item_license_rule": "api_filter_param",
+      "attribution_text": "Openverse CC0-1.0 (Artem Beliaikin): Man with scotch tape [expression:surprised]",
+      "local_cache_path": "data/verified_raw/images/character/seed_img_char_expr_surprised_1.jpg",
+      "usage_scope": "train_data",
+      "tags": [
+        "character",
+        "expression_surprised"
+      ],
+      "retrieved_at_utc": "2026-12-04T12:36:48Z",
+      "sha256": "28cd5532d5c11ece49ac923f531f107a1e2ba25e6d547e60c4c48ca727b7f9f4"
+    },
+    {
+      "id": "seed_img_char_expr_angry_1",
+      "kind": "dataset_image",
+      "modality": "image",
+      "canonical_url": "https://live.staticflickr.com/893/42431188931_8edfae82dc_b.jpg",
+      "license_spdx": "CC0-1.0",
+      "per_item_license_rule": "api_filter_param",
+      "attribution_text": "Openverse CC0-1.0 (freestocks.org): Single male eye in black and white [expression:angry]",
+      "local_cache_path": "data/verified_raw/images/character/seed_img_char_expr_angry_1.jpg",
+      "usage_scope": "train_data",
+      "tags": [
+        "character",
+        "expression_angry"
+      ],
+      "retrieved_at_utc": "2026-12-04T12:36:48Z",
+      "sha256": "49fe84304338813a5b6a7bb595a43d331b87dcf0535f18be0c5c4c57b61b54d5"
     }
   ]
 }

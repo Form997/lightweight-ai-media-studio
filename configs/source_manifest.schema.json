@@ -107,6 +107,8 @@
   "x_domain_allowlist": [
     "api.openverse.org",
     "cdn.freesound.org",
+    "live.staticflickr.com",
+    "cdn.stocksnap.io",
     "commons.wikimedia.org",
     "upload.wikimedia.org",
     "kenney.nl",

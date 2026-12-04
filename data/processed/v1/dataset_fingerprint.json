@@ -2,8 +2,8 @@
   "version": "v2",
   "source_manifest": "sources/manifest.json",
   "seed": 42,
-  "file_count": 29,
-  "total_bytes": 10717073,
+  "file_count": 33,
+  "total_bytes": 10747834,
   "files": [
     {
       "rel_path": "audio/seed_aud_ambient_mp3.wav",
@@ -153,6 +153,34 @@
       "split": "train"
     },
     {
+      "rel_path": "images/seed_img_char_expr_angry_1.png",
+      "sha256": "78ebe263df1f7fef1e7e76066c3e0e32f6f1e85c392f2febd0cb9efd5d25b9f6",
+      "bytes": 8120,
+      "modality": "image",
+      "split": "train"
+    },
+    {
+      "rel_path": "images/seed_img_char_expr_happy_1.png",
+      "sha256": "c053c03ba996f5932bce0e052710b1af1348f14b672777550acf0c7a5906dbd5",
+      "bytes": 5210,
+      "modality": "image",
+      "split": "val"
+    },
+    {
+      "rel_path": "images/seed_img_char_expr_serious_1.png",
+      "sha256": "593e57abb80c01801c7d5e20e64fe273111e5405abb1dbe0dbb174aba8f30d08",
+      "bytes": 6320,
+      "modality": "image",
+      "split": "train"
+    },
+    {
+      "rel_path": "images/seed_img_char_expr_surprised_1.png",
+      "sha256": "fb44515c4240fdf54879e58ea2c91a5a021e2e15660f0bf8256fa2112226ad53",
+      "bytes": 9947,
+      "modality": "image",
+      "split": "train"
+    },
+    {
       "rel_path": "images/seed_img_scenery_far_1.png",
       "sha256": "f83d7f8f7cbb70fd5a72920460b61c1f05c2b2f42d4f0c4396475420264796cc",
       "bytes": 7804,
@@ -203,11 +231,11 @@
     },
     {
       "rel_path": "metadata.json",
-      "sha256": "cad94ec95266037ef92da6d6888428d8e39d7ae395bf59677c39ed26bfac6ec0",
-      "bytes": 6198,
+      "sha256": "14390c0408ac67d6b57f145938b375036da120ee4032b2077b3b8660056fb018",
+      "bytes": 7362,
       "modality": "metadata",
       "split": "shared"
     }
   ],
-  "dataset_sha256": "4aa127735305241ef3a07067b8d3471bc1fa9f77df55b73ca6936e4d2ea895b0"
+  "dataset_sha256": "3b9e748885cb67cd18b5841cefe19022c4f69b59ecdafe22284ece6484a7bf77"
 }

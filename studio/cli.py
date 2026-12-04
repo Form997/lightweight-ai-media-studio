@@ -195,6 +195,7 @@ _COMMAND_SPECS: tuple[tuple[str, str, tuple[tuple[str, dict[str, object]], ...]]
             ("--host", {"default": "127.0.0.1"}),
             ("--port", {"type": int, "default": 8765}),
             ("--no-open", {"action": "store_true"}),
+            ("--lan", {"action": "store_true", "help": "Allow devices on the same Wi-Fi LAN (Android/iOS) to access the Web UI"}),
         ),
     ),
 )
@@ -510,15 +511,18 @@ def main(argv: list[str] | None = None) -> int:
         from studio.server.app import run_server
 
         cfg = load_config(repo_root=root)
-        if cfg.runtime.offline_mode and not is_loopback_host(args.host):
+        allow_lan = bool(getattr(args, "lan", False))
+        bind_host = "0.0.0.0" if allow_lan else str(args.host)
+        if cfg.runtime.offline_mode and not is_loopback_host(bind_host) and not allow_lan:
             raise OfflineViolationError(
-                f"Refusing non-loopback host '{args.host}' while offline_mode=true."
+                f"Refusing non-loopback host '{bind_host}' while offline_mode=true."
             )
         run_server(
-            host=str(args.host),
+            host=bind_host,
             port=int(args.port),
             repo_root=root,
             open_browser=not bool(args.no_open),
+            allow_lan=allow_lan,
         )
         return 0
 

@@ -1203,12 +1203,13 @@ def create_server(
     host: str = "127.0.0.1",
     port: int = 8765,
     repo_root: Path | str | None = None,
+    allow_lan: bool = False,
 ) -> tuple[StudioHTTPServer, StudioAppContext]:
-    """Create a loopback-enforced offline ThreadingHTTPServer bound to repo_root."""
+    """Create a loopback-enforced (or opt-in LAN) offline ThreadingHTTPServer bound to repo_root."""
     root = Path(repo_root).expanduser().resolve() if repo_root is not None else find_repo_root()
     cfg = load_config(repo_root=root)
 
-    if not is_loopback_host(host):
+    if not is_loopback_host(host) and not (allow_lan and host == "0.0.0.0"):
         raise OfflineViolationError(
             f"Refusing to bind Studio server to non-loopback host '{host}' in offline mode."
         )
@@ -1235,9 +1236,10 @@ def run_server(
     repo_root: Path | str | None = None,
     *,
     open_browser: bool = False,
+    allow_lan: bool = False,
 ) -> None:
     """Start the offline Studio HTTP server and block until KeyboardInterrupt."""
-    httpd, _ = create_server(host=host, port=port, repo_root=repo_root)
+    httpd, _ = create_server(host=host, port=port, repo_root=repo_root, allow_lan=allow_lan)
     actual_host, actual_port = httpd.server_address[0], httpd.server_address[1]
     url = f"http://{actual_host}:{actual_port}/"
     print(json.dumps({"ok": True, "url": url, "offline_mode": True}), flush=True)

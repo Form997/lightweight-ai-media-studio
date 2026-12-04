@@ -1,0 +1,9 @@
+{
+  "name": "Lightweight Multimodal Studio",
+  "short_name": "AI Studio",
+  "description": "Offline ~100 MB Multimodal AI Studio (Image, Video, Music)",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#2563eb"
+}

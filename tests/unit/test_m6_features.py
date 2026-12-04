@@ -58,3 +58,19 @@ def test_quick_image_edit_multiturn_and_upscale(tmp_path: Path) -> None:
     r2 = run_quick_image_edit(r1["output_path"], instruction="tăng độ sắc nét 2x", style_preset="sharp_2x", out_dir=tmp_path)
     assert r2["ok"] is True
     assert r2["width"] == 128 and r2["height"] == 128
+
+
+def test_compose_character_and_scenery_depths(tmp_path: Path) -> None:
+    from PIL import Image
+    from studio.pipeline.quick_edit import compose_character_and_scenery
+
+    char_img = tmp_path / "char.png"
+    scen_img = tmp_path / "scen.png"
+    Image.new("RGB", (120, 160), (200, 150, 120)).save(char_img)
+    Image.new("RGB", (320, 240), (40, 90, 160)).save(scen_img)
+
+    for depth in ("near", "mid", "far"):
+        res = compose_character_and_scenery(char_img, scen_img, depth=depth, match_lighting=True, out_dir=tmp_path)
+        assert res["ok"] is True
+        assert res["depth"] == depth
+        assert Path(res["output_path"]).is_file()

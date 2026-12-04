@@ -46,7 +46,7 @@ from studio.ops.updater import apply_update_safely, check_for_updates, load_upda
 from studio.ops.versions import VersionSwitchError, activate_version, list_versions
 from studio.pipeline.exporter import ExportError, load_presets, resolve_ffmpeg
 from studio.pipeline.image import ImagePipelineError, run_image_pipeline
-from studio.pipeline.quick_edit import run_quick_image_edit
+from studio.pipeline.quick_edit import compose_character_and_scenery, run_quick_image_edit
 from studio.pipeline.music import MusicPipelineError, run_music_pipeline
 from studio.pipeline.video import VideoPipelineError, run_video_pipeline
 from studio.train.train_from_scratch import run_scratch_training
@@ -720,6 +720,30 @@ class StudioRequestHandler(BaseHTTPRequestHandler):
                     cfg=self.ctx.cfg,
                 )
             res["before_url"] = _to_preview_url(self.ctx, Path(res["source_path"]))
+            res["after_url"] = _to_preview_url(self.ctx, Path(res["output_path"]))
+            self._send_json(HTTPStatus.OK, res)
+            return
+
+        if path == "/api/image/compose":
+            body = self._read_json_dict(allow_empty=False)
+            raw_char = str(body.get("character_image") or "").strip()
+            raw_scen = str(body.get("scenery_image") or "").strip()
+            if not raw_char or not raw_scen:
+                raise BadRequestError("'character_image' and 'scenery_image' are required.")
+            char_path = _resolve_repo_path_arg(self.ctx, raw_char)
+            scen_path = _resolve_repo_path_arg(self.ctx, raw_scen)
+            depth = str(body.get("depth") or "mid")
+            match_lighting = _parse_bool(body.get("match_lighting"), default=True)
+            with self.ctx.op_lock:
+                res = compose_character_and_scenery(
+                    character_image=char_path,
+                    scenery_image=scen_path,
+                    depth=depth,
+                    match_lighting=match_lighting,
+                    cfg=self.ctx.cfg,
+                )
+            res["character_url"] = _to_preview_url(self.ctx, Path(res["character_path"]))
+            res["scenery_url"] = _to_preview_url(self.ctx, Path(res["scenery_path"]))
             res["after_url"] = _to_preview_url(self.ctx, Path(res["output_path"]))
             self._send_json(HTTPStatus.OK, res)
             return

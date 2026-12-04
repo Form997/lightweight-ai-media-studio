@@ -351,6 +351,38 @@
         </div>
         <div id="qe-compare-grid" class="preview-grid" style="margin-top: 0.85rem;"></div>
       </div>
+
+      <div class="card" id="card-char-scenery-compose">
+        <h3>Ghép Nhân Vật + Phong Cảnh Thông Minh (Gần / Trung / Xa — Ngoại Tuyến)</h3>
+        <p class="muted">Chọn 1 ảnh nhân vật và 1 ảnh phong cảnh, hệ thống tự căn tỉ lệ theo khoảng cách (gần có xóa phông nhẹ, trung, xa) và đồng bộ ánh sáng hài hòa.</p>
+        <div class="form-grid">
+          <div class="field">
+            <label for="cmp-char-path">Ảnh nhân vật (trong dự án)</label>
+            <input id="cmp-char-path" type="text" placeholder="data/verified_raw/images/character/seed_img_char_expr_happy_1.jpg">
+          </div>
+          <div class="field">
+            <label for="cmp-scen-path">Ảnh phong cảnh (trong dự án)</label>
+            <input id="cmp-scen-path" type="text" placeholder="data/verified_raw/images/far_scenery/cc0_ocean_horizon_v3.jpg">
+          </div>
+          <div class="field">
+            <label for="cmp-depth">Khoảng cách đặt nhân vật</label>
+            <select id="cmp-depth">
+              <option value="near">Gần (Cận cảnh + xóa phông nhẹ)</option>
+              <option value="mid" selected>Trung cảnh (Cân đối)</option>
+              <option value="far">Xa (Toàn cảnh rộng)</option>
+            </select>
+          </div>
+          <div class="checkbox-row">
+            <input id="cmp-match-light" type="checkbox" checked>
+            <label for="cmp-match-light">Tự động đồng bộ ánh sáng &amp; tông màu</label>
+          </div>
+        </div>
+        <div class="btn-row" style="margin-top: 0.5rem;">
+          <button type="button" class="btn primary" id="btn-cmp-run">Ghép Nhân Vật &amp; Phong Cảnh</button>
+          <button type="button" class="btn hidden" id="btn-cmp-to-qe">Đưa ảnh ghép sang Chỉnh Sửa Nhanh</button>
+        </div>
+        <div id="cmp-preview-grid" class="preview-grid" style="margin-top: 0.85rem;"></div>
+      </div>
     </section>
 
     <!-- TAB 2: FRAMES -->

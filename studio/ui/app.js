@@ -1177,6 +1177,70 @@
       });
     }
 
+    // Character + Scenery Compose
+    let lastComposedOutput = "";
+    const btnCmpRun = $("btn-cmp-run");
+    const btnCmpToQe = $("btn-cmp-to-qe");
+    if (btnCmpRun) {
+      btnCmpRun.addEventListener("click", async () => {
+        const charPath = ($("cmp-char-path") && $("cmp-char-path").value.trim()) || "";
+        const scenPath = ($("cmp-scen-path") && $("cmp-scen-path").value.trim()) || "";
+        if (!charPath || !scenPath) {
+          showBanner("Vui lòng nhập đủ đường dẫn ảnh nhân vật và ảnh phong cảnh.", "error");
+          return;
+        }
+        const depth = ($("cmp-depth") && $("cmp-depth").value) || "mid";
+        const matchLighting = $("cmp-match-light") ? $("cmp-match-light").checked : true;
+        showBanner("Đang ghép nhân vật vào phong cảnh ngoại tuyến...");
+        try {
+          const res = await apiJson("/api/image/compose", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              character_image: charPath,
+              scenery_image: scenPath,
+              depth,
+              match_lighting: matchLighting,
+            }),
+          });
+          lastComposedOutput = res.output_path || "";
+          const grid = $("cmp-preview-grid");
+          if (grid) {
+            grid.replaceChildren();
+            [
+              ["Nhân vật gốc", res.character_url],
+              ["Phong cảnh gốc", res.scenery_url],
+              [`Ảnh ghép (${res.depth}, ${res.width}x${res.height})`, res.after_url],
+            ].forEach(([label, url]) => {
+              const box = document.createElement("div");
+              box.className = "preview-item";
+              const cap = document.createElement("div");
+              cap.className = "muted";
+              cap.textContent = label;
+              const img = document.createElement("img");
+              img.src = url;
+              img.alt = label;
+              img.style.maxWidth = "100%";
+              box.append(cap, img);
+              grid.appendChild(box);
+            });
+          }
+          if (btnCmpToQe && lastComposedOutput) btnCmpToQe.classList.remove("hidden");
+          showBanner("Ghép nhân vật + phong cảnh thành công!", "success");
+        } catch (err) {
+          showBanner(`Lỗi ghép ảnh: ${err.message}`, "error");
+        }
+      });
+    }
+    if (btnCmpToQe) {
+      btnCmpToQe.addEventListener("click", () => {
+        if (lastComposedOutput && $("qe-source-path")) {
+          $("qe-source-path").value = lastComposedOutput;
+          showBanner("Đã đưa ảnh ghép sang khung Chỉnh Sửa Nhanh ở trên!", "success");
+        }
+      });
+    }
+
     updateStudioVisibility();
       });
     });
@@ -1244,6 +1308,70 @@
         if (lastQuickEditOutput && $("qe-source-path")) {
           $("qe-source-path").value = lastQuickEditOutput;
           showBanner("Đã chuyển ảnh kết quả làm ảnh đầu vào cho lượt chỉnh sửa tiếp theo!", "success");
+        }
+      });
+    }
+
+    // Character + Scenery Compose
+    let lastComposedOutput = "";
+    const btnCmpRun = $("btn-cmp-run");
+    const btnCmpToQe = $("btn-cmp-to-qe");
+    if (btnCmpRun) {
+      btnCmpRun.addEventListener("click", async () => {
+        const charPath = ($("cmp-char-path") && $("cmp-char-path").value.trim()) || "";
+        const scenPath = ($("cmp-scen-path") && $("cmp-scen-path").value.trim()) || "";
+        if (!charPath || !scenPath) {
+          showBanner("Vui lòng nhập đủ đường dẫn ảnh nhân vật và ảnh phong cảnh.", "error");
+          return;
+        }
+        const depth = ($("cmp-depth") && $("cmp-depth").value) || "mid";
+        const matchLighting = $("cmp-match-light") ? $("cmp-match-light").checked : true;
+        showBanner("Đang ghép nhân vật vào phong cảnh ngoại tuyến...");
+        try {
+          const res = await apiJson("/api/image/compose", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              character_image: charPath,
+              scenery_image: scenPath,
+              depth,
+              match_lighting: matchLighting,
+            }),
+          });
+          lastComposedOutput = res.output_path || "";
+          const grid = $("cmp-preview-grid");
+          if (grid) {
+            grid.replaceChildren();
+            [
+              ["Nhân vật gốc", res.character_url],
+              ["Phong cảnh gốc", res.scenery_url],
+              [`Ảnh ghép (${res.depth}, ${res.width}x${res.height})`, res.after_url],
+            ].forEach(([label, url]) => {
+              const box = document.createElement("div");
+              box.className = "preview-item";
+              const cap = document.createElement("div");
+              cap.className = "muted";
+              cap.textContent = label;
+              const img = document.createElement("img");
+              img.src = url;
+              img.alt = label;
+              img.style.maxWidth = "100%";
+              box.append(cap, img);
+              grid.appendChild(box);
+            });
+          }
+          if (btnCmpToQe && lastComposedOutput) btnCmpToQe.classList.remove("hidden");
+          showBanner("Ghép nhân vật + phong cảnh thành công!", "success");
+        } catch (err) {
+          showBanner(`Lỗi ghép ảnh: ${err.message}`, "error");
+        }
+      });
+    }
+    if (btnCmpToQe) {
+      btnCmpToQe.addEventListener("click", () => {
+        if (lastComposedOutput && $("qe-source-path")) {
+          $("qe-source-path").value = lastComposedOutput;
+          showBanner("Đã đưa ảnh ghép sang khung Chỉnh Sửa Nhanh ở trên!", "success");
         }
       });
     }
@@ -1484,6 +1612,70 @@
         if (lastQuickEditOutput && $("qe-source-path")) {
           $("qe-source-path").value = lastQuickEditOutput;
           showBanner("Đã chuyển ảnh kết quả làm ảnh đầu vào cho lượt chỉnh sửa tiếp theo!", "success");
+        }
+      });
+    }
+
+    // Character + Scenery Compose
+    let lastComposedOutput = "";
+    const btnCmpRun = $("btn-cmp-run");
+    const btnCmpToQe = $("btn-cmp-to-qe");
+    if (btnCmpRun) {
+      btnCmpRun.addEventListener("click", async () => {
+        const charPath = ($("cmp-char-path") && $("cmp-char-path").value.trim()) || "";
+        const scenPath = ($("cmp-scen-path") && $("cmp-scen-path").value.trim()) || "";
+        if (!charPath || !scenPath) {
+          showBanner("Vui lòng nhập đủ đường dẫn ảnh nhân vật và ảnh phong cảnh.", "error");
+          return;
+        }
+        const depth = ($("cmp-depth") && $("cmp-depth").value) || "mid";
+        const matchLighting = $("cmp-match-light") ? $("cmp-match-light").checked : true;
+        showBanner("Đang ghép nhân vật vào phong cảnh ngoại tuyến...");
+        try {
+          const res = await apiJson("/api/image/compose", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              character_image: charPath,
+              scenery_image: scenPath,
+              depth,
+              match_lighting: matchLighting,
+            }),
+          });
+          lastComposedOutput = res.output_path || "";
+          const grid = $("cmp-preview-grid");
+          if (grid) {
+            grid.replaceChildren();
+            [
+              ["Nhân vật gốc", res.character_url],
+              ["Phong cảnh gốc", res.scenery_url],
+              [`Ảnh ghép (${res.depth}, ${res.width}x${res.height})`, res.after_url],
+            ].forEach(([label, url]) => {
+              const box = document.createElement("div");
+              box.className = "preview-item";
+              const cap = document.createElement("div");
+              cap.className = "muted";
+              cap.textContent = label;
+              const img = document.createElement("img");
+              img.src = url;
+              img.alt = label;
+              img.style.maxWidth = "100%";
+              box.append(cap, img);
+              grid.appendChild(box);
+            });
+          }
+          if (btnCmpToQe && lastComposedOutput) btnCmpToQe.classList.remove("hidden");
+          showBanner("Ghép nhân vật + phong cảnh thành công!", "success");
+        } catch (err) {
+          showBanner(`Lỗi ghép ảnh: ${err.message}`, "error");
+        }
+      });
+    }
+    if (btnCmpToQe) {
+      btnCmpToQe.addEventListener("click", () => {
+        if (lastComposedOutput && $("qe-source-path")) {
+          $("qe-source-path").value = lastComposedOutput;
+          showBanner("Đã đưa ảnh ghép sang khung Chỉnh Sửa Nhanh ở trên!", "success");
         }
       });
     }

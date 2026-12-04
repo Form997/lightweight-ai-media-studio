@@ -1,7 +1,7 @@
 # Bảng Tổng Hợp Trọng Số & Nguồn Dữ Liệu Hợp Pháp
 
-- **Phiên bản trọng số đang chạy:** `v5`
-- **Tổng dung lượng trọng số:** `94.5315 MiB` (24,736,418 tham số)
+- **Phiên bản trọng số đang chạy:** `v6`
+- **Tổng dung lượng trọng số:** `94.5321 MiB` (24,736,418 tham số)
 - **Số nguồn dữ liệu huấn luyện thật:** `29`
 - **Số kho GitHub tham khảo nguyên lý (không sao chép):** `8`
 
@@ -9,12 +9,12 @@
 
 | Tệp trọng số | Dung lượng (MiB) | Vai trò | Huấn luyện từ đầu | SHA-256 |
 | :--- | :---: | :--- | :---: | :--- |
-| `character_id.pt` | 11.42 | Khóa nhận diện & giữ đồng nhất nhân vật xuyên suốt khung hình | Có | `b195bb5c` |
-| `cond_vocab.pt` | 3.86 | Bộ mã hóa văn bản/mô tả điều kiện (prompt) | Có | `5cd0322d` |
-| `image_gen.pt` | 32.49 | Tạo sinh & biến đổi ảnh 64x64 (VAE + Rectified-Flow U-Net) | Có | `8979d823` |
-| `music_audio.pt` | 15.22 | Tạo sinh & xử lý âm nhạc / phổ âm thanh (Mel spectrogram) | Có | `2643162a` |
-| `scenery_depth.pt` | 12.96 | Tách lớp chiều sâu phong cảnh gần / trung / xa / tùy chỉnh | Có | `d345a60c` |
-| `video_motion.pt` | 18.58 | Dự đoán chuyển động & nội suy khung hình video (2x/4x) | Có | `12c84366` |
+| `character_id.pt` | 11.42 | Khóa nhận diện & giữ đồng nhất nhân vật xuyên suốt khung hình | Có | `5e87bbfc` |
+| `cond_vocab.pt` | 3.86 | Bộ mã hóa văn bản/mô tả điều kiện (prompt) | Có | `c1502c66` |
+| `image_gen.pt` | 32.49 | Tạo sinh & biến đổi ảnh 64x64 (VAE + Rectified-Flow U-Net) | Có | `2cbb9f0c` |
+| `music_audio.pt` | 15.22 | Tạo sinh & xử lý âm nhạc / phổ âm thanh (Mel spectrogram) | Có | `f7261fde` |
+| `scenery_depth.pt` | 12.96 | Tách lớp chiều sâu phong cảnh gần / trung / xa / tùy chỉnh | Có | `d7071aa7` |
+| `video_motion.pt` | 18.58 | Dự đoán chuyển động & nội suy khung hình video (2x/4x) | Có | `aeb67a81` |
 
 ## 2. Bảng Nguồn Dữ Liệu Huấn Luyện Thật Đã Xác Minh
 

@@ -270,6 +270,60 @@
           "audio_vocoder_stft_loss": 2.522588
         }
       }
+    },
+    {
+      "version": "v6",
+      "created_at_utc": "2026-12-04T13:07:57Z",
+      "init_mode": "scratch",
+      "seed": 2028,
+      "dataset_sha256": "849111aeb2c14fa6b199aa2da75cb1d7b831bd98becb995789b7588421204f01",
+      "total_bytes": 99124111,
+      "total_mb": 94.5321,
+      "total_params": 24736418,
+      "weights_dir": "weights/versions/v6",
+      "sha256_map": {
+        "character_id.pt": "5e87bbfc0ffbbdf45960df37908c64074f965ce150deb033b83773f98b42f9dd",
+        "cond_vocab.pt": "c1502c6646b3cfda1376dc915082d7d2e114dd05b45beeb82007a6a9d330adee",
+        "image_gen.pt": "2cbb9f0ca70461c7cb39fc04a34a5243a02475f8497a07d0bf10dcc5a36b7bea",
+        "music_audio.pt": "f7261fdea7978a37dbe5baceee54fea44edd4c4a1d1b88db77ea0353a9fc2d4d",
+        "scenery_depth.pt": "d7071aa72a8d9e9bc46d1558124bfbef45f16242eda124402077dbd999dd6c89",
+        "video_motion.pt": "aeb67a8163d06f0c88976a64c73c6e943e7ceb81a4846e385cade7dcf8447374"
+      },
+      "parent_version": "v5",
+      "metrics": {
+        "epochs": 1,
+        "wall_time_sec": 140.395,
+        "peak_rss_mb": 852.2,
+        "total_decimal_mb": 99.1241,
+        "within_target": true,
+        "within_budget": true,
+        "before": {
+          "cond_modality_margin": 0.665719,
+          "image_vae_recon_mse": 0.207038,
+          "image_flow_mse": 3.115866,
+          "char_cosine_margin": 0.231466,
+          "char_adapter_delta_mse": 2.234159,
+          "scenery_val_l1": 0.234199,
+          "scenery_near_far_depth_gap": 0.039723,
+          "video_motion_seq_mse": 0.107362,
+          "video_interp_4x_mse": 0.058249,
+          "audio_mel_l1": 3.051251,
+          "audio_vocoder_stft_loss": 4.62724
+        },
+        "after": {
+          "cond_modality_margin": 0.924422,
+          "image_vae_recon_mse": 0.032202,
+          "image_flow_mse": 1.348895,
+          "char_cosine_margin": 0.585965,
+          "char_adapter_delta_mse": 1.411788,
+          "scenery_val_l1": 0.208377,
+          "scenery_near_far_depth_gap": 0.343146,
+          "video_motion_seq_mse": 0.019782,
+          "video_interp_4x_mse": 0.009377,
+          "audio_mel_l1": 1.988107,
+          "audio_vocoder_stft_loss": 2.822517
+        }
+      }
     }
   ]
 }

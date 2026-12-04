@@ -2,7 +2,7 @@
 
 - **Phiên bản trọng số đang chạy:** `v5`
 - **Tổng dung lượng trọng số:** `94.5315 MiB` (24,736,418 tham số)
-- **Số nguồn dữ liệu huấn luyện thật:** `26`
+- **Số nguồn dữ liệu huấn luyện thật:** `29`
 - **Số kho GitHub tham khảo nguyên lý (không sao chép):** `8`
 
 ## 1. Bảng Trọng Số Có Thể Huấn Luyện Lại Từ Đầu
@@ -46,6 +46,9 @@
 | `seed_img_char_expr_serious_1` | image | `CC0-1.0` | Openverse CC0-1.0 (Kristin Hardwick): Thinking Woman [expression:serious] |
 | `seed_img_char_expr_surprised_1` | image | `CC0-1.0` | Openverse CC0-1.0 (Artem Beliaikin): Man with scotch tape [expression:surprised] |
 | `seed_img_char_expr_angry_1` | image | `CC0-1.0` | Openverse CC0-1.0 (freestocks.org): Single male eye in black and white [expression:angry] |
+| `seed_img_char_expr_sad_1` | image | `CC0-1.0` | Openverse CC0-1.0 (CC0 creator): Girl Portrait [expression:sad] |
+| `seed_img_char_expr_laughing_1` | image | `CC0-1.0` | Openverse CC0-1.0 (Wonderlane): Smiling and celebrating, 4 guys in their sofa sled, couch surfing, winter wear,  [expression:laughing] |
+| `seed_img_char_expr_thoughtful_1` | image | `CC0-1.0` | Openverse CC0-1.0 (₡ґǘșϯγ Ɗᶏ Ⱪᶅṏⱳդ): A picture of the future [expression:thoughtful] |
 
 ## 3. Bảng Kho GitHub Tham Khảo Nguyên Lý (Chỉ Học Hỏi)
 

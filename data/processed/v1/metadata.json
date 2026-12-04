@@ -163,6 +163,33 @@
       "split": "train"
     },
     {
+      "category": "character",
+      "character_id": "seed_img_char_expr_sad_1",
+      "id": "seed_img_char_expr_sad_1",
+      "modality": "image",
+      "rel_path": "images/seed_img_char_expr_sad_1.png",
+      "scenery_depth": "none",
+      "split": "train"
+    },
+    {
+      "category": "character",
+      "character_id": "seed_img_char_expr_laughing_1",
+      "id": "seed_img_char_expr_laughing_1",
+      "modality": "image",
+      "rel_path": "images/seed_img_char_expr_laughing_1.png",
+      "scenery_depth": "none",
+      "split": "train"
+    },
+    {
+      "category": "character",
+      "character_id": "seed_img_char_expr_thoughtful_1",
+      "id": "seed_img_char_expr_thoughtful_1",
+      "modality": "image",
+      "rel_path": "images/seed_img_char_expr_thoughtful_1.png",
+      "scenery_depth": "none",
+      "split": "train"
+    },
+    {
       "category": "fashion_item",
       "character_id": null,
       "id": "seed_img_fashion_mnist_images",

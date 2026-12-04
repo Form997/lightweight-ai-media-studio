@@ -2,8 +2,8 @@
   "version": "v2",
   "source_manifest": "sources/manifest.json",
   "seed": 42,
-  "file_count": 33,
-  "total_bytes": 10747834,
+  "file_count": 36,
+  "total_bytes": 10777620,
   "files": [
     {
       "rel_path": "audio/seed_aud_ambient_mp3.wav",
@@ -167,6 +167,20 @@
       "split": "val"
     },
     {
+      "rel_path": "images/seed_img_char_expr_laughing_1.png",
+      "sha256": "eb319163f30b11d1a018f940824fc0de932c92c3a4c12fb9ca70c3395a6984a7",
+      "bytes": 8999,
+      "modality": "image",
+      "split": "train"
+    },
+    {
+      "rel_path": "images/seed_img_char_expr_sad_1.png",
+      "sha256": "f3081e324c36607266427c3cfd828fe432fb68bd03ad224cfef81ff9c519ce99",
+      "bytes": 8109,
+      "modality": "image",
+      "split": "train"
+    },
+    {
       "rel_path": "images/seed_img_char_expr_serious_1.png",
       "sha256": "593e57abb80c01801c7d5e20e64fe273111e5405abb1dbe0dbb174aba8f30d08",
       "bytes": 6320,
@@ -177,6 +191,13 @@
       "rel_path": "images/seed_img_char_expr_surprised_1.png",
       "sha256": "fb44515c4240fdf54879e58ea2c91a5a021e2e15660f0bf8256fa2112226ad53",
       "bytes": 9947,
+      "modality": "image",
+      "split": "train"
+    },
+    {
+      "rel_path": "images/seed_img_char_expr_thoughtful_1.png",
+      "sha256": "b2532fbf7368bafc27a02923da48d962ae08746849f2a1911b56a24d6d04aae8",
+      "bytes": 11799,
       "modality": "image",
       "split": "train"
     },
@@ -231,11 +252,11 @@
     },
     {
       "rel_path": "metadata.json",
-      "sha256": "14390c0408ac67d6b57f145938b375036da120ee4032b2077b3b8660056fb018",
-      "bytes": 7362,
+      "sha256": "182ae4c5ff1aded6fc39d6b8931b61351d823bb549cbf4732e421d909f5b4c09",
+      "bytes": 8241,
       "modality": "metadata",
       "split": "shared"
     }
   ],
-  "dataset_sha256": "3b9e748885cb67cd18b5841cefe19022c4f69b59ecdafe22284ece6484a7bf77"
+  "dataset_sha256": "849111aeb2c14fa6b199aa2da75cb1d7b831bd98becb995789b7588421204f01"
 }

@@ -530,6 +530,57 @@
       ],
       "retrieved_at_utc": "2026-12-04T12:36:48Z",
       "sha256": "49fe84304338813a5b6a7bb595a43d331b87dcf0535f18be0c5c4c57b61b54d5"
+    },
+    {
+      "id": "seed_img_char_expr_sad_1",
+      "kind": "dataset_image",
+      "modality": "image",
+      "canonical_url": "https://cdn.stocksnap.io/img-thumbs/960w/OWJB5WGPME.jpg",
+      "license_spdx": "CC0-1.0",
+      "per_item_license_rule": "api_filter_param",
+      "attribution_text": "Openverse CC0-1.0 (CC0 creator): Girl Portrait [expression:sad]",
+      "local_cache_path": "data/verified_raw/images/character/seed_img_char_expr_sad_1.jpg",
+      "usage_scope": "train_data",
+      "tags": [
+        "character",
+        "expression_sad"
+      ],
+      "retrieved_at_utc": "2026-12-04T12:43:35Z",
+      "sha256": "daac5d85e12c6534694a2f5df2fd8bd9c70861cb1856ef164e4ae6cdde25dd2c"
+    },
+    {
+      "id": "seed_img_char_expr_laughing_1",
+      "kind": "dataset_image",
+      "modality": "image",
+      "canonical_url": "https://live.staticflickr.com/7017/6724183521_7442b5595f_b.jpg",
+      "license_spdx": "CC0-1.0",
+      "per_item_license_rule": "api_filter_param",
+      "attribution_text": "Openverse CC0-1.0 (Wonderlane): Smiling and celebrating, 4 guys in their sofa sled, couch surfing, winter wear,  [expression:laughing]",
+      "local_cache_path": "data/verified_raw/images/character/seed_img_char_expr_laughing_1.jpg",
+      "usage_scope": "train_data",
+      "tags": [
+        "character",
+        "expression_laughing"
+      ],
+      "retrieved_at_utc": "2026-12-04T12:43:35Z",
+      "sha256": "9cb64c7e6c1724fcf1132f95ebc9b8e5eff0237ae9aab3a2eca7f3ade842b485"
+    },
+    {
+      "id": "seed_img_char_expr_thoughtful_1",
+      "kind": "dataset_image",
+      "modality": "image",
+      "canonical_url": "https://live.staticflickr.com/65535/51910087494_5f7ea42096_b.jpg",
+      "license_spdx": "CC0-1.0",
+      "per_item_license_rule": "api_filter_param",
+      "attribution_text": "Openverse CC0-1.0 (\u20a1\u0491\u01d8\u0219\u03ef\u03b3 \u018a\u1d8f \u2c69\u1d85\u1e4f\u2c73\u0564): A picture of the future [expression:thoughtful]",
+      "local_cache_path": "data/verified_raw/images/character/seed_img_char_expr_thoughtful_1.jpg",
+      "usage_scope": "train_data",
+      "tags": [
+        "character",
+        "expression_thoughtful"
+      ],
+      "retrieved_at_utc": "2026-12-04T12:43:35Z",
+      "sha256": "a5c2cde4cc39cd1c429ba05370f2f0287e6aad575879def13b4ab1f254fc65ee"
     }
   ]
 }

@@ -42,6 +42,7 @@ from studio.ops.ui_config import (
     save_ui_config,
 )
 from studio.ops.overview import build_studio_overview, export_overview_markdown
+from studio.ops.security_tokens import change_and_save_pin, get_token_wallet, mint_and_topup_tokens, verify_pin
 from studio.ops.updater import apply_update_safely, check_for_updates, load_update_state
 from studio.ops.versions import VersionSwitchError, activate_version, list_versions
 from studio.pipeline.exporter import ExportError, load_presets, resolve_ffmpeg
@@ -534,6 +535,10 @@ class StudioRequestHandler(BaseHTTPRequestHandler):
             self._send_json(HTTPStatus.OK, {"ok": True, **load_update_state(repo_root=self.ctx.repo_root)})
             return
 
+        if path == "/api/ops/tokens":
+            self._send_json(HTTPStatus.OK, get_token_wallet(repo_root=self.ctx.repo_root))
+            return
+
         if path in ("/api/docs", "/docs"):
             self._handle_list_docs()
             return
@@ -745,6 +750,31 @@ class StudioRequestHandler(BaseHTTPRequestHandler):
             res["character_url"] = _to_preview_url(self.ctx, Path(res["character_path"]))
             res["scenery_url"] = _to_preview_url(self.ctx, Path(res["scenery_path"]))
             res["after_url"] = _to_preview_url(self.ctx, Path(res["output_path"]))
+            self._send_json(HTTPStatus.OK, res)
+            return
+
+        if path == "/api/ops/pin/verify":
+            body = self._read_json_dict(allow_empty=False)
+            res = verify_pin(str(body.get("pin") or ""), repo_root=self.ctx.repo_root)
+            self._send_json(HTTPStatus.OK if res["ok"] else HTTPStatus.FORBIDDEN, res)
+            return
+
+        if path == "/api/ops/pin/change":
+            body = self._read_json_dict(allow_empty=False)
+            with self.ctx.op_lock:
+                res = change_and_save_pin(
+                    current_pin=str(body.get("current_pin") or ""),
+                    new_pin=str(body.get("new_pin") or ""),
+                    repo_root=self.ctx.repo_root,
+                )
+            self._send_json(HTTPStatus.OK if res["ok"] else HTTPStatus.BAD_REQUEST, res)
+            return
+
+        if path == "/api/ops/tokens/mint":
+            body = self._read_json_dict(allow_empty=True)
+            amt = int(body.get("amount", 1000))
+            with self.ctx.op_lock:
+                res = mint_and_topup_tokens(amount=amt, repo_root=self.ctx.repo_root)
             self._send_json(HTTPStatus.OK, res)
             return
 

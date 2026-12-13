@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "app_title": "Xưởng Đa Phương Thức Nhẹ (~100 MB)",
   "language": "vi",
-  "theme": "light",
+  "theme": "dark",
   "compact_mode": false,
   "show_advanced_params": false,
   "default_tab": "studio",
@@ -12,8 +12,8 @@
     "video_frames": 8,
     "video_fps": 12,
     "video_draft": true,
-    "music_bpm": 120.0,
-    "music_duration_sec": 4.0,
+    "music_bpm": 120,
+    "music_duration_sec": 4,
     "music_preset": "audio_master"
   },
   "tabs": [

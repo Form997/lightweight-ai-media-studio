@@ -80,3 +80,34 @@ def test_v8_edge_gradient_loss_present_in_train_from_scratch() -> None:
     src = (REPO_ROOT / "studio" / "train" / "train_from_scratch.py").read_text(encoding="utf-8")
     assert "edge_loss" in src
     assert "0.25 * edge_loss" in src
+    assert "CosineAnnealingLR" in src
+    assert "ema_vae" in src
+
+
+def test_local_pin_and_unified_internal_tokens(tmp_path: Path) -> None:
+    from studio.ops.security_tokens import change_and_save_pin, get_token_wallet, mint_and_topup_tokens, verify_pin
+
+    # Ensure .gitignore protects local PIN & token files from ever being pushed to GitHub
+    gi = (REPO_ROOT / ".gitignore").read_text(encoding="utf-8")
+    assert "configs/admin_pin.local.json" in gi
+    assert "configs/local_tokens.json" in gi
+
+    # Setup minimal isolated config dir
+    (tmp_path / "configs").mkdir()
+    (tmp_path / "configs" / "studio_config.json").write_text(
+        (REPO_ROOT / "configs" / "studio_config.json").read_text(encoding="utf-8"),
+        encoding="utf-8",
+    )
+    assert verify_pin("1234", repo_root=tmp_path)["ok"] is True
+    changed = change_and_save_pin("1234", "9988", repo_root=tmp_path)
+    assert changed["ok"] is True
+    assert Path(changed["saved_path"]).is_file()
+    assert verify_pin("1234", repo_root=tmp_path)["ok"] is False
+    assert verify_pin("9988", repo_root=tmp_path)["ok"] is True
+
+    w0 = get_token_wallet(repo_root=tmp_path)
+    assert w0["unit"] == "LMS-TOKEN"
+    w1 = mint_and_topup_tokens(amount=500, repo_root=tmp_path)
+    assert w1["ok"] is True
+    assert w1["balance"] == w0["balance"] + 500
+    assert w1["minted_code"].startswith("LMS-")

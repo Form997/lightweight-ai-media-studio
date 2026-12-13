@@ -401,15 +401,26 @@ def _train_image_gen_stage(
     opt_vae = torch.optim.AdamW(model.vae.parameters(), lr=lr, weight_decay=1e-4)
     opt_unet = torch.optim.AdamW(model.unet.parameters(), lr=max(lr, 6e-4), weight_decay=1e-4)
 
+    # V8 Curriculum Learning order: 1) Character -> 2) Apparel/Props -> 3) Near & Far Scenery
     train_pool_parts: list[torch.Tensor] = []
+    train_prompt_keys: list[str] = []
     for _, ct in img_splits["char_train"]:
         train_pool_parts.extend([ct.unsqueeze(0)] * 6)
+        train_prompt_keys.extend(["character"] * 6)
+    prop_count = min(12, int(img_splits["fashion_train_imgs"].shape[0]))
+    if prop_count > 0:
+        train_pool_parts.append(img_splits["fashion_train_imgs"][:prop_count])
+        train_prompt_keys.extend(["image"] * prop_count)
     for nt in img_splits["near_train"]:
         train_pool_parts.extend([nt.unsqueeze(0)] * 6)
+        train_prompt_keys.extend(["near"] * 6)
     for ft in img_splits["far_train"]:
         train_pool_parts.extend([ft.unsqueeze(0)] * 6)
+        train_prompt_keys.extend(["far"] * 6)
     if not train_pool_parts:
-        train_pool_parts.append(img_splits["fashion_train_imgs"][:48])
+        fallback_n = min(48, int(img_splits["fashion_train_imgs"].shape[0]))
+        train_pool_parts.append(img_splits["fashion_train_imgs"][:fallback_n])
+        train_prompt_keys.extend(["image"] * fallback_n)
     train_imgs = torch.cat(train_pool_parts, dim=0)
 
     val_list = list(img_splits["far_val"]) + [img_splits["fashion_val_imgs"][i] for i in range(min(4, len(img_splits["fashion_val_imgs"])))]
@@ -421,6 +432,10 @@ def _train_image_gen_stage(
     bs = max(1, min(batch_size, 4))
     rng = torch.Generator(device="cpu").manual_seed(seed + 203)
     steps_per_epoch = 12
+    total_vae_steps = max(1, epochs) * steps_per_epoch
+    sched_vae = torch.optim.lr_scheduler.CosineAnnealingLR(opt_vae, T_max=total_vae_steps, eta_min=lr * 0.1)
+    ema_vae = {k: v.detach().clone() for k, v in model.vae.state_dict().items()}
+    ema_decay = 0.96
 
     model.vae.train()
     for _ in range(max(1, epochs)):
@@ -442,6 +457,14 @@ def _train_image_gen_stage(
             opt_vae.zero_grad(set_to_none=True)
             loss.backward()
             opt_vae.step()
+            sched_vae.step()
+            with torch.no_grad():
+                for k, v in model.vae.state_dict().items():
+                    if v.is_floating_point():
+                        ema_vae[k].mul_(ema_decay).add_(v.detach(), alpha=1.0 - ema_decay)
+                    else:
+                        ema_vae[k].copy_(v)
+    model.vae.load_state_dict(ema_vae)
 
     model.vae.eval()
     with torch.no_grad():
@@ -450,6 +473,8 @@ def _train_image_gen_stage(
 
     model.unet.train()
     unet_steps = 18
+    total_unet_steps = max(1, epochs) * unet_steps
+    sched_unet = torch.optim.lr_scheduler.CosineAnnealingLR(opt_unet, T_max=total_unet_steps, eta_min=max(lr, 6e-4) * 0.1)
     for _ in range(max(1, epochs)):
         perm = torch.randperm(train_latents.shape[0], generator=rng)
         for step in range(unet_steps):
@@ -462,8 +487,16 @@ def _train_image_gen_stage(
             zt = (1.0 - t_view) * z0 + t_view * z1
             target_v = z1 - z0
 
-            btok = c_tok.expand(z1.shape[0], -1, -1).clone()
-            bpool = c_pool.expand(z1.shape[0], -1).clone()
+            # Per-sample curriculum prompt conditioning (character / apparel / near / far scenery)
+            btok_list = []
+            bpool_list = []
+            for sample_i in idx.tolist():
+                pkey = train_prompt_keys[sample_i] if sample_i < len(train_prompt_keys) else "image"
+                ptok, ppool = cached_prompts.get(pkey, (c_tok, c_pool))
+                btok_list.append(ptok)
+                bpool_list.append(ppool)
+            btok = torch.cat(btok_list, dim=0).clone()
+            bpool = torch.cat(bpool_list, dim=0).clone()
             drop = torch.rand((z1.shape[0],), generator=rng) < 0.1
             if bool(drop.any().item()):
                 btok[drop] = 0.0
@@ -474,6 +507,7 @@ def _train_image_gen_stage(
             opt_unet.zero_grad(set_to_none=True)
             loss.backward()
             opt_unet.step()
+            sched_unet.step()
 
     a_recon, a_flow = _eval_image_gen(model, val_imgs, c_tok, c_pool, seed)
 

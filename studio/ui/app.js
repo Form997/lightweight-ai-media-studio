@@ -1241,6 +1241,108 @@
       });
     }
 
+    // Commercial 3-pillar lock: hide technical tabs behind PIN until unlocked
+    const TECH_TABS = new Set(["frames", "sources", "train", "ops", "docs"]);
+    let adminUnlocked = sessionStorage.getItem("studio_admin_unlocked") === "1";
+
+    function applyAdminLockVisibility() {
+      const btnLock = $("btn-admin-lock");
+      TECH_TABS.forEach((tid) => {
+        const tabBtn = document.getElementById(`tab-btn-${tid}`);
+        if (tabBtn) tabBtn.style.display = adminUnlocked ? "" : "none";
+      });
+      if (!adminUnlocked && state.activeTab && TECH_TABS.has(state.activeTab)) {
+        const studioBtn = document.getElementById("tab-btn-studio");
+        if (studioBtn) studioBtn.click();
+      }
+      if (btnLock) {
+        btnLock.textContent = adminUnlocked ? "🔓 Khóa kỹ thuật" : "🔒 Kỹ thuật";
+      }
+      const btnChgPin = $("btn-change-pin");
+      if (btnChgPin) btnChgPin.classList.toggle("hidden", !adminUnlocked);
+    }
+
+    // Unified Internal Token Wallet (LMS-TOKEN)
+    async function refreshTokenBadge() {
+      try {
+        const w = await apiJson("/api/ops/tokens");
+        if ($("badge-tokens")) {
+          $("badge-tokens").textContent = `Token: ${w.balance} ${w.unit || "LMS-TOKEN"}`;
+        }
+      } catch (_) {}
+    }
+    refreshTokenBadge();
+
+    const btnMintTok = $("btn-mint-token");
+    if (btnMintTok) {
+      btnMintTok.addEventListener("click", async () => {
+        try {
+          const res = await apiJson("/api/ops/tokens/mint", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ amount: 1000 }),
+          });
+          if ($("badge-tokens")) {
+            $("badge-tokens").textContent = `Token: ${res.balance} ${res.unit || "LMS-TOKEN"}`;
+          }
+          showBanner(`Đã cấp & nạp +${res.added_amount} ${res.unit}! Mã Token: ${res.minted_code} (Số dư: ${res.balance})`, "success");
+        } catch (err) {
+          showBanner(`Lỗi cấp Token: ${err.message}`, "error");
+        }
+      });
+    }
+
+    const btnAdminLock = $("btn-admin-lock");
+    if (btnAdminLock) {
+      btnAdminLock.addEventListener("click", async () => {
+        if (adminUnlocked) {
+          adminUnlocked = false;
+          sessionStorage.removeItem("studio_admin_unlocked");
+          applyAdminLockVisibility();
+          showBanner("Đã khóa khu vực kỹ thuật — chỉ hiển thị 3 mục chính (Ảnh / Video / Âm nhạc).", "success");
+          return;
+        }
+        const entered = window.prompt("Nhập mã khóa PIN kỹ thuật viên (mặc định lần đầu: 1234):", "");
+        if (entered === null) return;
+        try {
+          const chk = await apiJson("/api/ops/pin/verify", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ pin: entered.trim() }),
+          });
+          if (chk.ok) {
+            adminUnlocked = true;
+            sessionStorage.setItem("studio_admin_unlocked", "1");
+            applyAdminLockVisibility();
+            showBanner("Đã mở khóa khu vực Kỹ thuật viên (bạn có thể bấm 'Đổi PIN' để lưu tệp mật khẩu cục bộ).", "success");
+          }
+        } catch (_) {
+          showBanner("Sai mã khóa PIN! Khu vực kỹ thuật vẫn được bảo vệ.", "error");
+        }
+      });
+    }
+
+    const btnChangePin = $("btn-change-pin");
+    if (btnChangePin) {
+      btnChangePin.addEventListener("click", async () => {
+        const curPin = window.prompt("Nhập mã PIN hiện tại:", "");
+        if (curPin === null) return;
+        const newPin = window.prompt("Nhập mã PIN mới (tối thiểu 4 ký tự — sẽ lưu băm SHA-256 ra tệp cục bộ, không lên GitHub):", "");
+        if (newPin === null) return;
+        try {
+          const res = await apiJson("/api/ops/pin/change", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ current_pin: curPin.trim(), new_pin: newPin.trim() }),
+          });
+          showBanner(`Đã đổi mã PIN và lưu an toàn vào tệp cục bộ: ${res.saved_path} (đã chặn đẩy lên GitHub).`, "success");
+        } catch (err) {
+          showBanner(`Lỗi đổi mã PIN: ${err.message}`, "error");
+        }
+      });
+    }
+    setTimeout(applyAdminLockVisibility, 150);
+
     updateStudioVisibility();
       });
     });
@@ -1375,6 +1477,108 @@
         }
       });
     }
+
+    // Commercial 3-pillar lock: hide technical tabs behind PIN until unlocked
+    const TECH_TABS = new Set(["frames", "sources", "train", "ops", "docs"]);
+    let adminUnlocked = sessionStorage.getItem("studio_admin_unlocked") === "1";
+
+    function applyAdminLockVisibility() {
+      const btnLock = $("btn-admin-lock");
+      TECH_TABS.forEach((tid) => {
+        const tabBtn = document.getElementById(`tab-btn-${tid}`);
+        if (tabBtn) tabBtn.style.display = adminUnlocked ? "" : "none";
+      });
+      if (!adminUnlocked && state.activeTab && TECH_TABS.has(state.activeTab)) {
+        const studioBtn = document.getElementById("tab-btn-studio");
+        if (studioBtn) studioBtn.click();
+      }
+      if (btnLock) {
+        btnLock.textContent = adminUnlocked ? "🔓 Khóa kỹ thuật" : "🔒 Kỹ thuật";
+      }
+      const btnChgPin = $("btn-change-pin");
+      if (btnChgPin) btnChgPin.classList.toggle("hidden", !adminUnlocked);
+    }
+
+    // Unified Internal Token Wallet (LMS-TOKEN)
+    async function refreshTokenBadge() {
+      try {
+        const w = await apiJson("/api/ops/tokens");
+        if ($("badge-tokens")) {
+          $("badge-tokens").textContent = `Token: ${w.balance} ${w.unit || "LMS-TOKEN"}`;
+        }
+      } catch (_) {}
+    }
+    refreshTokenBadge();
+
+    const btnMintTok = $("btn-mint-token");
+    if (btnMintTok) {
+      btnMintTok.addEventListener("click", async () => {
+        try {
+          const res = await apiJson("/api/ops/tokens/mint", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ amount: 1000 }),
+          });
+          if ($("badge-tokens")) {
+            $("badge-tokens").textContent = `Token: ${res.balance} ${res.unit || "LMS-TOKEN"}`;
+          }
+          showBanner(`Đã cấp & nạp +${res.added_amount} ${res.unit}! Mã Token: ${res.minted_code} (Số dư: ${res.balance})`, "success");
+        } catch (err) {
+          showBanner(`Lỗi cấp Token: ${err.message}`, "error");
+        }
+      });
+    }
+
+    const btnAdminLock = $("btn-admin-lock");
+    if (btnAdminLock) {
+      btnAdminLock.addEventListener("click", async () => {
+        if (adminUnlocked) {
+          adminUnlocked = false;
+          sessionStorage.removeItem("studio_admin_unlocked");
+          applyAdminLockVisibility();
+          showBanner("Đã khóa khu vực kỹ thuật — chỉ hiển thị 3 mục chính (Ảnh / Video / Âm nhạc).", "success");
+          return;
+        }
+        const entered = window.prompt("Nhập mã khóa PIN kỹ thuật viên (mặc định lần đầu: 1234):", "");
+        if (entered === null) return;
+        try {
+          const chk = await apiJson("/api/ops/pin/verify", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ pin: entered.trim() }),
+          });
+          if (chk.ok) {
+            adminUnlocked = true;
+            sessionStorage.setItem("studio_admin_unlocked", "1");
+            applyAdminLockVisibility();
+            showBanner("Đã mở khóa khu vực Kỹ thuật viên (bạn có thể bấm 'Đổi PIN' để lưu tệp mật khẩu cục bộ).", "success");
+          }
+        } catch (_) {
+          showBanner("Sai mã khóa PIN! Khu vực kỹ thuật vẫn được bảo vệ.", "error");
+        }
+      });
+    }
+
+    const btnChangePin = $("btn-change-pin");
+    if (btnChangePin) {
+      btnChangePin.addEventListener("click", async () => {
+        const curPin = window.prompt("Nhập mã PIN hiện tại:", "");
+        if (curPin === null) return;
+        const newPin = window.prompt("Nhập mã PIN mới (tối thiểu 4 ký tự — sẽ lưu băm SHA-256 ra tệp cục bộ, không lên GitHub):", "");
+        if (newPin === null) return;
+        try {
+          const res = await apiJson("/api/ops/pin/change", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ current_pin: curPin.trim(), new_pin: newPin.trim() }),
+          });
+          showBanner(`Đã đổi mã PIN và lưu an toàn vào tệp cục bộ: ${res.saved_path} (đã chặn đẩy lên GitHub).`, "success");
+        } catch (err) {
+          showBanner(`Lỗi đổi mã PIN: ${err.message}`, "error");
+        }
+      });
+    }
+    setTimeout(applyAdminLockVisibility, 150);
 
     updateStudioVisibility();
       });
@@ -1679,6 +1883,108 @@
         }
       });
     }
+
+    // Commercial 3-pillar lock: hide technical tabs behind PIN until unlocked
+    const TECH_TABS = new Set(["frames", "sources", "train", "ops", "docs"]);
+    let adminUnlocked = sessionStorage.getItem("studio_admin_unlocked") === "1";
+
+    function applyAdminLockVisibility() {
+      const btnLock = $("btn-admin-lock");
+      TECH_TABS.forEach((tid) => {
+        const tabBtn = document.getElementById(`tab-btn-${tid}`);
+        if (tabBtn) tabBtn.style.display = adminUnlocked ? "" : "none";
+      });
+      if (!adminUnlocked && state.activeTab && TECH_TABS.has(state.activeTab)) {
+        const studioBtn = document.getElementById("tab-btn-studio");
+        if (studioBtn) studioBtn.click();
+      }
+      if (btnLock) {
+        btnLock.textContent = adminUnlocked ? "🔓 Khóa kỹ thuật" : "🔒 Kỹ thuật";
+      }
+      const btnChgPin = $("btn-change-pin");
+      if (btnChgPin) btnChgPin.classList.toggle("hidden", !adminUnlocked);
+    }
+
+    // Unified Internal Token Wallet (LMS-TOKEN)
+    async function refreshTokenBadge() {
+      try {
+        const w = await apiJson("/api/ops/tokens");
+        if ($("badge-tokens")) {
+          $("badge-tokens").textContent = `Token: ${w.balance} ${w.unit || "LMS-TOKEN"}`;
+        }
+      } catch (_) {}
+    }
+    refreshTokenBadge();
+
+    const btnMintTok = $("btn-mint-token");
+    if (btnMintTok) {
+      btnMintTok.addEventListener("click", async () => {
+        try {
+          const res = await apiJson("/api/ops/tokens/mint", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ amount: 1000 }),
+          });
+          if ($("badge-tokens")) {
+            $("badge-tokens").textContent = `Token: ${res.balance} ${res.unit || "LMS-TOKEN"}`;
+          }
+          showBanner(`Đã cấp & nạp +${res.added_amount} ${res.unit}! Mã Token: ${res.minted_code} (Số dư: ${res.balance})`, "success");
+        } catch (err) {
+          showBanner(`Lỗi cấp Token: ${err.message}`, "error");
+        }
+      });
+    }
+
+    const btnAdminLock = $("btn-admin-lock");
+    if (btnAdminLock) {
+      btnAdminLock.addEventListener("click", async () => {
+        if (adminUnlocked) {
+          adminUnlocked = false;
+          sessionStorage.removeItem("studio_admin_unlocked");
+          applyAdminLockVisibility();
+          showBanner("Đã khóa khu vực kỹ thuật — chỉ hiển thị 3 mục chính (Ảnh / Video / Âm nhạc).", "success");
+          return;
+        }
+        const entered = window.prompt("Nhập mã khóa PIN kỹ thuật viên (mặc định lần đầu: 1234):", "");
+        if (entered === null) return;
+        try {
+          const chk = await apiJson("/api/ops/pin/verify", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ pin: entered.trim() }),
+          });
+          if (chk.ok) {
+            adminUnlocked = true;
+            sessionStorage.setItem("studio_admin_unlocked", "1");
+            applyAdminLockVisibility();
+            showBanner("Đã mở khóa khu vực Kỹ thuật viên (bạn có thể bấm 'Đổi PIN' để lưu tệp mật khẩu cục bộ).", "success");
+          }
+        } catch (_) {
+          showBanner("Sai mã khóa PIN! Khu vực kỹ thuật vẫn được bảo vệ.", "error");
+        }
+      });
+    }
+
+    const btnChangePin = $("btn-change-pin");
+    if (btnChangePin) {
+      btnChangePin.addEventListener("click", async () => {
+        const curPin = window.prompt("Nhập mã PIN hiện tại:", "");
+        if (curPin === null) return;
+        const newPin = window.prompt("Nhập mã PIN mới (tối thiểu 4 ký tự — sẽ lưu băm SHA-256 ra tệp cục bộ, không lên GitHub):", "");
+        if (newPin === null) return;
+        try {
+          const res = await apiJson("/api/ops/pin/change", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ current_pin: curPin.trim(), new_pin: newPin.trim() }),
+          });
+          showBanner(`Đã đổi mã PIN và lưu an toàn vào tệp cục bộ: ${res.saved_path} (đã chặn đẩy lên GitHub).`, "success");
+        } catch (err) {
+          showBanner(`Lỗi đổi mã PIN: ${err.message}`, "error");
+        }
+      });
+    }
+    setTimeout(applyAdminLockVisibility, 150);
 
     updateStudioVisibility();
   }

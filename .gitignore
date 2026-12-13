@@ -10,3 +10,7 @@ bin/*.exe
 
 # User-generated outputs (kept local)
 workspace/
+
+# Local-only secrets & internal token wallet (NEVER push passwords/tokens to GitHub)
+configs/admin_pin.local.json
+configs/local_tokens.json

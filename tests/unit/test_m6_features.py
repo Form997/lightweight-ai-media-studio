@@ -74,3 +74,9 @@ def test_compose_character_and_scenery_depths(tmp_path: Path) -> None:
         assert res["ok"] is True
         assert res["depth"] == depth
         assert Path(res["output_path"]).is_file()
+
+
+def test_v8_edge_gradient_loss_present_in_train_from_scratch() -> None:
+    src = (REPO_ROOT / "studio" / "train" / "train_from_scratch.py").read_text(encoding="utf-8")
+    assert "edge_loss" in src
+    assert "0.25 * edge_loss" in src

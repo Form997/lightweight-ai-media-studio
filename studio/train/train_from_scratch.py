@@ -430,7 +430,13 @@ def _train_image_gen_stage(
             idx = perm[start : start + bs]
             xb = train_imgs[idx] * 2.0 - 1.0
             recon, mu, raw_scale = model.vae(xb)
-            recon_loss = F.l1_loss(recon, xb) + 0.5 * F.mse_loss(recon, xb)
+            # V8 core: multi-scale edge/gradient sharpness loss for crisper foreground/background edges
+            dx_r = recon[:, :, :, 1:] - recon[:, :, :, :-1]
+            dx_x = xb[:, :, :, 1:] - xb[:, :, :, :-1]
+            dy_r = recon[:, :, 1:, :] - recon[:, :, :-1, :]
+            dy_x = xb[:, :, 1:, :] - xb[:, :, :-1, :]
+            edge_loss = F.l1_loss(dx_r, dx_x) + F.l1_loss(dy_r, dy_x)
+            recon_loss = F.l1_loss(recon, xb) + 0.5 * F.mse_loss(recon, xb) + 0.25 * edge_loss
             prior_reg = 1e-4 * (mu.pow(2).mean() + (F.softplus(raw_scale) - 0.8).pow(2).mean())
             loss = recon_loss + prior_reg
             opt_vae.zero_grad(set_to_none=True)

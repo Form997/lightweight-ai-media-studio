@@ -401,13 +401,15 @@ def _train_image_gen_stage(
     opt_vae = torch.optim.AdamW(model.vae.parameters(), lr=lr, weight_decay=1e-4)
     opt_unet = torch.optim.AdamW(model.unet.parameters(), lr=max(lr, 6e-4), weight_decay=1e-4)
 
-    train_pool_parts = [img_splits["fashion_train_imgs"][:48]]
+    train_pool_parts: list[torch.Tensor] = []
     for _, ct in img_splits["char_train"]:
-        train_pool_parts.extend([ct.unsqueeze(0)] * 4)
+        train_pool_parts.extend([ct.unsqueeze(0)] * 6)
     for nt in img_splits["near_train"]:
-        train_pool_parts.extend([nt.unsqueeze(0)] * 4)
+        train_pool_parts.extend([nt.unsqueeze(0)] * 6)
     for ft in img_splits["far_train"]:
-        train_pool_parts.extend([ft.unsqueeze(0)] * 4)
+        train_pool_parts.extend([ft.unsqueeze(0)] * 6)
+    if not train_pool_parts:
+        train_pool_parts.append(img_splits["fashion_train_imgs"][:48])
     train_imgs = torch.cat(train_pool_parts, dim=0)
 
     val_list = list(img_splits["far_val"]) + [img_splits["fashion_val_imgs"][i] for i in range(min(4, len(img_splits["fashion_val_imgs"])))]

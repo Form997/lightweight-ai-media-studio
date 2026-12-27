@@ -6,6 +6,9 @@ import json
 import os
 import re
 import shutil
+from uuid import uuid4
+from threading import RLock
+from functools import wraps
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Sequence
@@ -96,6 +99,19 @@ def ensure_raw_backup(project_dir: Path) -> Path:
     return raw_dir
 
 
+_swap_lock = RLock()
+
+
+def _serialized_swap(operation):
+    """The local web server can dispatch two saved timelines on different threads."""
+    @wraps(operation)
+    def serialized(*args, **kwargs):
+        with _swap_lock:
+            return operation(*args, **kwargs)
+    return serialized
+
+
+@_serialized_swap
 def _stage_and_swap_frames(
     project_dir: Path,
     base_timeline: dict[str, Any],
@@ -105,16 +121,12 @@ def _stage_and_swap_frames(
     if not frame_specs:
         raise FrameEditorError("Timeline must contain at least one frame.")
 
-    pid = os.getpid()
+    pid = uuid4().hex
     stage_dir = project_dir / f".frames_stage_{pid}"
     old_dir = project_dir / f".frames_old_{pid}"
     frames_dir = project_dir / "frames"
     tl_path = project_dir / "timeline.json"
     tl_tmp = project_dir / f"timeline.json.{pid}.tmp"
-
-    for d in (stage_dir, old_dir):
-        if d.exists():
-            shutil.rmtree(d)
 
     new_frames_meta: list[dict[str, Any]] = []
     try:
@@ -161,11 +173,17 @@ def _stage_and_swap_frames(
         had_frames = frames_dir.exists()
         if had_frames:
             os.replace(frames_dir, old_dir)
+        installed = False
         try:
             os.replace(stage_dir, frames_dir)
+            installed = True
             os.replace(tl_tmp, tl_path)
         except Exception:
-            if not frames_dir.exists() and old_dir.exists():
+            # If installing the timeline failed the new frames are already live.
+            # Move only this attempt back to staging, then restore the old set.
+            if installed:
+                os.replace(frames_dir, stage_dir)
+            if had_frames:
                 os.replace(old_dir, frames_dir)
             raise
 
